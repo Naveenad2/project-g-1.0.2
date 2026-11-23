@@ -936,3 +936,9 @@ html.lenis body {
   animation-duration: 260ms;
   animation-timing-function: var(--ease);
 }
+
+/* The booking calendar is open: the page behind it holds still (keeping the scrollbar's room, so nothing shifts) */
+html.booking-open {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}

@@ -55,6 +55,13 @@
     0 50px 100px -48px rgba(15, 45, 61, 0.45) !important;
 }
 
+/* The booking calendar on the demo page: a white card tall enough for the calendar and its form */
+.booking {
+  height: clamp(640px, 86vh, 880px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
 /* Contact routes */
 .ways {
   display: grid;

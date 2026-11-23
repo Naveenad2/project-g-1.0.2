@@ -6,7 +6,7 @@ import { database } from '@/lib/firebase';
 import { CURRENCIES, formatPercent, formatPrice, parsePricing, savingOf, valuesOf, type Pricing, type PricingValues } from '@/lib/pricing';
 import { routes } from '@/lib/routes';
 import type { Account } from './AdminApp';
-import { EMPTY, LABELS, changes, check, toDraft, type Draft, type FieldKey } from './draft';
+import { EMPTY, FIELDS, LABELS, changes, check, toDraft, type Draft, type FieldKey } from './draft';
 import { writeMessage } from './errors';
 import { PasswordDialog } from './PasswordDialog';
 import s from './Admin.module.css';
@@ -24,7 +24,8 @@ const when = (ms: number) =>
 const summary = (p: PricingValues) =>
   `Starter ${formatPrice(p.starter.monthly, p.currency)} / ${formatPrice(p.starter.annual, p.currency)} · ` +
   `Professional ${formatPrice(p.professional.monthly, p.currency)} / ${formatPrice(p.professional.annual, p.currency)} · ` +
-  `up to ${p.starter.seatCap.toLocaleString('en-US')} users · save ${formatPercent(p.annualSaving)}%`;
+  `up to ${p.starter.seatCap.toLocaleString('en-US')} users · save ${formatPercent(p.annualSaving)}%` +
+  (p.extra ? ` · fourth tier “${p.extra.name}” ${p.extra.visible ? 'shown' : 'hidden'}` : '');
 
 const same = (a: PricingValues, b: PricingValues) => JSON.stringify(valuesOf(a)) === JSON.stringify(valuesOf(b));
 
@@ -54,6 +55,15 @@ export function Dashboard({ account, onSignOut }: { account: Account; onSignOut:
   }, [draft]);
 
   const checked = useMemo(() => check(draft), [draft]);
+  /** The fields that stop publishing, in the order of the form. */
+  const problems = useMemo(() => FIELDS.filter((k) => checked.errors[k]), [checked]);
+  /** Errors show once a field has been left; this shows them all at once and goes to the first. */
+  const showProblems = () => {
+    setTouched((t) => ({ ...t, ...Object.fromEntries(problems.map((k) => [k, true])) }));
+    const first = document.getElementById(`f-${problems[0]}`);
+    first?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    first?.focus({ preventScroll: true });
+  };
   /** Differences from what is live (or, with nothing published, from the empty form). */
   const edits = useMemo(() => (live === undefined ? [] : changes(toDraft(live ? valuesOf(live) : null), draft)), [live, draft]);
   /** What publishing would change; with nothing published yet, every field is new. */
@@ -247,8 +257,63 @@ export function Dashboard({ account, onSignOut }: { account: Account; onSignOut:
     );
   };
 
+  const textField = (key: FieldKey, label: string, hint: string, multiline = false) => {
+    const error = touched[key] ? checked.errors[key] : undefined;
+    const common = {
+      id: `f-${key}`,
+      className: `${s.input} ${multiline ? s.area : ''} ${error ? s.inputInvalid : ''}`,
+      value: draft[key],
+      onBlur: () => touch(key),
+      'aria-invalid': !!error,
+      'aria-describedby': `f-${key}-hint`,
+      autoComplete: 'off',
+    };
+    return (
+      <div className={s.field}>
+        <label className={s.label} htmlFor={`f-${key}`}>
+          {label}
+        </label>
+        {multiline ? (
+          <textarea {...common} rows={6} onChange={(e) => set(key, e.target.value)} />
+        ) : (
+          <input {...common} onChange={(e) => set(key, e.target.value)} />
+        )}
+        <p id={`f-${key}-hint`} className={error ? s.fieldError : s.hint}>
+          {error ?? hint}
+        </p>
+      </div>
+    );
+  };
+
+  const choice = (key: FieldKey, label: string, options: [string, string][]) => (
+    <div className={s.field}>
+      <label className={s.label} htmlFor={`f-${key}`}>
+        {label}
+      </label>
+      <select id={`f-${key}`} className={s.input} value={draft[key]} onChange={(e) => set(key, e.target.value)}>
+        {options.map(([value, text]) => (
+          <option key={value} value={value}>
+            {text}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+
   const v = checked.values;
   const cardPrice = (t: 'starter' | 'professional') => (v ? formatPrice(v[t][preview], v.currency) : '—');
+  const extraOn = draft.extraVisible === 'on';
+  const extraCard = v?.extra?.visible ? (
+    <div className={`${s.pCard} ${s.pExtra}`} key="extra">
+      <b>{v.extra.name}</b>
+      <span className={s.pPrice}>
+        {v.extra.mode === 'price' && v.extra.monthly !== undefined && v.extra.annual !== undefined
+          ? formatPrice(preview === 'annual' ? v.extra.annual : v.extra.monthly, v.currency)
+          : 'Custom'}
+      </span>
+      <small>{v.extra.mode === 'price' ? `/ user / month, billed ${preview === 'annual' ? 'annually' : 'monthly'}` : v.extra.custom}</small>
+    </div>
+  ) : null;
 
   return (
     <div className={s.app}>
@@ -379,6 +444,68 @@ export function Dashboard({ account, onSignOut }: { account: Account; onSignOut:
               </h2>
               <p className={s.cardSub}>Shown as “Custom · annual contract” with a “Contact sales” button, so there is no price to set.</p>
             </section>
+
+            <section className={s.card} aria-labelledby="sec-extra">
+              <div className={s.cardHead}>
+                <h2 id="sec-extra" className={s.cardTitle}>
+                  Fourth tier
+                </h2>
+                <label className={s.switch}>
+                  <input
+                    type="checkbox"
+                    role="switch"
+                    checked={extraOn}
+                    onChange={(e) => set('extraVisible', e.target.checked ? 'on' : 'off')}
+                    aria-describedby="extra-state"
+                  />
+                  <span className={s.switchTrack} aria-hidden="true">
+                    <span className={s.switchThumb} />
+                  </span>
+                  <span id="extra-state">{extraOn ? 'On the pricing page' : 'Hidden'}</span>
+                </label>
+              </div>
+              <p className={s.cardSub}>
+                Ready for when you need it: fill it in at any time, and it appears on the pricing page only when it is switched on and
+                published.
+              </p>
+              <div className={s.fields2}>
+                {textField('extraName', 'Name', 'For example: Business')}
+                {choice('extraPosition', 'Place on the page', [
+                  ['beforeEnterprise', 'Before Enterprise'],
+                  ['afterEnterprise', 'After Enterprise'],
+                ])}
+              </div>
+              {textField('extraFits', 'Line under the name', 'Who the tier is for, in a sentence')}
+              <div className={s.fields2}>
+                {choice('extraMode', 'Price', [
+                  ['price', 'Per user per month'],
+                  ['custom', 'Custom (no price shown)'],
+                ])}
+                {choice('extraCta', 'Button', [
+                  ['trial', 'Start free trial'],
+                  ['demo', 'Book a demo'],
+                  ['sales', 'Contact sales'],
+                ])}
+              </div>
+              {draft.extraMode === 'custom' ? (
+                textField('extraCustom', 'Text after “Custom”', 'For example: · annual contract')
+              ) : (
+                <>
+                  <div className={s.fields2}>
+                    {field('extraMonthly', 'Billed monthly', 'Shown with “billed monthly”', 'price')}
+                    {field('extraAnnual', 'Billed annually', 'Shown with “billed annually”', 'price')}
+                  </div>
+                  {savingLine('extraMonthly', 'extraAnnual')}
+                </>
+              )}
+              {textField(
+                'extraFeatures',
+                'Features',
+                'One per line, up to 14. Start a line with a minus (-) to show it as not included.',
+                true,
+              )}
+              {textField('extraNote', 'Line at the foot of the card', 'For example: Self-serve trial and then checkout or invoice')}
+            </section>
           </div>
 
           <div className={s.col}>
@@ -397,7 +524,7 @@ export function Dashboard({ account, onSignOut }: { account: Account; onSignOut:
                 </div>
               </div>
               <p className={s.cardSub}>How the cards on the pricing page will read with these values.</p>
-              <div className={s.previewCards}>
+              <div className={s.previewCards} data-count={extraCard ? 4 : 3}>
                 <div className={s.pCard}>
                   <b>Starter</b>
                   <span className={s.pPrice}>{cardPrice('starter')}</span>
@@ -409,11 +536,13 @@ export function Dashboard({ account, onSignOut }: { account: Account; onSignOut:
                   <span className={s.pPrice}>{cardPrice('professional')}</span>
                   <small>/ user / month, billed {preview === 'annual' ? 'annually' : 'monthly'}</small>
                 </div>
+                {v?.extra?.position !== 'afterEnterprise' && extraCard}
                 <div className={s.pCard}>
                   <b>Enterprise</b>
                   <span className={s.pPrice}>Custom</span>
                   <small>· annual contract</small>
                 </div>
+                {v?.extra?.position === 'afterEnterprise' && extraCard}
               </div>
               {checked.warnings.length > 0 && (
                 <ul className={s.warnings}>
@@ -465,12 +594,22 @@ export function Dashboard({ account, onSignOut }: { account: Account; onSignOut:
               : connected === false
                 ? 'Offline. Publishing is paused until the connection returns.'
                 : !checked.values
-                  ? 'Fix the highlighted fields to publish.'
+                  ? problems.length === 1
+                    ? `To publish, fix “${LABELS[problems[0]]}”.`
+                    : `To publish, fix “${LABELS[problems[0]]}” and ${problems.length - 1} more.`
                   : live === null
                     ? 'Ready for the first publish.'
                     : edits.length
                       ? `${edits.length} unpublished change${edits.length === 1 ? '' : 's'}`
                       : 'Everything here is live.'}
+            {live !== undefined && connected !== false && problems.length > 0 && (
+              <>
+                {' '}
+                <button type="button" className={s.linkButton} onClick={showProblems}>
+                  Show
+                </button>
+              </>
+            )}
           </p>
           <div className={s.row}>
             <button type="button" className="btn btn--secondary btn--sm" onClick={discard} disabled={!unsaved || publishing}>

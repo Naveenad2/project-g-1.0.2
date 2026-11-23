@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Icon } from '@/components/ui/Icon';
-import { DEFAULT_SAVING, formatPercent, formatPrice, subscribePricing, type Pricing } from '@/lib/pricing';
+import { DEFAULT_SAVING, EXTRA_CTA, formatPercent, formatPrice, subscribePricing, type ExtraTier, type Pricing } from '@/lib/pricing';
 import { routes } from '@/lib/routes';
 import styles from './Pricing.module.css';
 
@@ -22,6 +22,27 @@ interface Tier {
   /** The line at the foot of the card; Starter's carries the user limit. */
   note: ReactNode | ((seats: ReactNode) => ReactNode);
   recommended?: boolean;
+  /** The fourth tier's own prices (set in the pricing admin). */
+  amounts?: { monthly: number; annual: number };
+  /** The fourth tier, shown only when it is switched on in the pricing admin. */
+  extra?: boolean;
+}
+
+/** The fourth tier as a card: features starting with "-" show as not included. */
+function extraTier(x: ExtraTier): Tier {
+  return {
+    name: x.name,
+    fits: x.fits,
+    price: x.mode === 'price' ? '' : null,
+    customNote: x.mode === 'custom' ? x.custom : undefined,
+    amounts: x.mode === 'price' && x.monthly !== undefined && x.annual !== undefined ? { monthly: x.monthly, annual: x.annual } : undefined,
+    cta: { label: EXTRA_CTA[x.cta].label, href: x.cta === 'trial' ? routes.trial : routes.demo, variant: EXTRA_CTA[x.cta].variant },
+    features: x.features
+      .map((f): Feature => (f.startsWith('-') ? [f.replace(/^-\s*/, ''), false] : [f, true]))
+      .filter(([text]) => text !== ''),
+    note: x.note,
+    extra: true,
+  };
 }
 
 const tiers: Tier[] = [
@@ -90,6 +111,21 @@ const tiers: Tier[] = [
 
 const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
 
+/**
+ * The words after "Custom", e.g. "· annual contract". The leading dot joins them to "Custom" on one line; when
+ * the four-card layout puts them on a line of their own, the dot is hidden.
+ */
+function customNote(note: string | undefined): ReactNode {
+  const text = note?.trim() ?? '';
+  if (!text.startsWith('·')) return text;
+  return (
+    <>
+      <span className={styles.joiner}>· </span>
+      {text.replace(/^·\s*/, '')}
+    </>
+  );
+}
+
 /** Roll the prices in: up from below (annual or a new price) or down from above (monthly). */
 function rollPrices(root: HTMLElement | null, dir: 1 | -1) {
   root?.querySelectorAll<HTMLElement>('[data-price]').forEach((el, i) => {
@@ -154,7 +190,14 @@ export function PricingTiers() {
   }, []);
 
   // New prices (the first ones, or a change published while the page is open) roll in.
-  const signature = pricing ? JSON.stringify([pricing.currency, pricing.starter, pricing.professional]) : '';
+  const signature = pricing
+    ? JSON.stringify([
+        pricing.currency,
+        pricing.starter,
+        pricing.professional,
+        pricing.extra?.visible ? [pricing.extra.monthly, pricing.extra.annual] : null,
+      ])
+    : '';
   useEffect(() => {
     if (!signature || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     rollPrices(tiersRef.current, 1);
@@ -175,10 +218,18 @@ export function PricingTiers() {
     </>
   );
   const priceOf = (tier: Tier) => {
+    if (pricing && tier.amounts) return <span className={styles.amount}>{formatPrice(tier.amounts[period], pricing.currency)}</span>;
     if (pricing && tier.key) return <span className={styles.amount}>{formatPrice(pricing[tier.key][period], pricing.currency)}</span>;
     if (loading) return waiting(true, tier.price ?? '');
     return <span className="ph">{tier.price}</span>;
   };
+  // the fourth tier joins only when it is switched on, before or after Enterprise
+  const extra = pricing?.extra?.visible ? extraTier(pricing.extra) : null;
+  const shown = !extra
+    ? tiers
+    : pricing?.extra?.position === 'afterEnterprise'
+      ? [...tiers, extra]
+      : [...tiers.slice(0, 2), extra, ...tiers.slice(2)];
   const seats = pricing ? (
     pricing.starter.seatCap.toLocaleString('en-US')
   ) : loading ? (
@@ -208,6 +259,51 @@ export function PricingTiers() {
       ro.disconnect();
     };
   }, [yearly]);
+
+  // Cards side by side keep the blocks above their buttons (the line under the name, the price) the same
+  // height, so the buttons line up whatever the words and figures: a long price puts its period line under
+  // it while "Custom" stays on one line, and one tier's line may run longer than another's.
+  const levelKey = `${signature}|${period}|${shown.length}|${loading}`;
+  useLayoutEffect(() => {
+    const root = tiersRef.current;
+    if (!root) return;
+    const level = () => {
+      const blocks = Array.from(root.querySelectorAll<HTMLElement>('[data-level]'));
+      for (const b of blocks) b.style.minHeight = '';
+      // a row is the cards sharing a top (the raised "Most chosen" card sits a few pixels higher)
+      const groups: { top: number; kind: string; blocks: HTMLElement[] }[] = [];
+      for (const b of blocks) {
+        const top = (b.parentElement as HTMLElement).offsetTop;
+        const kind = b.dataset.level ?? '';
+        let group = groups.find((g) => g.kind === kind && Math.abs(g.top - top) < 60);
+        if (!group) groups.push((group = { top, kind, blocks: [] }));
+        group.blocks.push(b);
+      }
+      // read every height first, then write, so the page is laid out once
+      const heights = groups.map((g) => g.blocks.map((b) => b.offsetHeight));
+      groups.forEach((g, i) => {
+        if (g.blocks.length < 2) return;
+        const tallest = Math.max(...heights[i]);
+        g.blocks.forEach((b, j) => {
+          if (heights[i][j] < tallest) b.style.minHeight = `${tallest}px`;
+        });
+      });
+    };
+    level();
+    let width = root.offsetWidth;
+    const ro = new ResizeObserver(() => {
+      if (root.offsetWidth === width) return;
+      width = root.offsetWidth;
+      level();
+    });
+    ro.observe(root);
+    let alive = true;
+    void document.fonts?.ready.then(() => alive && level());
+    return () => {
+      alive = false;
+      ro.disconnect();
+    };
+  }, [levelKey]);
 
   // The cards take the change in turn: a sweep of the new colour, a small settle, and the prices roll over.
   useEffect(() => {
@@ -259,9 +355,9 @@ export function PricingTiers() {
         </button>
       </div>
 
-      <div ref={tiersRef} className={styles.tiers}>
-        {tiers.map((tier) => (
-          <article key={tier.name} className={`${styles.tier} ${tier.recommended ? styles.rec : ''}`} data-tier="">
+      <div ref={tiersRef} className={styles.tiers} data-count={shown.length}>
+        {shown.map((tier) => (
+          <article key={tier.extra ? 'extra' : tier.name} className={`${styles.tier} ${tier.recommended ? styles.rec : ''}`} data-tier="">
             {/* the card's light: teal for monthly, tangerine for annual, and the sweep that carries the change */}
             <span className={styles.light} aria-hidden="true">
               <span className={styles.washTeal} />
@@ -270,15 +366,17 @@ export function PricingTiers() {
             </span>
             {tier.recommended && <span className={styles.tag}>Most chosen</span>}
             <h2 className={styles.name}>{tier.name}</h2>
-            <p className={styles.fits}>{tier.fits}</p>
-            <div className={styles.price}>
-              {tier.price ? (
+            <p className={styles.fits} data-level="fits">
+              {tier.fits}
+            </p>
+            <div className={styles.price} data-level="price">
+              {tier.price !== null ? (
                 <p data-price="" aria-live="polite">
                   {priceOf(tier)} <small>/ user / month{billing}</small>
                 </p>
               ) : (
                 <p>
-                  Custom <small>{tier.customNote?.trim()}</small>
+                  Custom <small>{customNote(tier.customNote)}</small>
                 </p>
               )}
             </div>
@@ -286,8 +384,8 @@ export function PricingTiers() {
               {tier.cta.label}
             </ButtonLink>
             <ul className={styles.features}>
-              {tier.features.map(([text, ok]) => (
-                <li key={text} className={ok ? undefined : styles.no}>
+              {tier.features.map(([text, ok], i) => (
+                <li key={`${i}:${text}`} className={ok ? undefined : styles.no}>
                   <Icon name={ok ? 'check' : 'close'} size={15} strokeWidth={2.2} />
                   <span>
                     {!ok && <span className="sr-only">Not included: </span>}

@@ -52,13 +52,27 @@ from nowhere and is not indexed.
   - **Safety:** edits in progress are kept if someone else publishes, and leaving with unpublished changes asks first.
     The admin can change the password (after confirming the current one) or have a reset link emailed. The session
     is for that browser tab only and ends after 30 minutes without activity.
+  - **What is missing:** errors show on a field once it has been left. While anything stops publishing, the bar at
+    the foot names it ("To publish, fix “Fourth tier: name”.") with a **Show** link that highlights every such field
+    and goes to the first.
+- **A fourth tier, kept hidden:** the dashboard's “Fourth tier” card holds a whole extra tier, ready for when it is
+  needed. It is stored at `/pricing/extra` and appears on the pricing page only when its switch is on and it is
+  published; switching it off again keeps everything entered.
+  - **What can be set:** its name, the line under the name, the price (per user, billed monthly and annually, or
+    “Custom” with the words after it), the button (Start free trial, Book a demo or Contact sales), up to 14 features
+    (one per line; a line starting with a minus shows as not included), the line at the foot of the card, and its
+    place: before or after Enterprise.
+  - **On the page:** four cards sit two by two on tablets and small laptops and four across from 1280px. Side by side,
+    every price takes two lines (the figure, then its period), so the cards line up whatever the figures and currency.
+    The tier is not in the comparison table below the cards, which is fixed copy.
 - **Security:** `database.rules.json` is the real protection; the web config in `src/lib/firebase.ts` is public by
   design.
   - **Who can do what:** anyone may read `/pricing`; only the admin account (`ADMIN_UID`) may write it or read and
     add to `/pricingHistory`; everything else is closed.
   - **Server-side checks:** every value is checked on the server (types, ranges, whole numbers, a three-letter
-    currency code, the server's own time and the signed-in admin's email). Prices cannot be deleted, and history
-    entries cannot be changed or removed.
+    currency code, the server's own time and the signed-in admin's email). The fourth tier is checked the same way:
+    its fields, their lengths, at most 14 features, and prices whenever it is priced. Prices cannot be deleted, and
+    history entries cannot be changed or removed. After any change to `database.rules.json`, publish the rules again.
 - **First-time setup in the Firebase console:**
   1. **Turn on sign-in:** Authentication → Get started → Sign-in method → Email/Password → Enable.
   2. **Create the admin:** Authentication → Users → Add user, with the admin's email and password.
@@ -70,7 +84,22 @@ from nowhere and is not indexed.
     `database.rules.json` and run `npx firebase-tools deploy --only database` (project set in `.firebaserc`).
 - **Testing without the live project:** build with `NEXT_PUBLIC_FIREBASE_EMULATORS=1` and run
   `npx firebase-tools emulators:start --only auth,database` (settings in `firebase.json`). The site then talks to
-  the local Auth and Database emulators.
+  the local Auth and Database emulators. A normal build always talks to the live project and carries no emulator
+  code (`next.config.ts` fixes the flag at build time).
+
+## Booking a demo (CRM calendar)
+
+- **Everywhere on the site:** every link to the demo page (the header and its mobile menu, the hero, the week story,
+  pricing's “Contact sales”, the product and solution pages) opens the CRM's booking calendar (LeadConnector) in a
+  dialog over the page, without leaving it. The links still point to `/demo`, so they work without script, in a new
+  tab (cmd/ctrl-click) and when shared.
+- **The demo page** shows the same calendar in the page, beside its agenda.
+- **The dialog:** the page behind holds still while it is open. Escape, the close button or a click on the dimmed
+  page closes it, and so does moving to another page; on phones it fills the screen. The calendar loads on the first
+  open and is kept, so opening it again is instant and keeps what was entered. If it has not appeared after nine
+  seconds, a link offers it in a new tab.
+- **Changing it:** the calendar's address is `BOOKING_URL` in `src/lib/booking.ts`. Its length, times and questions
+  are set in the CRM.
 
 ## Typography
 
@@ -110,25 +139,38 @@ paint, so there is no flash. All colours are tokens in `src/styles/tokens.css`, 
   touch screens keep native scrolling with nothing moving against it. On phones and tablets the board sits between
   the actions and the sentence.
 - **Widget board (`ImpactMap`):** the hero's visual: the idea of the impact map in Gieom's design, built as a board
-  of glass widgets with product content from the rest of the site.
-  - **The story:** a new circular (CBUAE Circular 1/2026) drops into the regulations feed above two already mapped.
-    A light reads down the impact map, light lines run into the three policies it hits ("Update"), and the owners
-    are notified. Michael Torres approves, the acknowledgement ring fills as the readers count up to 1,240 of 1,300,
-    and linkage coverage (AML-POL-0115) fills beside.
-  - **The glass:** kept calm: a mostly solid light fill over a slight backdrop blur, a soft rim, a faint inner glow
-    and a gentle light that follows the pointer. Behind it sit a fine drafting grid and two soft lights. Touch
-    screens get the same look without backdrop blur or pointer effects, which keeps scrolling there free of
-    flicker.
-  - **Sharp text:** every widget is real text on flat layers, never 3D, scaled or rotated. Depth comes from the
-    glass, shadows, a slow float and three layers that drift apart with the pointer (2D translation only).
-    Annotations are plain text, never chips.
+  of glass widgets with product content from the rest of the site, laid out as one flow from the circular to the
+  evidence.
+  - **The layout:** a two-column grid that reads in order. Above it sit two notes ("Mapped in 4 min", "3 policies
+    hit"). On the left are the regulations feed and, under it, linkage coverage (AML-POL-0115); on the right, the
+    impact map runs the height of both. Along the foot, the acknowledgement and the approval sit side by side, then
+    the closing note ("12 circulars this quarter. 12 mapped."). Every card sits on the grid, so edges line up.
+  - **The flow:** connectors show how one step leads to the next: three wires from the new circular to the three
+    policies it hits, a line down from the impact map to the approval, and one across to the acknowledgement. Each
+    is measured from the layout (so it follows any size), drawn over a light casing (all casings first, so wires
+    that share a stretch stay clean) and joined at small nodes. Once the board is built, light runs along them in
+    order.
+  - **The story:** a new circular (CBUAE Circular 1/2026) drops into the feed above two already mapped. A light
+    reads down the impact map, and the wires draw into BCM Policy, Outsourcing Policy and Incident Procedure
+    ("Update") while the two policies without impact stay quiet. The owners are notified, Michael Torres approves,
+    and the acknowledgement ring fills as the readers count up to 1,240 of 1,300. Linkage coverage fills beside.
+  - **The glass:** kept calm: a mostly solid light fill, a soft rim, a faint inner glow and a gentle light that
+    follows the pointer, with a slight backdrop blur only under a mouse or trackpad. Behind it sit a fine drafting
+    grid and two soft lights. Touch screens get the same look without blur or pointer effects, which keeps
+    scrolling there free of flicker.
+  - **Sharp text:** every widget is real text on flat layers, never 3D, scaled or rotated, and nothing moves with
+    the pointer but the light. Annotations are plain text, never chips.
   - **The entrance:** about five seconds, played once in CSS from the page's own load (so nothing flashes and it
-    needs no script). Panes unfold from the top, and the feed makes room for the new circular. The light lines
-    (measured from the layout, with a casing and travelling pulses) and the count are run by script on the same
-    clock. Reduced motion shows the finished board.
-  - **Sizes:** the board is placed in percentages and sized in container units, so it scales as one piece. Below
-    440px wide it becomes a flowing column: the feed, the three policies hit (the lines running down the left), the
-    ring and the approval side by side, then the notes.
+    needs no script). Cards unfold in reading order, the feed makes room for the new circular, and each connector
+    draws when its step happens. The lines and the count are run by script on the same clock as the CSS. Reduced
+    motion shows the finished board.
+  - **Sizes:** the board is sized in container units, so it scales as one piece, and keeps at least 24px from the
+    screen's edge. Below 440px wide (phones) it becomes one column: the notes, the feed, then the impact map set in
+    a little with the wires running down its left into each policy, then the approval and the acknowledgement side
+    by side. Linkage coverage is left out there to keep the column short.
+- **Link demo (`LinkDemo`):** under the document card, the four steps (Select, Link, Choose clauses, Verified) sit
+  evenly spaced on a track. The line fills up to the step being shown, and an arrow rides its front and turns into a
+  tick at Verified. The replay button starts it again.
 - **Tour:** the heading, the tour's title and chapters, and a link sit beside a contained, glass-framed poster rather
   than a full-width image.
 - **Closing call to action (`CtaBand`):** open to the page, not a card. Centred copy sits on saturated tangerine
@@ -258,7 +300,8 @@ src/
                              PlatformStack index, product demos
     story/                   scene (three.js) for the How it works story
     mocks/                   Product UI mock-ups used across pages (registers, RCSA, workflow…)
-    forms/                   Field primitives, Contact/Demo/Trial forms, StaticForm
+    forms/                   Field primitives, Contact and Trial forms, StaticForm
+    booking/                 The CRM booking calendar: the dialog for every "Book a demo" link, and its frame
     pricing/, resources/     Pricing tiers (live prices) and switch, case-study and blog filters
     admin/                   Pricing admin: sign-in, setup step, dashboard, password change, form checks
     ui/                      GradientBg, Showcase, Status, Rise, Icon, Logo, ButtonLink, Section, Screenshot, VideoPlayer
@@ -270,7 +313,8 @@ src/
     geometry.ts              Layout offsets for demo cursor targets, unaffected by entrance transforms
     theme.ts                 Theme bootstrap and toggle logic
     firebase.ts              Firebase config and on-demand Database / Auth (emulators for test builds)
-    pricing.ts               Price shape, checks, formatting and the live subscription
+    pricing.ts               Price shape (with the optional fourth tier), checks, formatting and the live subscription
+    booking.ts               The CRM booking calendar's address
   styles/                    Design tokens, fonts, shared page modules
 ```
 
@@ -281,7 +325,7 @@ src/
 
 - Bracketed items such as `[Starter price]` or `[support email]` are placeholders carried over from the original
   site. They are highlighted on purpose so they are easy to find and replace.
-- The Contact, Demo and Trial forms show their confirmation state on submit. No form is connected to a backend yet,
-  as in the original prototype. The Trust, Partners, newsletter, Help search and Login forms validate and confirm
+- Booking a demo goes through the CRM's own calendar (see “Booking a demo” above). The Contact and Trial forms show
+  their confirmation state on submit; they are not connected to a backend yet, as in the original prototype. The Trust, Partners, newsletter, Help search and Login forms validate and confirm
   on the button.
 - Cards for articles, guides, roles, recordings and templates link to `#` until those pages exist.

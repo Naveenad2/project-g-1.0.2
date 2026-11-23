@@ -23,6 +23,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: { unoptimized: true },
   allowedDevOrigins: [...lanHosts, '*.local'],
+  // Always set at build time, so a normal build bakes in "live Firebase" and drops the local-emulator code;
+  // only a test build made with NEXT_PUBLIC_FIREBASE_EMULATORS=1 talks to the emulators (see the README).
+  env: { NEXT_PUBLIC_FIREBASE_EMULATORS: process.env.NEXT_PUBLIC_FIREBASE_EMULATORS === '1' ? '1' : '0' },
 };
 
 export default nextConfig;

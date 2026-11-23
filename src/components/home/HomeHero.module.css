@@ -91,10 +91,10 @@
     grid-row: 1 / -1;
     align-self: center;
     justify-self: end;
-    /* the board may reach a little into the margin on the right, so its glass has room */
-    width: calc(100% + min(var(--gutter), 48px));
+    /* the board may reach a little into the margin on the right, always keeping 24px clear of the screen edge */
+    width: calc(100% + clamp(0px, var(--gutter) - 24px, 48px));
     max-width: 700px;
-    margin: 0 calc(min(var(--gutter), 48px) * -1) 0 0;
+    margin: 0 calc(clamp(0px, var(--gutter) - 24px, 48px) * -1) 0 0;
   }
   .band {
     padding-top: clamp(28px, 3vw, 40px);

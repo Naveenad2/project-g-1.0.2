@@ -23,6 +23,58 @@ const vars = (v: Record<string, number | string>) => v as CSSProperties;
 /** The light behind each chapter moves through the week: Friday evening's tangerine to Thursday morning's teal. */
 const GLOW = ['255, 138, 36', '255, 160, 92', '120, 200, 170', '40, 190, 178', '0, 179, 170'];
 
+/** A cubic piece of the thread: start, two control points, end (x, y each). */
+type Curve = [number, number, number, number, number, number, number, number];
+/** Points along the thread and the distance travelled to each. Heights only ever grow along it. */
+type Table = { len: number[]; x: number[]; y: number[] };
+
+const STEPS_PER_CURVE = 128;
+
+/**
+ * Samples the thread in plain arithmetic: its pieces are known (a line from the origin, then one curve per
+ * chapter), so its length, the point at a length and the length at a height never need the browser to walk
+ * the path, which took hundreds of milliseconds at page load when asked a point at a time.
+ */
+function sampleThread(ox: number, oy: number, first: { x: number; y: number }, curves: Curve[]): Table {
+  const t: Table = { len: [0], x: [ox], y: [oy] };
+  let px = ox;
+  let py = oy;
+  let run = 0;
+  const add = (x: number, y: number) => {
+    run += Math.hypot(x - px, y - py);
+    t.len.push(run);
+    t.x.push(x);
+    t.y.push(y);
+    px = x;
+    py = y;
+  };
+  add(first.x, first.y);
+  for (const [x0, y0, x1, y1, x2, y2, x3, y3] of curves) {
+    for (let k = 1; k <= STEPS_PER_CURVE; k++) {
+      const u = k / STEPS_PER_CURVE;
+      const v = 1 - u;
+      const a = v * v * v;
+      const b = 3 * v * v * u;
+      const c = 3 * v * u * u;
+      const d = u * u * u;
+      add(a * x0 + b * x1 + c * x2 + d * x3, a * y0 + b * y1 + c * y2 + d * y3);
+    }
+  }
+  return t;
+}
+
+/** The last index whose value is below `v`, in a list that only grows (binary search). */
+function search(list: number[], v: number): number {
+  let lo = 0;
+  let hi = list.length - 1;
+  while (hi - lo > 1) {
+    const mid = (lo + hi) >> 1;
+    if (list[mid] < v) lo = mid;
+    else hi = mid;
+  }
+  return lo;
+}
+
 /**
  * "Every compliance week tells the same story": five moments from the circular to the auditor, under one
  * heading that carries the section's two calls to action.
@@ -76,32 +128,36 @@ export function WeekStory({
 
     /* ── The thread ── */
     let total = 1;
-    let ys: number[] = [];
-    let step = 4;
+    let table: Table = { len: [0], x: [0], y: [0] };
     let nodeLen: number[] = [];
     const state = { len: 0 };
     const lit: boolean[] = items.map(() => false);
 
     const lengthAtY = (y: number) => {
-      if (!ys.length) return 0;
-      if (y <= ys[0]) return 0;
-      if (y >= ys[ys.length - 1]) return total;
-      let lo = 0;
-      let hi = ys.length - 1;
-      while (hi - lo > 1) {
-        const mid = (lo + hi) >> 1;
-        if (ys[mid] < y) lo = mid;
-        else hi = mid;
-      }
-      const f = (y - ys[lo]) / Math.max(1e-6, ys[hi] - ys[lo]);
-      return Math.min(total, (lo + f) * step);
+      const ys = table.y;
+      const last = ys.length - 1;
+      if (last < 1 || y <= ys[0]) return 0;
+      if (y >= ys[last]) return total;
+      const i = search(ys, y);
+      const f = (y - ys[i]) / Math.max(1e-6, ys[i + 1] - ys[i]);
+      return Math.min(total, table.len[i] + (table.len[i + 1] - table.len[i]) * f);
+    };
+
+    const pointAt = (len: number) => {
+      const ls = table.len;
+      const last = ls.length - 1;
+      if (last < 1 || len <= 0) return { x: table.x[0], y: table.y[0] };
+      if (len >= ls[last]) return { x: table.x[last], y: table.y[last] };
+      const i = search(ls, len);
+      const f = (len - ls[i]) / Math.max(1e-6, ls[i + 1] - ls[i]);
+      return { x: table.x[i] + (table.x[i + 1] - table.x[i]) * f, y: table.y[i] + (table.y[i + 1] - table.y[i]) * f };
     };
 
     const render = () => {
       const len = Math.max(0, Math.min(total, state.len));
       draw.style.strokeDashoffset = `${total - len}`;
       glow.style.strokeDashoffset = `${total - len}`;
-      const p = path.getPointAtLength(len);
+      const p = pointAt(len);
       head.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
       head.style.opacity = len > 1 && len < total - 1 ? '1' : '0';
       nodeLen.forEach((nl, i) => {
@@ -133,22 +189,27 @@ export function WeekStory({
       const ox = origin.offsetLeft + origin.offsetWidth / 2;
       const oy = origin.offsetTop + origin.offsetHeight / 2;
       let d = `M ${ox} ${oy} L ${pts[0].x} ${pts[0].y}`;
+      const curves: Curve[] = [];
       for (let i = 1; i < pts.length; i++) {
         const a = pts[i - 1];
         const b = pts[i];
         const dy = b.y - a.y;
         const side = i % 2 ? 1 : -1;
-        d += ` C ${a.x + side * swing} ${a.y + dy * 0.36} ${b.x + side * swing} ${b.y - dy * 0.36} ${b.x} ${b.y}`;
+        const c: Curve = [a.x, a.y, a.x + side * swing, a.y + dy * 0.36, b.x + side * swing, b.y - dy * 0.36, b.x, b.y];
+        curves.push(c);
+        d += ` C ${c[2]} ${c[3]} ${c[4]} ${c[5]} ${c[6]} ${c[7]}`;
       }
       for (const el of [path, draw, glow]) el.setAttribute('d', d);
       grad.setAttribute('y1', `${oy}`);
       grad.setAttribute('y2', `${pts[pts.length - 1].y}`);
-      total = Math.max(1, path.getTotalLength());
-      step = Math.max(2, total / 1400);
-      ys = [];
-      for (let l = 0; l <= total; l += step) ys.push(path.getPointAtLength(l).y);
+      table = sampleThread(ox, oy, pts[0], curves);
+      total = Math.max(1, table.len[table.len.length - 1]);
       nodeLen = pts.map((p) => lengthAtY(p.y));
-      for (const el of [draw, glow]) el.style.strokeDasharray = `${total} ${total}`;
+      // dashes are counted in the table's own length, so the drawn part always ends exactly at the head
+      for (const el of [draw, glow]) {
+        el.setAttribute('pathLength', `${total}`);
+        el.style.strokeDasharray = `${total} ${total}`;
+      }
       render();
     };
 

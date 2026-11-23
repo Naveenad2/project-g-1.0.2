@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Tiles } from '@/components/blocks/Tiles';
-import { DemoForm } from '@/components/forms/DemoForm';
+import { BookingFrame } from '@/components/booking/BookingFrame';
 import { ArrowLink } from '@/components/ui/ButtonLink';
 import { Section } from '@/components/ui/Section';
 import { routes } from '@/lib/routes';
@@ -58,7 +58,7 @@ export default function DemoPage() {
               </ol>
             </div>
             <div className={`is-light ${l.formCol}`}>
-              <DemoForm />
+              <BookingFrame className={l.booking} />
             </div>
           </div>
         </div>

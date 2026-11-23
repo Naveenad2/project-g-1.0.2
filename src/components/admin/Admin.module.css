@@ -613,6 +613,81 @@ button:disabled {
   .previewCards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  .previewCards[data-count='4'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pExtra {
+  border-color: color-mix(in srgb, var(--brand-orange) 45%, var(--line));
+  background: color-mix(in srgb, var(--brand-orange) 6%, var(--surface));
+}
+
+/* text areas and a field in error outside an affix */
+.area {
+  min-height: 132px;
+  padding: 12px 14px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.inputInvalid,
+.inputInvalid:focus {
+  border-color: #d64545;
+  box-shadow: 0 0 0 3px color-mix(in srgb, #d64545 16%, transparent);
+}
+
+/* on / off switch for the fourth tier */
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.switch input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.switchTrack {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--line-strong);
+  transition: background-color 220ms var(--ease);
+}
+
+.switchThumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 45, 61, 0.35);
+  transition: transform 220ms var(--ease-out);
+}
+
+.switch input:checked + .switchTrack {
+  background: var(--brand-teal-bright);
+}
+
+.switch input:checked + .switchTrack .switchThumb {
+  transform: translateX(18px);
+}
+
+.switch input:focus-visible + .switchTrack {
+  outline: 2px solid var(--brand-teal-bright);
+  outline-offset: 2px;
 }
 
 .pCard {

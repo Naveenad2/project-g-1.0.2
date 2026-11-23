@@ -12,6 +12,29 @@ export interface TierPrice {
   annual: number;
 }
 
+/** Where the fourth tier's button goes. */
+export type ExtraCta = 'trial' | 'demo' | 'sales';
+
+/**
+ * A fourth tier, kept ready and hidden until it is switched on in the pricing admin. Everything on its card is
+ * set there: name, line, price (per user, or "Custom"), button, features and the line at its foot.
+ */
+export interface ExtraTier {
+  visible: boolean;
+  name: string;
+  fits: string;
+  mode: 'price' | 'custom';
+  monthly?: number;
+  annual?: number;
+  /** After "Custom", e.g. "· annual contract". */
+  custom: string;
+  cta: ExtraCta;
+  /** One per line; a line starting with "-" shows as not included. */
+  features: string[];
+  note: string;
+  position: 'beforeEnterprise' | 'afterEnterprise';
+}
+
 export interface PricingValues {
   /** ISO 4217 code, e.g. USD. */
   currency: string;
@@ -22,6 +45,8 @@ export interface PricingValues {
     seatCap: number;
   };
   professional: TierPrice;
+  /** The fourth tier, when one has been set up. */
+  extra?: ExtraTier;
 }
 
 export interface Pricing extends PricingValues {
@@ -50,6 +75,18 @@ export const LIMITS = {
   price: 10_000_000,
   seats: 1_000_000,
   saving: 90,
+  name: 40,
+  fits: 200,
+  custom: 60,
+  feature: 120,
+  features: 14,
+  note: 140,
+};
+
+export const EXTRA_CTA: Record<ExtraCta, { label: string; variant: 'secondary' | 'dark' }> = {
+  trial: { label: 'Start free trial', variant: 'secondary' },
+  demo: { label: 'Book a demo', variant: 'secondary' },
+  sales: { label: 'Contact sales', variant: 'dark' },
 };
 
 const isNum = (v: unknown, min: number, max: number): v is number => typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max;
@@ -59,6 +96,41 @@ const tier = (raw: unknown): TierPrice | null => {
   const { monthly, annual } = raw as Record<string, unknown>;
   return isNum(monthly, 0, LIMITS.price) && isNum(annual, 0, LIMITS.price) ? { monthly, annual } : null;
 };
+
+const isText = (v: unknown, max: number, min = 0): v is string => typeof v === 'string' && v.length >= min && v.length <= max;
+
+/** The fourth tier, if it is complete and valid; anything else means "no fourth tier". */
+function parseExtra(raw: unknown): ExtraTier | undefined {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const r = raw as Record<string, unknown>;
+  if (typeof r.visible !== 'boolean' || !isText(r.name, LIMITS.name, 1)) return undefined;
+  if (r.mode !== 'price' && r.mode !== 'custom') return undefined;
+  if (r.cta !== 'trial' && r.cta !== 'demo' && r.cta !== 'sales') return undefined;
+  if (r.position !== 'beforeEnterprise' && r.position !== 'afterEnterprise') return undefined;
+  const fits = isText(r.fits, LIMITS.fits) ? r.fits : '';
+  const note = isText(r.note, LIMITS.note) ? r.note : '';
+  const custom = isText(r.custom, LIMITS.custom) ? r.custom : '';
+  // the database keeps a list as an object keyed 0, 1, 2…
+  const list = Array.isArray(r.features) ? r.features : r.features && typeof r.features === 'object' ? Object.values(r.features) : [];
+  const features = list.filter((f): f is string => isText(f, LIMITS.feature, 1)).slice(0, LIMITS.features);
+  if (r.mode === 'price') {
+    if (!isNum(r.monthly, 0, LIMITS.price) || !isNum(r.annual, 0, LIMITS.price)) return undefined;
+    return {
+      visible: r.visible,
+      name: r.name,
+      fits,
+      mode: 'price',
+      monthly: r.monthly,
+      annual: r.annual,
+      custom,
+      cta: r.cta,
+      features,
+      note,
+      position: r.position,
+    };
+  }
+  return { visible: r.visible, name: r.name, fits, mode: 'custom', custom, cta: r.cta, features, note, position: r.position };
+}
 
 /** Accepts only a complete, valid set of prices; anything else is treated as "no prices yet". */
 export function parsePricing(raw: unknown): Pricing | null {
@@ -76,6 +148,7 @@ export function parsePricing(raw: unknown): Pricing | null {
     annualSaving: r.annualSaving,
     starter: { ...starter, seatCap },
     professional,
+    extra: parseExtra(r.extra),
     updatedAt: typeof r.updatedAt === 'number' ? r.updatedAt : undefined,
     updatedBy: typeof r.updatedBy === 'string' ? r.updatedBy : undefined,
   };
@@ -83,12 +156,14 @@ export function parsePricing(raw: unknown): Pricing | null {
 
 /** Just the values (without who and when), as stored in the history and compared in the admin. */
 export function valuesOf(p: PricingValues): PricingValues {
-  return {
+  const v: PricingValues = {
     currency: p.currency,
     annualSaving: p.annualSaving,
     starter: { monthly: p.starter.monthly, annual: p.starter.annual, seatCap: p.starter.seatCap },
     professional: { monthly: p.professional.monthly, annual: p.professional.annual },
   };
+  if (p.extra) v.extra = { ...p.extra, features: [...p.extra.features] };
+  return v;
 }
 
 /** "$49", "₹3,999", "AED 99"; decimals only when the price has them. */

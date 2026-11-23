@@ -148,23 +148,54 @@
   .tiers {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .tier:not(:last-child) .fits {
+  .tiers:not([data-count='4']) .tier:not(:last-child) .fits {
     min-height: 4.65em;
   }
-  .tier:last-child {
+  .tiers:not([data-count='4']) .tier:last-child {
     grid-column: 1 / -1;
   }
-  .tier:last-child .fits {
+  .tiers:not([data-count='4']) .tier:last-child .fits {
     min-height: 0;
   }
-  .tier:last-child .features {
+  .tiers:not([data-count='4']) .tier:last-child .features {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 28px;
   }
-  .tier:last-child > :global(.btn) {
+  .tiers:not([data-count='4']) .tier:last-child > :global(.btn) {
     align-self: flex-start;
     width: auto;
     min-width: 240px;
+  }
+}
+
+/* With the fourth tier switched on: two by two up to wide screens, then four across */
+@media (min-width: 700px) and (max-width: 1279.98px) {
+  .tiers[data-count='4'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tiers[data-count='4'] .fits {
+    min-height: 4.65em;
+  }
+}
+
+@media (min-width: 1280px) {
+  .tiers[data-count='4'] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .tiers[data-count='4'] .fits {
+    min-height: 6.2em;
+  }
+}
+
+/* Four cards side by side: every price on two lines (the figure, then its period), so the cards line up
+   whatever the figures and currency */
+@media (min-width: 700px) {
+  .tiers[data-count='4'] .price small {
+    display: block;
+  }
+  .tiers[data-count='4'] .joiner {
+    display: none;
   }
 }
 

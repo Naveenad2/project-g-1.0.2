@@ -3,11 +3,19 @@ import type Lenis from 'lenis';
 /** The page's smooth-scroll instance, when motion is allowed. */
 export const scrollState: { lenis: Lenis | null } = { lenis: null };
 
-/** Pause or resume smooth scrolling (for example while the mobile menu is open). */
+/** How many things hold the page still right now (the mobile menu, the booking calendar…). */
+let locks = 0;
+
+/**
+ * Pause or resume smooth scrolling (for example while the mobile menu is open). Every lock is paired with an
+ * unlock, and scrolling resumes only when the last one lets go: "Book a demo" in the mobile menu closes the menu
+ * while it opens the calendar, and the menu letting go must not wake the page behind the calendar.
+ */
 export function lockScroll(lock: boolean) {
+  locks = Math.max(0, locks + (lock ? 1 : -1));
   const lenis = scrollState.lenis;
   if (!lenis) return;
-  if (lock) lenis.stop();
+  if (locks > 0) lenis.stop();
   else lenis.start();
 }
 

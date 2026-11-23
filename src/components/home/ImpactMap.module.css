@@ -1,6 +1,7 @@
-/* ── The hero's board: liquid-glass widgets over soft light ──
-   Placed in percentages and sized in container units, so it scales as one piece; below 440px wide it
-   becomes a flowing column with the text kept readable. */
+/* ── The hero's board: Gieom's impact map as widgets on one grid, with the flow drawn between them ──
+   Wide boards read clockwise: the regulations feed (top left) → the impact map (right) → the approval
+   (bottom right) → the acknowledgement (bottom left), with linkage coverage under the feed. Narrow boards
+   (phones) read top to bottom. Sizes follow the board's own width (container units), so it scales as one. */
 .wrap {
   container-type: inline-size;
   width: 100%;
@@ -13,17 +14,32 @@
   --pad: clamp(10px, 2cqw, 15px);
   --r: clamp(12px, 2.4cqw, 18px);
   --gap: 6px;
+  /* the gutter between the columns carries the lines from the circular to the policies */
+  --cg: clamp(22px, 5.4cqw, 38px);
+  --rg: clamp(10px, 2.2cqw, 14px);
   position: relative;
-  aspect-ratio: 0.98;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  grid-template-areas:
+    'time hits'
+    'feed impact'
+    'cover impact'
+    'ack approve'
+    'cap cap';
+  grid-template-rows: auto auto 1fr auto auto;
+  column-gap: var(--cg);
+  row-gap: var(--rg);
   color: var(--text);
   font-family: var(--font-sans);
   line-height: 1.3;
 }
 
-/* ── Light for the glass to catch: a fine drafting grid and two soft lights ── */
+/* ── Light behind the board: a fine drafting grid and two soft lights ── */
 .mesh {
   position: absolute;
   inset: -4%;
+  z-index: -1;
   background-image:
     linear-gradient(rgba(15, 45, 61, 0.075) 1px, transparent 1px), linear-gradient(90deg, rgba(15, 45, 61, 0.075) 1px, transparent 1px);
   background-size: 34px 34px;
@@ -40,47 +56,100 @@
 
 .orb {
   position: absolute;
+  z-index: -1;
   border-radius: 50%;
+  aspect-ratio: 1;
   pointer-events: none;
 }
 
 .orbTeal {
-  left: 34%;
-  top: 4%;
-  width: 64%;
-  aspect-ratio: 1;
-  background: radial-gradient(closest-side, rgba(0, 179, 170, 0.5), rgba(0, 179, 170, 0.16) 55%, transparent);
+  top: 2%;
+  left: 38%;
+  width: 62%;
+  background: radial-gradient(closest-side, rgba(0, 179, 170, 0.46), rgba(0, 179, 170, 0.14) 55%, transparent);
 }
 
 .orbWarm {
-  left: -2%;
-  top: 44%;
-  width: 54%;
-  aspect-ratio: 1;
-  background: radial-gradient(closest-side, rgba(255, 138, 36, 0.46), rgba(255, 138, 36, 0.14) 55%, transparent);
+  top: 46%;
+  left: -4%;
+  width: 56%;
+  background: radial-gradient(closest-side, rgba(255, 138, 36, 0.42), rgba(255, 138, 36, 0.12) 55%, transparent);
 }
 
-/* ── Layers that drift apart in depth with the pointer ── */
-.layer {
+/* ── The flow: lines measured from the layout, drawn once, then light runs along them ── */
+.lines {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  overflow: visible;
   pointer-events: none;
 }
 
-.wires {
-  position: absolute;
-  inset: 0;
-  overflow: visible;
+.casing,
+.line,
+.pulse {
+  fill: none;
+  stroke-linecap: round;
+}
+
+/* a light casing under each line, so it reads over the glass and the light behind */
+.casing {
+  stroke: rgba(255, 255, 255, 0.82);
+  stroke-width: 5;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 0;
+}
+
+:root[data-theme='dark'] .casing {
+  stroke: rgba(15, 45, 61, 0.72);
+}
+
+.line {
+  stroke: url(#impact-wire) var(--brand-orange);
+  stroke-width: 2;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 0;
+}
+
+/* the hand-offs (down to the approval, across to the acknowledgement) are straight, in teal */
+.lineGroup[data-kind='link'] .line {
+  stroke: var(--brand-teal-bright);
+}
+
+.pulse {
+  stroke: #ffffff;
+  stroke-width: 2.6;
+  stroke-dasharray: 0.08 1.2;
+  stroke-dashoffset: 0.08;
+  opacity: 0;
+}
+
+:root[data-theme='dark'] .pulse {
+  stroke: #ffe3c2;
+}
+
+.node {
+  fill: var(--brand-teal-bright);
+  stroke: #ffffff;
+  stroke-width: 1.5;
+}
+
+.lineGroup[data-kind='map'] .node:first-of-type {
+  fill: var(--brand-orange);
+}
+
+:root[data-theme='dark'] .node {
+  stroke: #12384a;
 }
 
 /* ── Glass, kept calm: a mostly solid light fill, a soft rim, light from the top left ── */
 .glass {
   --mx: -500px;
   --my: -500px;
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  width: var(--w);
+  position: relative;
+  z-index: 1;
+  min-width: 0;
   isolation: isolate;
   overflow: hidden;
   border: 1px solid transparent;
@@ -187,6 +256,7 @@
 .headText {
   display: grid;
   gap: 2px;
+  min-width: 0;
 }
 
 .title {
@@ -204,11 +274,8 @@
 
 /* ── The regulations feed: the new circular drops in at the top ── */
 .feed {
-  --x: 0%;
-  --y: 8%;
-  --w: 40%;
-  --at: 300ms;
-  --float: 7.2s;
+  grid-area: feed;
+  --at: 200ms;
 }
 
 .feedList {
@@ -227,7 +294,7 @@
   padding: 8px 10px;
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: calc(var(--r) - 5px);
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.62);
   font-size: var(--t2);
 }
 
@@ -253,7 +320,7 @@
 
 .isNew {
   border-color: rgba(255, 138, 36, 0.85);
-  background: rgba(255, 244, 233, 0.72);
+  background: rgba(255, 244, 233, 0.8);
   box-shadow: 0 0 0 3px rgba(255, 138, 36, 0.14);
 }
 
@@ -307,26 +374,28 @@
   height: auto;
 }
 
-/* ── The impact map ── */
-.panel {
-  --x: 49%;
-  --y: 14%;
-  --w: 51%;
-  --at: 900ms;
-  --float: 9s;
+/* ── The impact map: spans the feed and the coverage beside it ── */
+.impact {
+  grid-area: impact;
+  display: flex;
+  flex-direction: column;
+  --at: 350ms;
 }
 
-.panel .head {
+.impactHead {
   border-bottom: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
 }
 
 .live {
+  flex: none;
   font-size: var(--t3);
 }
 
 .rows {
   position: relative;
   display: grid;
+  flex: 1;
+  grid-auto-rows: 1fr;
   padding: 4px calc(var(--pad) * 0.55);
 }
 
@@ -346,7 +415,7 @@
   border-top: 1px solid color-mix(in srgb, var(--ink) 7%, transparent);
 }
 
-/* a policy the circular hits: tinted as its light line arrives */
+/* a policy the circular hits: tinted as its line arrives */
 .row[data-hit]::before {
   content: '';
   position: absolute;
@@ -357,23 +426,23 @@
 }
 
 .row:nth-child(1) {
-  --at: 2750ms;
+  --at: 2850ms;
 }
 
 .row:nth-child(2) {
-  --at: 2900ms;
+  --at: 3000ms;
 }
 
 .row:nth-child(3) {
-  --at: 3050ms;
+  --at: 3150ms;
 }
 
 .row:nth-child(4) {
-  --at: 3250ms;
+  --at: 3300ms;
 }
 
 .row:nth-child(5) {
-  --at: 3350ms;
+  --at: 3400ms;
 }
 
 .rowText {
@@ -451,18 +520,18 @@
   font-size: var(--t3);
 }
 
-/* ── Linkage coverage ── */
+/* ── Linkage coverage: under the feed ── */
 .coverage {
-  --x: 3%;
-  --y: 57%;
-  --w: 41%;
-  --at: 600ms;
-  --float: 8.2s;
+  grid-area: cover;
+  display: flex;
+  flex-direction: column;
+  --at: 500ms;
 }
 
 .bars {
   display: grid;
   gap: 7px;
+  margin-bottom: calc(var(--pad) * 0.8);
   padding: 0 var(--pad);
 }
 
@@ -513,19 +582,23 @@
   background: var(--brand-teal-bright);
 }
 
+.barRow:nth-child(1) {
+  --bar: 1000ms;
+}
+
 .barRow:nth-child(2) {
-  --bar: 1250ms;
+  --bar: 1150ms;
 }
 
 .barRow:nth-child(3) {
-  --bar: 1400ms;
+  --bar: 1300ms;
 }
 
 .warn {
   display: flex;
   align-items: flex-start;
   gap: 7px;
-  margin: calc(var(--pad) * 0.8) var(--pad) var(--pad);
+  margin: auto var(--pad) var(--pad);
   padding-top: calc(var(--pad) * 0.7);
   border-top: 1px dashed color-mix(in srgb, var(--ink) 18%, transparent);
   color: var(--ink);
@@ -543,23 +616,29 @@
 }
 
 /* ── The approval ── */
-.toast {
-  --x: 56%;
-  --y: 6%;
-  --w: 44%;
-  --at: 3700ms;
-  --float: 6.6s;
+.approve {
+  grid-area: approve;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-content: space-between;
+  gap: 12px;
+  /* a little more room above, for the line down from the impact map */
+  margin-top: clamp(6px, 1.6cqw, 12px);
+  padding: var(--pad);
+  --at: 800ms;
+}
+
+.who {
+  display: flex;
   align-items: center;
   gap: 10px;
-  padding: calc(var(--pad) * 0.75) var(--pad);
+  min-width: 0;
 }
 
 .avatar {
   display: grid;
   place-items: center;
-  width: clamp(26px, 4.6cqw, 32px);
+  flex: none;
+  width: clamp(28px, 5cqw, 36px);
   aspect-ratio: 1;
   border-radius: 50%;
   background: linear-gradient(140deg, #00b3aa, #00807a);
@@ -568,47 +647,50 @@
   font-weight: 700;
 }
 
-.toastText {
+.whoText {
   display: grid;
   gap: 1px;
   min-width: 0;
   font-size: var(--t2);
 }
 
-.toastText b {
+.whoText b {
   font-weight: 600;
 }
 
-.toastText span {
+.whoText span {
   color: var(--muted);
   font-size: var(--t3);
 }
 
 .approved {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
+  padding: 8px 10px;
+  border-radius: calc(var(--r) - 6px);
+  background: color-mix(in srgb, var(--success) 11%, transparent);
   color: var(--success);
-  font-size: var(--t3);
+  font-size: var(--t2);
   font-weight: 700;
 }
 
 .approved svg {
   width: 15px;
   height: 15px;
+  flex: none;
 }
 
 /* ── Acknowledgement: a ring that fills as people read ── */
 .ack {
-  --x: 63%;
-  --y: 68%;
-  --w: 31%;
-  --at: 3900ms;
-  --float: 7.6s;
+  grid-area: ack;
   display: grid;
+  align-content: start;
   justify-items: center;
   gap: 8px;
+  margin-top: clamp(6px, 1.6cqw, 12px);
   padding: var(--pad);
+  --at: 650ms;
 }
 
 .ack .title {
@@ -619,7 +701,7 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 72%;
+  width: min(64%, 124px);
   aspect-ratio: 1;
 }
 
@@ -638,7 +720,7 @@
 
 .ringArc {
   fill: none;
-  stroke: url(#ack-ring);
+  stroke: url(#ack-ring) var(--brand-teal-bright);
   stroke-width: 10;
   stroke-linecap: round;
   stroke-dasharray: 1 1;
@@ -667,65 +749,16 @@
   font-size: var(--t3);
 }
 
-/* ── Light lines ── */
-.wire {
-  fill: none;
-  stroke: url(#impact-wire);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: 0;
-}
-
-/* a light casing under each line, so it reads over the glass and the light behind */
-.wire.casing {
-  stroke: rgba(255, 255, 255, 0.8);
-  stroke-width: 5;
-}
-
-:root[data-theme='dark'] .wire.casing {
-  stroke: rgba(15, 45, 61, 0.72);
-}
-
-.pulse {
-  fill: none;
-  stroke: #ffffff;
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-dasharray: 0.07 1.2;
-  stroke-dashoffset: 0.07;
-  opacity: 0;
-}
-
-:root[data-theme='dark'] .pulse {
-  stroke: #ffe3c2;
-}
-
-.node {
-  fill: var(--brand-teal-bright);
-  stroke: #ffffff;
-  stroke-width: 1.5;
-}
-
-.origin {
-  fill: var(--brand-orange);
-}
-
-:root[data-theme='dark'] .node {
-  stroke: #12384a;
-}
-
 /* ── Annotations: plain text, never chips ── */
 .note,
 .caption {
-  position: absolute;
   display: flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
   color: var(--ink);
   font-size: var(--t2);
   font-weight: 600;
-  white-space: nowrap;
   text-shadow:
     0 0 10px var(--bg),
     0 0 3px var(--bg);
@@ -739,9 +772,8 @@
 }
 
 .time {
-  left: 0.5%;
-  top: 1%;
-  --at: 4400ms;
+  grid-area: time;
+  --at: 150ms;
 }
 
 .time svg {
@@ -749,9 +781,8 @@
 }
 
 .hits {
-  left: 3%;
-  top: 49.5%;
-  --at: 4300ms;
+  grid-area: hits;
+  --at: 3200ms;
 }
 
 .hits svg {
@@ -759,9 +790,8 @@
 }
 
 .caption {
-  left: 3%;
-  bottom: 0;
-  --at: 4600ms;
+  grid-area: cap;
+  --at: 5000ms;
   font-weight: 500;
 }
 
@@ -777,26 +807,26 @@
 /* ── The entrance: plays once, from the page's own load, without script ── */
 @media (prefers-reduced-motion: no-preference) {
   .glass {
-    animation: glass-in 950ms var(--ease-out) var(--at, 0ms) both;
-  }
-  .toast {
-    animation: glass-in-x 900ms var(--ease-out) var(--at, 0ms) both;
+    animation: glass-in 900ms var(--ease-out) var(--at, 0ms) both;
   }
   .note,
   .caption {
-    animation: im-in 800ms var(--ease-out) var(--at, 0ms) both;
+    animation: im-in 700ms var(--ease-out) var(--at, 0ms) both;
   }
   /* the feed: the two mapped circulars start a slot higher, then make room for the new one */
   .feedRow {
     animation:
-      im-fade 600ms var(--ease) 650ms both,
-      feed-shift 850ms var(--ease-out) 1500ms both;
+      im-fade 600ms var(--ease) 600ms both,
+      feed-shift 850ms var(--ease-out) 1200ms both;
   }
   .isNew {
-    animation: feed-new 800ms var(--ease-out) 1550ms both;
+    animation: feed-new 800ms var(--ease-out) 1250ms both;
   }
   .scan i {
-    animation: im-fill 1000ms var(--ease-out) 1950ms both;
+    animation: im-fill 1000ms var(--ease-out) 1600ms both;
+  }
+  .beam {
+    animation: im-beam 1400ms cubic-bezier(0.45, 0, 0.25, 1) 2200ms both;
   }
   .row[data-hit]::before {
     animation: im-fade 700ms var(--ease) var(--at) both;
@@ -809,9 +839,6 @@
     --fx: 8px;
     --fy: 0px;
   }
-  .beam {
-    animation: im-beam 1400ms cubic-bezier(0.45, 0, 0.25, 1) 2250ms both;
-  }
   .bar i {
     animation: im-fill 1000ms var(--ease-out) 3450ms both;
   }
@@ -819,58 +846,37 @@
     animation: im-fade 600ms var(--ease) 3650ms both;
   }
   .track i {
-    animation: im-fill 1100ms var(--ease-out) var(--bar, 1100ms) both;
+    animation: im-fill 1000ms var(--ease-out) var(--bar, 1000ms) both;
   }
   .warn {
-    animation: im-fade 600ms var(--ease) 2300ms both;
-  }
-  .tick {
-    animation: im-tick 520ms var(--ease) 4150ms both;
+    animation: im-fade 600ms var(--ease) 1900ms both;
   }
   .approved {
-    animation: im-fade 400ms var(--ease) 4100ms both;
+    animation: im-in 600ms var(--ease-out) 4300ms both;
+  }
+  .tick {
+    animation: im-tick 520ms var(--ease) 4380ms both;
   }
   .ringArc {
-    animation: im-ring 1500ms cubic-bezier(0.22, 1, 0.36, 1) 4000ms both;
+    animation: im-ring 1500ms cubic-bezier(0.22, 1, 0.36, 1) 4900ms both;
   }
   .node {
     animation: im-fade 400ms var(--ease) both;
   }
-  .origin {
-    animation-delay: 2300ms;
-  }
+  /* then light keeps running along the flow, in order: into the policies, down, across */
   .pulse {
-    animation: im-pulse 2.8s linear infinite;
+    animation: im-pulse 3.2s linear infinite;
   }
   .live svg {
     animation: im-breathe 2.4s var(--ease) 3s infinite;
   }
-  /* with a mouse or trackpad: the board breathes */
-  @media (hover: hover) {
-    .glass {
-      animation:
-        glass-in 950ms var(--ease-out) var(--at, 0ms) both,
-        im-float var(--float, 8s) ease-in-out calc(var(--at, 0ms) + 1200ms) infinite alternate;
-    }
-    .toast {
-      animation:
-        glass-in-x 900ms var(--ease-out) var(--at, 0ms) both,
-        im-float var(--float, 8s) ease-in-out calc(var(--at, 0ms) + 1200ms) infinite alternate;
-    }
-    .orbTeal {
-      animation: im-drift 17s ease-in-out infinite alternate;
-    }
-    .orbWarm {
-      animation: im-drift 21s ease-in-out -6s infinite alternate-reverse;
-    }
-  }
 }
 
-/* panes unfold from the top as they arrive (the clip opens past the edges, so the shadow is never cut) */
+/* cards unfold from the top as they arrive (the clip opens past the edges, so the shadow is never cut) */
 @keyframes glass-in {
   from {
     opacity: 0;
-    transform: translateY(22px);
+    transform: translateY(18px);
     clip-path: inset(0 0 100% 0 round var(--r));
   }
   to {
@@ -878,17 +884,10 @@
   }
 }
 
-@keyframes glass-in-x {
-  from {
-    opacity: 0;
-    transform: translateX(28px);
-  }
-}
-
 @keyframes im-in {
   from {
     opacity: 0;
-    transform: translate(var(--fx, 0px), var(--fy, 14px));
+    transform: translate(var(--fx, 0px), var(--fy, 12px));
   }
 }
 
@@ -951,29 +950,18 @@
   }
 }
 
-@keyframes im-float {
-  to {
-    translate: 0 -6px;
-  }
-}
-
-@keyframes im-drift {
-  to {
-    translate: -6% 5%;
-  }
-}
-
 @keyframes im-pulse {
   0% {
     opacity: 0;
-    stroke-dashoffset: 0.07;
+    stroke-dashoffset: 0.08;
   }
-  10% {
+  8% {
     opacity: 1;
   }
-  80% {
+  42% {
     opacity: 1;
   }
+  50%,
   100% {
     opacity: 0;
     stroke-dashoffset: -1;
@@ -986,87 +974,65 @@
   }
 }
 
-/* ── Narrow (phones): one flowing column, the light lines running down the left ── */
+/* Wide boards: the ring sits beside its title, so the two cards of the last row are the same compact height */
+@container (min-width: 440px) {
+  .ack {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+    align-items: center;
+    justify-items: start;
+    gap: 12px;
+  }
+  .ack .ring {
+    width: clamp(76px, 15.5cqw, 100px);
+  }
+}
+
+/* ── Narrow (phones): one column, read from top to bottom ──
+   The impact map steps in a little, so the lines from the circular run down the left and into each policy.
+   Linkage coverage is left out at this size so the board stays within the first screens. */
 @container (max-width: 439.98px) {
   .map {
-    --t1: 13px;
-    --t2: 11.5px;
-    --t3: 10.5px;
-    --pad: 11px;
-    --r: 14px;
-    display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
-      'time time'
+      'time hits'
       'feed feed'
-      'panel panel'
-      'ack toast'
-      'hits hits'
+      'impact impact'
+      'approve ack'
       'cap cap';
-    gap: 10px;
-    aspect-ratio: auto;
+    grid-template-rows: none;
+    column-gap: 12px;
+    row-gap: 12px;
   }
-  /* the layers stop being separate planes (no pointer parallax on phones) and their panes join the flow */
-  .layer {
-    display: contents;
-  }
-  .glass,
-  .note,
-  .caption {
-    position: relative;
-    left: auto;
-    top: auto;
-    right: auto;
-    bottom: auto;
-    z-index: 1;
-    width: auto;
-  }
-  .orbTeal {
-    left: 20%;
-    top: 18%;
-    width: 90%;
-  }
-  .orbWarm {
-    left: -20%;
-    top: 58%;
-    width: 80%;
-  }
-  .time {
-    grid-area: time;
-  }
-  .feed {
-    grid-area: feed;
-  }
-  .panel {
-    grid-area: panel;
-    margin: 24px 0 0 13%;
-  }
-  .row:not([data-hit]) {
-    display: none;
+  .impact {
+    margin: 14px 0 0 18px;
   }
   .coverage {
     display: none;
   }
+  .approve,
   .ack {
-    grid-area: ack;
+    margin-top: 10px;
+  }
+  .who {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
   }
   .ring {
-    width: 64%;
+    width: min(70%, 110px);
   }
-  .toast {
-    grid-area: toast;
-    align-self: start;
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-  .approved {
-    grid-column: 1 / -1;
+  .note {
+    font-size: var(--t3);
   }
   .hits {
-    grid-area: hits;
-    margin-top: 6px;
+    justify-content: flex-end;
   }
-  .caption {
-    grid-area: cap;
-    white-space: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ringArc,
+  .tick {
+    animation: none;
   }
 }

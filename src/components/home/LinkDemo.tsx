@@ -267,12 +267,29 @@ export function LinkDemo() {
         </div>
 
         <div className={d.steps}>
-          <ol style={{ '--progress': Math.max(0, stepIndex - 1) / 3 } as React.CSSProperties}>
-            <li className={on(L >= 2)}>Select</li>
-            <li className={on(L >= 4)}>Link</li>
-            <li className={on(L >= 6)}>Choose clauses</li>
-            <li className={on(L >= 11)}>Verified</li>
-          </ol>
+          {/* four evenly spaced steps on a track; an arrow travels to the step being shown */}
+          <div className={d.stepper} style={{ '--progress': Math.max(0, stepIndex - 1) / 3 } as React.CSSProperties}>
+            <span className={d.stepTrack} aria-hidden="true">
+              <i className={d.stepFill} />
+            </span>
+            <ol>
+              <li className={`${on(L >= 2)} ${stepIndex === 1 ? d.now : ''}`}>Select</li>
+              <li className={`${on(L >= 4)} ${stepIndex === 2 ? d.now : ''}`}>Link</li>
+              <li className={`${on(L >= 6)} ${stepIndex === 3 ? d.now : ''}`}>Choose clauses</li>
+              <li className={`${on(L >= 11)} ${stepIndex === 4 ? d.now : ''}`}>Verified</li>
+            </ol>
+            {/* after the list, so the marker rides above the step points */}
+            <span className={d.stepRun} aria-hidden="true">
+              <span className={`${d.stepMark} ${stepIndex === 4 ? d.stepDone : ''}`}>
+                <svg viewBox="0 0 12 12" className={d.stepArrow}>
+                  <path d="M4.4 2.6 7.8 6l-3.4 3.4" />
+                </svg>
+                <svg viewBox="0 0 12 12" className={d.stepTick}>
+                  <path d="m3 6.3 2.1 2.1L9.1 4.2" />
+                </svg>
+              </span>
+            </span>
+          </div>
           <button type="button" onClick={replay} className={d.replay} aria-label="Replay the demonstration" title="Replay">
             <Icon name="replay" size={16} />
           </button>
