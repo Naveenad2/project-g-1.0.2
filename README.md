@@ -171,17 +171,18 @@ paint, so there is no flash. All colours are tokens in `src/styles/tokens.css`, 
 - **Link demo (`LinkDemo`):** under the document card, the four steps (Select, Link, Choose clauses, Verified) sit
   evenly spaced on a track. The line fills up to the step being shown, and an arrow rides its front and turns into a
   tick at Verified. The replay button starts it again.
-- **Trusted by Leading Brands (`TrustedBrands`):** after the link demo, the clients' 25 logos on a light board: a
-  hairline grid like a drafting surface, its lines running past the edge and fading, with marks where they cross.
-  - **Motion:** as it arrives, the lines draw out from the middle and the logos land in a diagonal wave of colour that
-    settles to a calm grey. Every couple of seconds one cell rolls over to the next brand, like a departures board,
-    so all 25 are shown in turn, and now and then a soft beam of light crosses it, lighting the logos it passes.
-  - **Mouse and touch:** with a mouse, a light follows the pointer: the logos near it bloom into their own colours
-    and lift a little, and the hairlines around it glow. On touch, a tap lights the logos around it.
-  - **Sizes:** 6×3 on wide screens, then 5×3, 4×3 and 3×4 on phones. The layout comes from CSS alone, so it is right
-    from the first paint. The dark theme shows the logos light, with a soft light behind a lit one.
-  - **Logos:** in `public/brands`, trimmed to their artwork. To add or change one, put the trimmed `.webp` there
-    and add it to the list at the top of `TrustedBrands.tsx` with its name (screen readers get the names) and size.
+- **Trusted by Leading Brands (`TrustedBrands`):** after the link demo, all 25 client logos at once, each in its
+  own colours, on a woven wall: rows alternate in length (8-9-8 on wide screens, 5-6-5-6-3, 5-4-5-4-5-2 on tablets,
+  3-2 on phones), so each row sits half a step from the next, like brickwork, between fine hairlines that carry a
+  whisper of the tangerine-to-teal thread.
+  - **Motion:** the wall arrives once, from its middle outwards, and then holds still. Nothing slides or scrolls.
+  - **Mouse:** pointing at a logo lifts it into a soft glow of its own brand colour while the others step back a
+    little (keeping their colours), and the hairlines around the pointer light up in that colour.
+  - **Layout and themes:** the layout comes from CSS alone, so it is right from the first paint and never scrolls
+    sideways. In the dark theme the wall sits on a glowing light-table, so every logo keeps its true colours.
+  - **Logos:** in `public/brands`, trimmed to their artwork. To add or change one, put the trimmed `.webp` there and
+    add it to the list at the top of `TrustedBrands.tsx` with its name (its alt text), size and brand colour; the
+    layouts in the same file set how many sit in each row.
 - **Build on globally recognised standards (`Standards`):** before the closing band, the three ISO certifications
   (9001, 22301, 27001) and the four awards.
   - **Seals:** each certification is an engraved seal: two guilloche bands in tangerine and teal (drawn on the

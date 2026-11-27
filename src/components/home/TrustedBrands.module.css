@@ -1,76 +1,62 @@
-/* ── Trusted by Leading Brands: the clients' logos on a light board ── */
+/* ── Trusted by Leading Brands: every client logo, in its own colours, on a woven wall of hairlines ── */
 .brands {
   isolation: isolate;
 }
 
 .title {
   max-width: 20ch;
-  margin: 0 0 clamp(26px, 3.4vw, 50px);
+  margin: 0 0 clamp(28px, 3.6vw, 54px);
 }
 
 /*
- * The board. Cells are laid out by the grid; the hairlines are drawn as their own thin layers (snapped to the
- * pixel grid, so they stay crisp) and run a little past the board, fading out, like a drafting surface.
- * --px/--py (the light, relative to the board), --glow (its strength) and each cell's --lit come from script.
+ * The stage holds the wall and its decoration: a soft surface under it, and the hairlines between the rows.
+ * --px/--py (the pointer, relative to the stage) come from script; [data-lit] is set while the pointer is over it.
  */
-.board {
-  --cols: 6;
+.stage {
+  --cell-h: clamp(92px, 7.6vw, 112px);
+  --u: clamp(50px, 4.4vw, 64px);
   --rows: 3;
-  --cell-h: clamp(86px, 8.6vw, 128px);
-  --u: clamp(46px, 4.8vw, 72px);
   --line-c: var(--line-strong);
-  --x-c: rgba(0, 128, 122, 0.5);
   position: relative;
   isolation: isolate;
-  display: grid;
-  grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr));
-  grid-auto-rows: var(--cell-h);
-  touch-action: manipulation;
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
 }
 
-/* the light under the pointer */
-.glow {
+/* a faint light surface under the wall; in the dark theme it becomes a glowing light-table */
+.surface {
   position: absolute;
-  inset: -48px;
-  z-index: -1;
-  background: radial-gradient(
-    320px circle at calc(var(--px, 50%) + 48px) calc(var(--py, 50%) + 48px),
-    rgba(0, 179, 170, 0.17),
-    rgba(255, 138, 36, 0.08) 44%,
-    transparent 72%
-  );
-  opacity: var(--glow, 0);
+  inset: -30px -40px;
+  z-index: -2;
+  border-radius: 34px;
+  background: radial-gradient(120% 90% at 50% 50%, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.35) 70%, rgba(255, 255, 255, 0));
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent, #000 44px, #000 calc(100% - 44px), transparent),
+    linear-gradient(180deg, transparent, #000 34px, #000 calc(100% - 34px), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 44px, #000 calc(100% - 44px), transparent),
+    linear-gradient(180deg, transparent, #000 34px, #000 calc(100% - 34px), transparent);
+  mask-composite: intersect;
   pointer-events: none;
 }
 
-/* the beam that passes over the board now and then */
-.beam {
-  position: absolute;
-  top: -6%;
-  bottom: -6%;
-  left: 0;
-  z-index: -1;
-  width: clamp(140px, 16%, 240px);
-  margin-left: calc(clamp(140px, 16%, 240px) / -2);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(0, 179, 170, 0.09) 30%,
-    rgba(255, 255, 255, 0.5) 50%,
-    rgba(255, 138, 36, 0.09) 70%,
-    transparent
-  );
-  opacity: 0;
-  -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
-  mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
-  pointer-events: none;
-  will-change: transform, opacity;
+:global(:root[data-theme='dark']) .stage {
+  --line-c: #c3d3cf;
 }
 
-/* ── Hairlines and the marks where they cross ── */
+/* dark theme: a crisp light-table, so every logo keeps its true colours (a feathered edge would read as blur) */
+:global(:root[data-theme='dark']) .surface {
+  inset: -22px -26px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 28px;
+  background: radial-gradient(120% 140% at 50% 0%, #ffffff, rgba(255, 255, 255, 0) 60%), linear-gradient(180deg, #f9fdfc, #ebf7f4);
+  box-shadow:
+    0 0 0 6px rgba(94, 224, 214, 0.06),
+    0 40px 110px -36px rgba(94, 224, 214, 0.42);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* ── The hairlines between the rows (running a little past the wall and fading out) ── */
 .lines {
   position: absolute;
   inset: 0;
@@ -78,288 +64,251 @@
   pointer-events: none;
 }
 
-.v,
-.h,
-.x {
-  position: absolute;
-  display: block;
-}
-
-.v {
-  top: -22px;
-  bottom: -22px;
-  left: calc(100% * var(--k) / var(--cols));
-  width: 1px;
-  background: linear-gradient(180deg, transparent, var(--line-c) 40px, var(--line-c) calc(100% - 40px), transparent);
-  transform-origin: 50% 50%;
-}
-
 .h {
-  left: -22px;
-  right: -22px;
+  position: absolute;
+  left: -24px;
+  right: -24px;
   top: calc(100% * var(--k) / var(--rows));
+  display: block;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--line-c) 40px, var(--line-c) calc(100% - 40px), transparent);
+  background: linear-gradient(90deg, transparent, var(--line-c) 56px, var(--line-c) calc(100% - 56px), transparent);
   transform-origin: 50% 50%;
 }
 
-.x {
-  left: calc(100% * var(--kx) / var(--cols));
-  top: calc(100% * var(--ky) / var(--rows));
-  width: 13px;
-  height: 13px;
-  margin: -6px 0 0 -6px;
-  background:
-    linear-gradient(var(--x-c), var(--x-c)) center / 100% 1px no-repeat,
-    linear-gradient(var(--x-c), var(--x-c)) center / 1px 100% no-repeat;
+/* the faint set carries a whisper of the signature colours, like the site's other threads */
+.lines:not(.linesLit) .h::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 6%, rgba(255, 138, 36, 0.32) 30%, rgba(0, 179, 170, 0.32) 70%, transparent 94%);
 }
 
-/* the same lines in teal, seen only around the light */
+/* the same lines, seen only around the pointer, in the colour of the brand being pointed at */
 .linesLit {
-  --line-c: rgba(0, 179, 170, 0.75);
-  --x-c: var(--brand-orange);
-  opacity: var(--glow, 0);
-  -webkit-mask-image: radial-gradient(250px circle at var(--px, 50%) var(--py, 50%), #000, rgba(0, 0, 0, 0.45) 45%, transparent 75%);
-  mask-image: radial-gradient(250px circle at var(--px, 50%) var(--py, 50%), #000, rgba(0, 0, 0, 0.45) 45%, transparent 75%);
+  --line-c: var(--lit-c, rgba(0, 163, 154, 0.85));
+  opacity: 0;
+  transition: opacity 450ms var(--ease);
+  -webkit-mask-image: radial-gradient(260px circle at var(--px, 50%) var(--py, 50%), #000, rgba(0, 0, 0, 0.4) 45%, transparent 75%);
+  mask-image: radial-gradient(260px circle at var(--px, 50%) var(--py, 50%), #000, rgba(0, 0, 0, 0.4) 45%, transparent 75%);
 }
 
-/* ── Cells and logos ── */
-/* each cell is a window: a logo rolling over slides out of it, clipped at the hairline, as the next slides in */
+.stage[data-lit] .linesLit {
+  opacity: 1;
+}
+
+/* ── The wall: a grid of half-columns; each logo spans two, so alternate rows sit half a step apart ── */
+.wall {
+  display: grid;
+  grid-template-columns: repeat(18, minmax(0, 1fr));
+  grid-auto-rows: var(--cell-h);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .cell {
-  --lit: 0;
   position: relative;
+  display: grid;
+  place-items: center;
+  grid-row: var(--r-xl);
+  grid-column: var(--c-xl) / span 2;
   min-width: 0;
-  overflow: hidden;
 }
 
-/* a soft light behind a lit logo (dark theme only, where a logo's own dark ink needs it) */
+/* the divider before each logo in its row (not the first) */
 .cell::before {
   content: '';
   position: absolute;
-  inset: 12% 6%;
+  top: 24%;
+  bottom: 24%;
+  left: 0;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--line-c) 30%, var(--line-c) 70%, transparent);
+}
+
+.cell[data-first~='xl']::before {
+  display: none;
+}
+
+/* the logo's own colour, glowing behind it when it is pointed at */
+.cell::after {
+  content: '';
+  position: absolute;
+  inset: 8% 4%;
+  z-index: -1;
   border-radius: 50%;
   background: radial-gradient(
     closest-side,
-    rgba(255, 255, 255, 0.92),
-    rgba(255, 255, 255, 0.62) 40%,
-    rgba(255, 255, 255, 0.2) 70%,
+    color-mix(in srgb, var(--brand) 22%, transparent),
+    color-mix(in srgb, var(--brand) 6%, transparent) 62%,
     transparent
   );
   opacity: 0;
+  transition: opacity 420ms var(--ease);
   pointer-events: none;
 }
 
-.slot,
 .logo {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-}
-
-.logo {
-  transform: translate3d(0, calc(var(--lit) * -4px), 0);
-}
-
-.logo img {
-  grid-area: 1 / 1;
+  display: block;
   width: auto;
   height: calc(var(--u) * var(--s, 0.6));
-  max-width: 76%;
+  max-width: 82%;
   object-fit: contain;
-  pointer-events: none;
+  transition:
+    transform 450ms var(--ease-out),
+    opacity 420ms var(--ease);
+  -webkit-user-drag: none;
+  user-select: none;
 }
 
-/* at rest every logo is a calm grey; the light brings out its own colours */
-.mono {
-  filter: grayscale(1) contrast(1.1);
-  opacity: calc(0.74 * (1 - var(--lit)));
+/* pointing at a logo lifts it into its glow while the rest step back a little, keeping their colours */
+@media (hover: hover) {
+  .cell:hover::after {
+    opacity: 1;
+  }
+  .cell:hover .logo {
+    transform: translate3d(0, -4px, 0);
+  }
+  .wall:has(.cell:hover) .cell:not(:hover) .logo {
+    opacity: 0.62;
+  }
 }
 
-.color {
-  opacity: var(--lit);
+/* ── Each width's layout: half-columns, rows and which logo starts each row ── */
+.h[data-k='3'],
+.h[data-k='4'],
+.h[data-k='5'],
+.h[data-k='6'],
+.h[data-k='7'],
+.h[data-k='8'],
+.h[data-k='9'] {
+  display: none;
 }
 
-:global(:root[data-theme='dark']) .mono {
-  filter: grayscale(1) invert(0.88) contrast(1.04);
-  opacity: calc(0.72 * (1 - var(--lit)));
+@media (max-width: 1179.98px) {
+  .stage {
+    --rows: 5;
+  }
+  .wall {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .cell {
+    grid-row: var(--r-lg);
+    grid-column: var(--c-lg) / span 2;
+  }
+  .cell::before,
+  .h[data-k='3'],
+  .h[data-k='4'] {
+    display: block;
+  }
+  .cell[data-first]::before {
+    display: block;
+  }
+  .cell[data-first~='lg']::before {
+    display: none;
+  }
 }
 
-:global(:root[data-theme='dark']) .cell::before {
-  opacity: calc(var(--lit) * 0.92);
+@media (max-width: 899.98px) {
+  .stage {
+    --rows: 6;
+  }
+  .wall {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+  .cell {
+    grid-row: var(--r-md);
+    grid-column: var(--c-md) / span 2;
+  }
+  .cell::before,
+  .h[data-k='5'] {
+    display: block;
+  }
+  .cell[data-first]::before {
+    display: block;
+  }
+  .cell[data-first~='md']::before {
+    display: none;
+  }
 }
 
-:global(:root[data-theme='dark']) .board {
-  --x-c: rgba(94, 224, 214, 0.5);
+@media (max-width: 599.98px) {
+  .stage {
+    --rows: 10;
+    --cell-h: clamp(74px, 20vw, 88px);
+    --u: clamp(44px, 12.5vw, 52px);
+  }
+  .surface {
+    inset: -18px -14px;
+  }
+  .wall {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .cell {
+    grid-row: var(--r-sm);
+    grid-column: var(--c-sm) / span 2;
+  }
+  .cell::before,
+  .h[data-k='6'],
+  .h[data-k='7'],
+  .h[data-k='8'],
+  .h[data-k='9'] {
+    display: block;
+  }
+  .cell[data-first]::before {
+    display: block;
+  }
+  .cell[data-first~='sm']::before {
+    display: none;
+  }
 }
 
-/* the glint along a cell as its logo rolls over */
-.glint {
-  position: absolute;
-  left: 10%;
-  right: 10%;
-  bottom: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--brand-teal-bright) 30%, var(--brand-orange) 70%, transparent);
-  opacity: 0;
-  transform-origin: 0 50%;
-  pointer-events: none;
-}
-
+/* ── Arrival (once, from the middle outwards; nothing moves after it) ── */
 @media (prefers-reduced-motion: no-preference) {
-  /* a roll-over: the old logo lifts away, the new one rises in behind it */
-  .logo[data-roll='out'] {
-    animation: tb-out 860ms cubic-bezier(0.7, 0, 0.18, 1) both;
-  }
-  .logo[data-roll='in'] {
-    animation: tb-in 860ms cubic-bezier(0.7, 0, 0.18, 1) backwards;
-  }
-  .glint {
-    animation: tb-glint 1000ms var(--ease-out) 120ms both;
-  }
-
-  /* the arrival: hairlines draw out from the middle, then the logos land in a diagonal wave */
-  .brands[data-armed] .v,
-  .brands[data-armed] .h,
-  .brands[data-armed] .x,
-  .brands[data-armed] .cell {
+  .brands[data-armed] .cell,
+  .brands[data-armed] .lines:not(.linesLit),
+  .brands[data-armed] .surface {
     opacity: 0;
   }
-  .brands[data-armed][data-in] .v {
-    animation: tb-draw-y 1100ms var(--ease-out) calc(var(--d) * 110ms) both;
+  .brands[data-armed][data-in] .surface {
+    animation: tb-fade 1200ms var(--ease) both;
+  }
+  .brands[data-armed][data-in] .lines:not(.linesLit) {
+    animation: tb-fade 900ms var(--ease) 150ms both;
   }
   .brands[data-armed][data-in] .h {
-    animation: tb-draw-x 1200ms var(--ease-out) calc(120ms + var(--d) * 110ms) both;
-  }
-  .brands[data-armed][data-in] .x {
-    animation: tb-mark 700ms var(--ease-out) 700ms both;
+    animation: tb-draw 1100ms var(--ease-out) 150ms both;
   }
   .brands[data-armed][data-in] .cell {
-    animation: tb-land 820ms var(--ease-out) calc(260ms + var(--d) * 85ms) both;
+    animation: tb-land 900ms var(--ease-out) calc(220ms + var(--o) * 45ms) both;
   }
 }
 
-@keyframes tb-out {
-  to {
-    opacity: 0.15;
-    transform: translate3d(0, -100%, 0);
-  }
-}
-
-@keyframes tb-in {
-  from {
-    opacity: 0.15;
-    transform: translate3d(0, 100%, 0);
-  }
-}
-
-@keyframes tb-glint {
-  0% {
-    opacity: 0;
-    transform: scaleX(0);
-  }
-  35% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: scaleX(1);
-  }
-}
-
-@keyframes tb-draw-y {
+@keyframes tb-fade {
   from {
     opacity: 0;
-    transform: scaleY(0);
   }
   to {
     opacity: 1;
-    transform: scaleY(1);
   }
 }
 
-@keyframes tb-draw-x {
+@keyframes tb-draw {
   from {
-    opacity: 0;
     transform: scaleX(0);
   }
   to {
-    opacity: 1;
     transform: scaleX(1);
-  }
-}
-
-@keyframes tb-mark {
-  from {
-    opacity: 0;
-    transform: rotate(-90deg);
-  }
-  to {
-    opacity: 1;
-    transform: none;
   }
 }
 
 @keyframes tb-land {
   from {
     opacity: 0;
-    transform: translate3d(0, 18px, 0);
+    transform: translate3d(0, 14px, 0);
   }
   to {
     opacity: 1;
     transform: none;
-  }
-}
-
-/*
- * Each width's share of the board: 6×3 on wide screens, 5×3, 4×3, then 3×4 on phones. Every cell and line is in
- * the page; these rules show the ones a width uses, so the board is right from the first paint, before any script.
- */
-.h[data-k='3'],
-.x[data-ky='3'] {
-  display: none;
-}
-
-@media (max-width: 1179.98px) {
-  .board {
-    --cols: 5;
-  }
-  .cell:nth-of-type(n + 16),
-  .v[data-k='5'],
-  .x[data-kx='5'] {
-    display: none;
-  }
-}
-
-@media (max-width: 899.98px) {
-  .board {
-    --cols: 4;
-  }
-  .cell:nth-of-type(n + 13),
-  .v[data-k='4'],
-  .x[data-kx='4'] {
-    display: none;
-  }
-}
-
-/* phones: a tighter board of three columns and four rows */
-@media (max-width: 599.98px) {
-  .board {
-    --cols: 3;
-    --rows: 4;
-    --cell-h: clamp(76px, 22vw, 92px);
-    --u: clamp(40px, 12vw, 50px);
-  }
-  .v[data-k='3'],
-  .x[data-kx='3'] {
-    display: none;
-  }
-  .h[data-k='3'],
-  .x[data-ky='3'][data-kx='1'],
-  .x[data-ky='3'][data-kx='2'] {
-    display: block;
-  }
-  .logo img {
-    max-width: 82%;
   }
 }
