@@ -11,6 +11,8 @@ import { HomeHero } from '@/components/home/HomeHero';
 import { PlatformStack, type PlatformModule } from '@/components/home/PlatformStack';
 import { ProofDemo } from '@/components/home/ProofDemo';
 import { SopDemo } from '@/components/home/SopDemo';
+import { Standards } from '@/components/home/Standards';
+import { TrustedBrands } from '@/components/home/TrustedBrands';
 import { WeekStory, type WeekChapter } from '@/components/home/WeekStory';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { GradientBg } from '@/components/ui/GradientBg';
@@ -270,6 +272,9 @@ export default function HomePage() {
         }
       />
 
+      {/* Trusted by Leading Brands: the clients' logos on a light board */}
+      <TrustedBrands />
+
       {/* Every compliance week: the story from the circular to the auditor, under one heading with the calls to action */}
       <section id="week" className={`section ${styles.week}`}>
         <GradientBg variant="soft" warm />
@@ -416,6 +421,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Build on globally recognised standards: the ISO certifications and the awards */}
+      <Standards />
 
       <CtaBand
         tone="deep"

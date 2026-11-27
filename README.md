@@ -171,6 +171,26 @@ paint, so there is no flash. All colours are tokens in `src/styles/tokens.css`, 
 - **Link demo (`LinkDemo`):** under the document card, the four steps (Select, Link, Choose clauses, Verified) sit
   evenly spaced on a track. The line fills up to the step being shown, and an arrow rides its front and turns into a
   tick at Verified. The replay button starts it again.
+- **Trusted by Leading Brands (`TrustedBrands`):** after the link demo, the clients' 25 logos on a light board: a
+  hairline grid like a drafting surface, its lines running past the edge and fading, with marks where they cross.
+  - **Motion:** as it arrives, the lines draw out from the middle and the logos land in a diagonal wave of colour that
+    settles to a calm grey. Every couple of seconds one cell rolls over to the next brand, like a departures board,
+    so all 25 are shown in turn, and now and then a soft beam of light crosses it, lighting the logos it passes.
+  - **Mouse and touch:** with a mouse, a light follows the pointer: the logos near it bloom into their own colours
+    and lift a little, and the hairlines around it glow. On touch, a tap lights the logos around it.
+  - **Sizes:** 6×3 on wide screens, then 5×3, 4×3 and 3×4 on phones. The layout comes from CSS alone, so it is right
+    from the first paint. The dark theme shows the logos light, with a soft light behind a lit one.
+  - **Logos:** in `public/brands`, trimmed to their artwork. To add or change one, put the trimmed `.webp` there
+    and add it to the list at the top of `TrustedBrands.tsx` with its name (screen readers get the names) and size.
+- **Build on globally recognised standards (`Standards`):** before the closing band, the three ISO certifications
+  (9001, 22301, 27001) and the four awards.
+  - **Seals:** each certification is an engraved seal: two guilloche bands in tangerine and teal (drawn on the
+    server; each waves as many times round as its standard's first number) around the words, which stay flat and
+    crisp. As the seals arrive they engrave themselves while their rings wind into place, then drift very slowly;
+    with a mouse they turn like dials and a sheen follows the pointer.
+  - **Awards:** the awards sit on a thread, each marked by a laurel. The thread draws across and each laurel grows its
+    leaves as it arrives; on hover the leaves fill. Four in a row on wide screens, two by two on tablets, and a
+    column with the thread down the left on phones.
 - **Tour:** the heading, the tour's title and chapters, and a link sit beside a contained, glass-framed poster rather
   than a full-width image.
 - **Closing call to action (`CtaBand`):** open to the page, not a card. Centred copy sits on saturated tangerine
@@ -296,8 +316,8 @@ src/
     motion/                  MotionProvider (Lenis + GSAP reveals, scroll position when pages change)
     blocks/                  PageHero, ProblemGrid, FeatureStep, Tiles, CtaBand, Timeline, Faq,
                              IndustryPage template, LegalLayout
-    home/                    HomeHero, ImpactMap (widget board), WeekStory, CapabilityStory,
-                             PlatformStack index, product demos
+    home/                    HomeHero, ImpactMap (widget board), WeekStory, CapabilityStory, TrustedBrands,
+                             Standards, PlatformStack index, product demos
     story/                   scene (three.js) for the How it works story
     mocks/                   Product UI mock-ups used across pages (registers, RCSA, workflow…)
     forms/                   Field primitives, Contact and Trial forms, StaticForm
@@ -322,6 +342,8 @@ src/
 
 - Copy matches the live original site as of 12 November 2026, including the home page's proof list, the closing
   "Show an auditor…" band and the tour title.
+- The home page's "Trusted by Leading Brands" and "Build on globally recognised standards" take their words and
+  logos from gieom.com/dev (27 November 2026); their design is the site's own.
 
 - Bracketed items such as `[Starter price]` or `[support email]` are placeholders carried over from the original
   site. They are highlighted on purpose so they are easy to find and replace.

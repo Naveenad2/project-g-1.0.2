@@ -26,6 +26,21 @@
   box-shadow: var(--glass-shadow-hover);
 }
 
+/* On a deep (dark) section the card is dark glass, like the other cards there, so its light text reads clearly */
+:global(.section--deep) .card,
+:global(.is-dark) .card {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 34px 70px -44px rgba(0, 0, 0, 0.55);
+}
+
+:global(.section--deep) .card:hover,
+:global(.is-dark) .card:hover {
+  border-color: rgba(94, 224, 214, 0.36);
+}
+
 .meta {
   grid-row: 1;
   display: flex;
