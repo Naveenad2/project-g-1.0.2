@@ -8,6 +8,7 @@
   min-height: 100vh;
   min-height: 100svh;
   padding-top: calc(var(--header-space) + clamp(24px, 5vw, 64px));
+  padding-bottom: clamp(40px, 6vw, 80px);
   border-radius: 0 0 var(--hero-radius) var(--hero-radius);
   color: var(--text);
   box-shadow: 0 1px 0 color-mix(in srgb, var(--brand-teal-bright) 14%, transparent);
@@ -55,12 +56,6 @@
   margin-top: clamp(10px, 3vw, 20px);
 }
 
-.band {
-  position: relative;
-  z-index: 2;
-  padding: clamp(32px, 5vw, 56px) 0 clamp(22px, 3vw, 34px);
-}
-
 /* Desktop: copy on the left in reading order; the board fills the right of the stage */
 @media (min-width: 1100px) {
   .grid {
@@ -95,8 +90,5 @@
     width: calc(100% + clamp(0px, var(--gutter) - 24px, 48px));
     max-width: 700px;
     margin: 0 calc(clamp(0px, var(--gutter) - 24px, 48px) * -1) 0 0;
-  }
-  .band {
-    padding-top: clamp(28px, 3vw, 40px);
   }
 }

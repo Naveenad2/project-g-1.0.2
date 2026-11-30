@@ -25,18 +25,11 @@ export const routes = {
   contact: '/contact',
   demo: '/demo',
   trial: '/trial',
-  login: '/login',
 
   about: '/about',
   customers: '/customers',
   partners: '/partners',
   careers: '/careers',
-
-  blog: '/blog',
-  guides: '/guides',
-  webinars: '/webinars',
-  help: '/help',
-  glossary: '/glossary',
 
   status: '/status',
   privacy: '/privacy',

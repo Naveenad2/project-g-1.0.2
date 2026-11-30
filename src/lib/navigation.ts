@@ -39,25 +39,15 @@ export const solutionGroups: NavGroup[] = [
     heading: 'By role',
     links: [
       { label: 'Compliance officers', href: routes.solCompliance },
-      { label: 'Risk & GRC consultants', href: routes.solConsultants },
-      { label: 'Internal audit teams', href: routes.solAudit },
+      { label: 'Policy & procedure officers', href: routes.solConsultants },
     ],
   },
 ];
 
-export const resourceLinks: NavLink[] = [
-  { label: 'Blog', href: routes.blog, description: 'Regulatory news, product updates, GRC commentary' },
-  { label: 'Guides & templates', href: routes.guides, description: 'Playbooks, field guides and free policy templates' },
-  { label: 'Webinars', href: routes.webinars, description: 'Live and recorded sessions' },
-  { label: 'Help center', href: routes.help, description: 'Product documentation and support' },
-  { label: 'Glossary', href: routes.glossary, description: 'GRC terms explained in a paragraph each' },
-];
-
 export const primaryNav: NavItem[] = [
   { id: 'product', label: 'Product', links: productLinks, layout: 'grid' },
-  { id: 'solutions', label: 'Solutions', groups: solutionGroups, layout: 'columns' },
+  { id: 'solutions', label: 'For consultants', groups: solutionGroups, layout: 'columns' },
   { label: 'Trust & Security', href: routes.trust },
-  { id: 'resources', label: 'Resources', links: resourceLinks, layout: 'list' },
   { label: 'Pricing', href: routes.pricing },
   { label: 'Contact', href: routes.contact },
 ];
@@ -80,16 +70,6 @@ export const footerColumns: NavGroup[] = [
       { label: 'Compliance officers', href: routes.solCompliance },
       { label: 'Consultants', href: routes.solConsultants },
       { label: 'Internal audit', href: routes.solAudit },
-    ],
-  },
-  {
-    heading: 'Resources',
-    links: [
-      { label: 'Blog', href: routes.blog },
-      { label: 'Guides & templates', href: routes.guides },
-      { label: 'Webinars', href: routes.webinars },
-      { label: 'Help center', href: routes.help },
-      { label: 'Glossary', href: routes.glossary },
     ],
   },
   {

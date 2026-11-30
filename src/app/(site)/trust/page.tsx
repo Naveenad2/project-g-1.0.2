@@ -45,17 +45,29 @@ export default function TrustPage() {
     <>
       <PageHero
         eyebrow="Trust & Security"
-        title="Security built for risk and compliance teams."
+        title="Built for collaboration. Designed for security."
         titleWidth="wide"
-        lede="This page is written to stand alone. Forward it to your IT security team, your legal counsel or your client's compliance officer, and it should answer “is this safe to put our risk data in” without the rest of the site."
+        lede="Create, collaborate and manage your business-critical documentation with confidence."
         extra={
-          <nav aria-label="On this page" className={t.toc}>
-            {toc.map(([href, label]) => (
-              <a key={href} href={href}>
-                {label}
-              </a>
-            ))}
-          </nav>
+          <>
+            <div className={t.intro}>
+              <p>
+                Gieom.cloud is built by GIEOM, a trusted technology provider serving over 100 customers globally across banking, financial
+                services, insurance, government and other industries.
+              </p>
+              <p>
+                Drawing on more than a decade of experience in supporting organisations operating in highly regulated environments, we bring
+                the same commitment to security, data privacy and operational resilience to businesses of every size.
+              </p>
+            </div>
+            <nav aria-label="On this page" className={t.toc}>
+              {toc.map(([href, label]) => (
+                <a key={href} href={href}>
+                  {label}
+                </a>
+              ))}
+            </nav>
+          </>
         }
       />
 

@@ -57,9 +57,9 @@ export default function TermsPage() {
 
         <h2 id="s3">3. Free trial</h2>
         <p>
-          The trial is free for fourteen days, requires no payment details, and provides a working account with sample content. At the end
-          of the trial the account becomes read-only for <Ph>[period]</Ph>, after which it is deleted unless a subscription is purchased.
-          Trial accounts are provided as-is.
+          The trial is free for thirty days, requires no payment details, and provides a working account with sample content. At the end of
+          the trial the account becomes read-only for <Ph>[period]</Ph>, after which it is deleted unless a subscription is purchased. Trial
+          accounts are provided as-is.
         </p>
 
         <h2 id="s4">4. Subscriptions and payment</h2>

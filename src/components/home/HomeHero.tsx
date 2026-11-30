@@ -13,16 +13,14 @@ interface HomeHeroProps {
   intro: ReactNode;
   lede: ReactNode;
   actions: ReactNode;
-  band: ReactNode;
-  cover: ReactNode;
 }
 
 /**
- * The home hero: copy beside a board of liquid-glass product widgets, with the regulators band along its foot,
- * followed by the next section in normal flow (nothing slides over it). With a mouse, the copy and the board
- * lift as the hero scrolls away; it follows the scroll position (no timers), so it never jumps.
+ * The home hero: copy beside a board of liquid-glass product widgets, followed by the next section in normal flow
+ * (nothing slides over it). With a mouse, the copy and the board lift as the hero scrolls away; it follows the
+ * scroll position (no timers), so it never jumps.
  */
-export function HomeHero({ intro, lede, actions, band, cover }: HomeHeroProps) {
+export function HomeHero({ intro, lede, actions }: HomeHeroProps) {
   const heroRef = useRef<HTMLElement>(null);
   const visualRef = useRef<HTMLDivElement>(null);
 
@@ -46,29 +44,25 @@ export function HomeHero({ intro, lede, actions, band, cover }: HomeHeroProps) {
   }, []);
 
   return (
-    <>
-      <section ref={heroRef} className={styles.hero} id="top">
-        <GradientBg variant="hero" warm />
-        <div className={`container ${styles.grid}`}>
-          {/* On phones and tablets the board sits in the first screen, between the actions and the intro */}
-          <div className={styles.copy}>
-            <div className={`${styles.part} ${styles.intro}`} data-hero-text="">
-              {intro}
-            </div>
-            <div className={`${styles.part} ${styles.lede}`} data-hero-text="">
-              {lede}
-            </div>
-            <div className={`${styles.part} ${styles.actions}`} data-hero-text="">
-              {actions}
-            </div>
-            <div ref={visualRef} className={styles.visual}>
-              <ImpactMap />
-            </div>
+    <section ref={heroRef} className={styles.hero} id="top">
+      <GradientBg variant="hero" warm />
+      <div className={`container ${styles.grid}`}>
+        {/* On phones and tablets the board sits in the first screen, between the actions and the intro */}
+        <div className={styles.copy}>
+          <div className={`${styles.part} ${styles.intro}`} data-hero-text="">
+            {intro}
+          </div>
+          <div className={`${styles.part} ${styles.lede}`} data-hero-text="">
+            {lede}
+          </div>
+          <div className={`${styles.part} ${styles.actions}`} data-hero-text="">
+            {actions}
+          </div>
+          <div ref={visualRef} className={styles.visual}>
+            <ImpactMap />
           </div>
         </div>
-        <div className={styles.band}>{band}</div>
-      </section>
-      {cover}
-    </>
+      </div>
+    </section>
   );
 }

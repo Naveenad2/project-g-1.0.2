@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ContactForm } from '@/components/forms/ContactForm';
-import { Ph } from '@/components/ui/Section';
 import { routes } from '@/lib/routes';
 import l from '@/styles/lead.module.css';
 import { GradientBg } from '@/components/ui/GradientBg';
@@ -10,6 +9,10 @@ export const metadata: Metadata = {
   title: 'Contact Gieom',
   description: 'Sales, support, partnerships, press or security. We reply within two business days.',
 };
+
+const SUPPORT = 'support@gieom.cloud';
+const PARTNERS = 'partners@gieom.cloud';
+const mail = (to: string) => <a href={`mailto:${to}`}>{to}</a>;
 
 const ways: { title: string; body: React.ReactNode }[] = [
   {
@@ -22,19 +25,13 @@ const ways: { title: string; body: React.ReactNode }[] = [
   },
   {
     title: 'Support',
-    body: (
-      <>
-        Existing customers: in-app chat, the help center, or <Ph>[support email]</Ph>. Business hours in GST and IST; Enterprise customers
-        have a named contact.
-      </>
-    ),
+    body: <>Technical issues, product assistance and customer support: {mail(SUPPORT)}.</>,
   },
   {
     title: 'Security',
     body: (
       <>
-        Report a vulnerability or request the security pack: <Ph>[security email]</Ph>. See{' '}
-        <Link href={routes.trust}>Trust &amp; Security</Link>.
+        Report a vulnerability or request the security pack: {mail(SUPPORT)}. See <Link href={routes.trust}>Trust &amp; Security</Link>.
       </>
     ),
   },
@@ -42,15 +39,8 @@ const ways: { title: string; body: React.ReactNode }[] = [
     title: 'Partnerships',
     body: (
       <>
-        Consulting and advisory firms: <Link href={routes.partners}>the partner programme</Link>, or write to <Ph>[partners email]</Ph>.
-      </>
-    ),
-  },
-  {
-    title: 'Offices',
-    body: (
-      <>
-        <Ph>[Address, City, India]</Ph> · <Ph>[Address, City, UAE]</Ph>
+        Consultants, channel partners, resellers and strategic partnerships: <Link href={routes.partners}>the partner programme</Link>, or
+        write to {mail(PARTNERS)}.
       </>
     ),
   },

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { CoverageDemo } from '@/components/home/CoverageDemo';
 import { DraftDemo } from '@/components/home/DraftDemo';
 import { CtaBand } from '@/components/blocks/CtaBand';
+import { AiFilm } from '@/components/home/AiFilm';
 import { GovernDemo } from '@/components/home/GovernDemo';
 import { LinkDemo } from '@/components/home/LinkDemo';
 import { CapabilityStory } from '@/components/home/CapabilityStory';
@@ -29,38 +30,31 @@ export const metadata: Metadata = {
 
 const modules: PlatformModule[] = [
   {
-    status: 'live',
     title: 'Policies',
     body: 'Regulatory-linked documents with AI drafting, versioning, acknowledgement tracking and audit trail.',
   },
-  { status: 'live', title: 'Procedures', body: 'SOP designer for drawing flows with embedded video walkthroughs and MCQ assessments.' },
+  { title: 'Procedures', body: 'SOP designer for drawing flows with embedded video walkthroughs and MCQ assessments.' },
   {
-    status: 'platform',
     title: 'Risk and control registers',
     body: 'Catalogue risks, map controls against them, trace impact across linked items.',
   },
   {
-    status: 'platform',
     title: 'Regulations library',
     body: 'Applicable requirements linked at clause level to the documents that satisfy them.',
   },
   {
-    status: 'platform',
     title: 'Risk and control self-assessment',
     body: 'Checklists, risk scoring, threaded review and generated PDF reports.',
   },
   {
-    status: 'platform',
     title: 'Workflow and form builder',
     body: 'No-code process design with access control per step, escalations and a test runner.',
   },
   {
-    status: 'platform',
     title: 'Reporting and dashboards',
     body: 'Configurable widgets, a report designer and execution history across every process.',
   },
   {
-    status: 'design',
     title: 'Learning hub',
     body: 'Courses assembled from published policies, procedures and risk-control pairs so that training stays in sync.',
   },
@@ -126,19 +120,6 @@ const features: { title: string; items: string[] }[] = [
   },
 ];
 
-const regulators: [string, string][] = [
-  ['RBI', 'Reserve Bank of India'],
-  ['SEBI', 'Securities and Exchange Board of India'],
-  ['IRDAI', 'Insurance Regulatory and Development Authority'],
-  ['CBUAE', 'Central Bank of the UAE'],
-  ['DFSA', 'Dubai Financial Services Authority'],
-  ['ADGM', 'Abu Dhabi Global Market'],
-  ['FATF', 'Financial Action Task Force'],
-  ['SAMA', 'Saudi Central Bank'],
-  ['CBB', 'Central Bank of Bahrain'],
-  ['QFCRA', 'Qatar Financial Centre Regulatory Authority'],
-];
-
 /** Every compliance week, from the circular to the auditor (copy from Gieom's design). */
 const week: WeekChapter[] = [
   {
@@ -202,19 +183,12 @@ export default function HomePage() {
       <HomeHero
         intro={
           <h1 className={styles.heroTitle}>
-            <Rise>AI-powered policies and procedures.</Rise>{' '}
-            <span className={styles.heroSub}>
-              <Rise offset={4}>Always</Rise>{' '}
-              <span className={styles.nowrap}>
-                <Rise offset={5}>audit-ready.</Rise>
-              </span>
-            </span>
+            <Rise>AI-powered policies and procedures.</Rise>
           </h1>
         }
         lede={
           <p className={`lede load-in ${styles.heroLede}`} style={delay(560)}>
-            Gieom.cloud ties every policy clause to the rule it meets, turns procedures into flows staff can follow, runs the approvals and
-            keeps the evidence.
+            Create, collaborate on and manage your policies and procedures with AI assistance at every step.
           </p>
         }
         actions={
@@ -227,53 +201,13 @@ export default function HomePage() {
             </ButtonLink>
           </div>
         }
-        band={
-          <section className={`${styles.regsBand} load-in`} style={delay(1100)} aria-label="Regulatory frameworks covered">
-            <h2 className={`container ${styles.regsTitle}`}>Included regulatory frameworks</h2>
-            <div className={styles.marquee}>
-              {[0, 1].map((copy) => (
-                <ul key={copy} className={styles.regs} aria-hidden={copy === 1 ? true : undefined}>
-                  {regulators.map(([abbr, name]) => (
-                    <li key={abbr}>
-                      <b>{abbr}</b>
-                      <span>{name}</span>
-                    </li>
-                  ))}
-                </ul>
-              ))}
-            </div>
-          </section>
-        }
-        cover={
-          <div className={styles.cover}>
-            <GradientBg variant="vivid" warm />
-            <svg className={styles.streams} viewBox="0 0 1600 760" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M1620 140 C 1380 140, 1300 290, 1080 330" />
-              <path d="M1620 390 C 1400 390, 1300 370, 1080 382" />
-              <path d="M1620 640 C 1360 640, 1290 470, 1080 432" />
-            </svg>
-            <div className={`container ${styles.layer} ${styles.coverGrid}`}>
-              <div className={`${styles.coverCopy} reveal`}>
-                <h2 className={styles.coverTitle}>Link a clause to the rule it meets, right in the document.</h2>
-                <p className={styles.coverText}>
-                  Select a sentence, add a linkage and choose the regulatory clauses it satisfies. Reviewers and auditors see the link
-                  inline, with the regulator&apos;s text one click away.
-                </p>
-                <Link href={routes.productRegisters} className="link-arrow">
-                  Registers &amp; linked items
-                  <Icon name="arrowRight" size={15} strokeWidth={2} />
-                </Link>
-              </div>
-              <div id="linkdemo" className={`${styles.demo} reveal`}>
-                <LinkDemo />
-              </div>
-            </div>
-          </div>
-        }
       />
 
-      {/* Trusted by Leading Brands: the clients' logos on a light board */}
-      <TrustedBrands />
+      {/* The AI film, just above the week story, with its heading beside it */}
+      <AiFilm
+        title="See Magpie AI at work."
+        lede="Watch the co-pilot draft clause text that cites the regulation, suggest links to the risks and controls it touches, and check the draft against your existing policies."
+      />
 
       {/* Every compliance week: the story from the circular to the auditor, under one heading with the calls to action */}
       <section id="week" className={`section ${styles.week}`}>
@@ -312,6 +246,32 @@ export default function HomePage() {
           />
         </div>
       </section>
+
+      {/* Link a clause to the rule it meets: a vivid field with the live document in glass */}
+      <div className={styles.cover}>
+        <GradientBg variant="vivid" warm />
+        <svg className={styles.streams} viewBox="0 0 1600 760" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M1620 140 C 1380 140, 1300 290, 1080 330" />
+          <path d="M1620 390 C 1400 390, 1300 370, 1080 382" />
+          <path d="M1620 640 C 1360 640, 1290 470, 1080 432" />
+        </svg>
+        <div className={`container ${styles.layer} ${styles.coverGrid}`}>
+          <div className={`${styles.coverCopy} reveal`}>
+            <h2 className={styles.coverTitle}>Link a clause to the rule it meets, right in the document.</h2>
+            <p className={styles.coverText}>
+              Select a sentence, add a linkage and choose the regulatory clauses it satisfies. Reviewers and auditors see the link inline,
+              with the regulator&apos;s text one click away.
+            </p>
+            <Link href={routes.productRegisters} className="link-arrow">
+              Registers &amp; linked items
+              <Icon name="arrowRight" size={15} strokeWidth={2} />
+            </Link>
+          </div>
+          <div id="linkdemo" className={`${styles.demo} reveal`}>
+            <LinkDemo />
+          </div>
+        </div>
+      </div>
 
       {/* Platform */}
       <Section id="platform" tone="deep">
@@ -425,20 +385,19 @@ export default function HomePage() {
       {/* Build on globally recognised standards: the ISO certifications and the awards */}
       <Standards />
 
+      {/* Trusted by Leading Brands: every client logo, in its own colours */}
+      <TrustedBrands />
+
       <CtaBand
         tone="deep"
-        title="Show an auditor which rule every clause satisfies."
-        lede="Who approved it and who read it come with the answer."
+        title="Better policies. Clearer procedures. Smarter ways of working."
+        lede="Start building your organisational knowledge with Gieom.cloud today."
         actions={
-          <>
-            <ButtonLink href={routes.trial} arrow>
-              Start free trial
-            </ButtonLink>
-            <ButtonLink href={routes.demo} variant="secondary">
-              Book a demo
-            </ButtonLink>
-          </>
+          <ButtonLink href={routes.trial} arrow>
+            Start free trial
+          </ButtonLink>
         }
+        note="30-day free trial"
       />
     </>
   );

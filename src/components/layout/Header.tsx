@@ -16,7 +16,6 @@ const DESKTOP_QUERY = '(min-width: 1280px)';
 const sectionPrefixes: Record<string, string[]> = {
   product: ['/products'],
   solutions: ['/solutions'],
-  resources: [routes.blog, routes.guides, routes.webinars, routes.help, routes.glossary],
 };
 
 function isActive(item: (typeof primaryNav)[number], pathname: string) {
@@ -206,10 +205,6 @@ export function Header() {
               Start free trial
             </Link>
             <span className={styles.divider} aria-hidden="true" />
-            <Link href={routes.login} className={styles.login}>
-              <Icon name="user" size={16} />
-              Login
-            </Link>
             <ThemeToggle />
           </div>
 
@@ -272,10 +267,6 @@ export function Header() {
             </Link>
             <Link href={routes.demo} onClick={closeAll} className="btn btn--secondary btn--block">
               Book a demo
-            </Link>
-            <Link href={routes.login} onClick={closeAll} className={styles.mLogin}>
-              <Icon name="user" size={16} />
-              Login
             </Link>
           </div>
         </div>

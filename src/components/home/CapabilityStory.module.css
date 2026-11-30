@@ -90,7 +90,7 @@
   }
 }
 
-/* Phones and tablets: the scroll itself moves the copy (see CapabilityStory), so it has no timed fades */
+/* The scroll itself moves the copy (see CapabilityStory; everywhere unless motion is reduced), so it has no timed fades */
 .story[data-scrub] .panel,
 .story[data-scrub] .panel.on {
   opacity: 1;
@@ -103,6 +103,192 @@
 
 .introPanel :global(.section-head) {
   margin: 0;
+}
+
+/*
+ * The scroll cue, under the opening copy. It rises in from below when the story pins. Until the reader scrolls,
+ * a drop of light runs down a short thread beside "Scroll to explore". Once they scroll, the thread becomes a
+ * gauge: it fills with the way into the first capability and the light rides its front (--k, set from the
+ * scroll), so the first scroll visibly moves something.
+ */
+.cue {
+  --track: clamp(46px, 7vh, 64px);
+  --k: 0;
+  width: max-content;
+  margin-top: clamp(18px, 3.6vh, 42px);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.006em;
+}
+
+.cueInner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cueTrack {
+  position: relative;
+  flex: none;
+  width: 2px;
+  height: var(--track);
+  border-radius: 2px;
+  background: var(--line-strong);
+}
+
+.cueFill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--brand-orange), var(--brand-teal-bright));
+  transform: scaleY(var(--k));
+  transform-origin: 50% 0;
+}
+
+.cueBead {
+  position: absolute;
+  top: -5px;
+  left: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 2.5px var(--brand-teal-bright),
+    0 0 18px 5px rgba(0, 179, 170, 0.45),
+    0 0 6px 1px rgba(255, 138, 36, 0.35);
+  transform: translate3d(0, calc(var(--k) * var(--track)), 0);
+}
+
+/* the drop's tail, streaming into its top edge */
+.cueBead::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 1px);
+  left: 50%;
+  width: 3px;
+  height: 40px;
+  margin-left: -1.5px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, transparent, var(--brand-orange) 70%, var(--brand-teal-bright));
+  opacity: 0;
+}
+
+.story:not([data-live]) .cue {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* it waits below until the story pins, then rises into place */
+  .story:not([data-pinned]) .cueInner {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0);
+  }
+  .story[data-pinned] .cueInner {
+    transition:
+      opacity 700ms var(--ease) 160ms,
+      transform 1000ms var(--ease-out) 160ms;
+  }
+  .story[data-pinned] .introPanel.on .cue:not([data-moved]) .cueBead {
+    animation: cue-drop 2.4s cubic-bezier(0.55, 0, 0.3, 1) infinite;
+  }
+  .story[data-pinned] .introPanel.on .cue:not([data-moved]) .cueBead::before {
+    animation: cue-tail 2.4s cubic-bezier(0.55, 0, 0.3, 1) infinite;
+  }
+  .story[data-pinned] .introPanel.on .cue:not([data-moved]) .cueTrack::after {
+    animation: cue-land 2.4s var(--ease-out) infinite;
+  }
+}
+
+/* where the drop lands, a ring opens and fades */
+.cueTrack::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  left: -6px;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--brand-teal-bright);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+@keyframes cue-drop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  14% {
+    opacity: 1;
+  }
+  64% {
+    opacity: 1;
+    transform: translate3d(0, var(--track), 0);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translate3d(0, var(--track), 0);
+  }
+}
+
+@keyframes cue-tail {
+  0%,
+  10% {
+    opacity: 0;
+  }
+  30%,
+  56% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes cue-land {
+  0%,
+  60% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  66% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+/* The first time the story holds still, a light runs along the index's lines in order: there are ten to go */
+.optTrack::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--brand-orange) 40%, var(--brand-teal-bright) 70%, transparent);
+  opacity: 0;
+  transform: translateX(-101%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .story[data-sweep] .optTrack::after {
+    animation: cap-sweep 820ms var(--ease) calc(200ms + var(--i, 0) * 75ms) both;
+  }
+}
+
+@keyframes cap-sweep {
+  from {
+    opacity: 1;
+    transform: translateX(-101%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(101%);
+  }
 }
 
 .meta {
@@ -288,7 +474,8 @@
 .indexList {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
+  /* equal columns, except that a long name (Acknowledgement) keeps its own width on smaller laptops */
+  grid-template-columns: repeat(10, minmax(min-content, 1fr));
   gap: 6px clamp(10px, 1.1vw, 18px);
 }
 
@@ -357,6 +544,140 @@
   display: none;
 }
 
+/* ── The continue orb: the way through the story, and a way on ──
+   Its ring fills as the page scrolls through the story; when the reader pauses while it holds still, it pulses
+   and its arrow nudges downwards (see CapabilityStory), and a click goes on to the next capability. */
+.index {
+  display: flex;
+  align-items: center;
+}
+
+.indexList {
+  flex: 1;
+  min-width: 0;
+}
+
+.orb {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-left: clamp(14px, 1.6vw, 26px);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  box-shadow: 0 10px 24px -14px rgba(15, 45, 61, 0.4);
+  color: var(--ink);
+  transition:
+    background-color 300ms var(--ease),
+    transform 420ms var(--ease-out);
+}
+
+.orb svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.orbTrack {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.4;
+}
+
+.orbRing {
+  fill: none;
+  stroke: url(#story-orb);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  transform: rotate(-90deg);
+  transform-origin: 22px 22px;
+}
+
+.orbArrow {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 360ms var(--ease-out);
+}
+
+/* the ripples that say "there is more" while the reader pauses */
+.orb::before,
+.orb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid rgba(255, 138, 36, 0.6);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.orb::after {
+  border-color: rgba(0, 179, 170, 0.55);
+}
+
+@media (hover: hover) {
+  .orb:hover {
+    background: var(--surface);
+    transform: translate3d(0, -2px, 0);
+  }
+  .orb:hover .orbArrow {
+    transform: translate3d(0, 2px, 0);
+  }
+}
+
+.orb:focus-visible {
+  outline: 2px solid var(--brand-teal-bright);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orb[data-idle]::before {
+    animation: orb-ripple 2.4s var(--ease-out) infinite;
+  }
+  .orb[data-idle]::after {
+    animation: orb-ripple 2.4s var(--ease-out) 1.2s infinite;
+  }
+  .orb[data-idle] .orbArrow {
+    animation: orb-nudge 1.2s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb[data-idle] {
+    box-shadow:
+      0 0 0 4px rgba(255, 138, 36, 0.2),
+      0 10px 24px -14px rgba(15, 45, 61, 0.4);
+  }
+}
+
+@keyframes orb-ripple {
+  0% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.95);
+  }
+}
+
+@keyframes orb-nudge {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 3.5px, 0);
+  }
+}
+
 /* Laptops and tablets in landscape: the index in two lines of five */
 @media (min-width: 1024px) and (max-width: 1279.98px) {
   .indexList {
@@ -397,6 +718,11 @@
     gap: 14px;
     grid-row: 2;
     padding: 0 var(--gutter);
+  }
+  .orb {
+    width: 42px;
+    height: 42px;
+    margin-left: 0;
   }
   /* one segment per capability: it fills as the story passes through, and a tap goes there */
   .indexList {
@@ -483,6 +809,55 @@
   }
   .introPanel :global(.lede) {
     font-size: calc(clamp(1rem, 0.95rem + 0.3vw, 1.125rem) * var(--fit));
+  }
+}
+
+/* ── Phones held sideways (short landscape screens): the copy down the left at the screen's full height, the scene
+   on the right with the index under it, so everything fits the one screen as it does upright ── */
+@media (max-width: 1023.98px) and (max-height: 540px) and (orientation: landscape) {
+  .pin {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    column-gap: 14px;
+    padding-bottom: 8px;
+  }
+  /* the copy starts at the top of its space, so a long capability never reaches up under the header */
+  .panels {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    align-content: start;
+    padding: 4px 0 0 var(--gutter);
+  }
+  .stage {
+    grid-column: 2;
+    grid-row: 1;
+    height: auto;
+    min-height: 0;
+  }
+  .index {
+    grid-column: 2;
+    grid-row: 2;
+    gap: 10px;
+    padding: 4px var(--gutter) 0 0;
+  }
+  .orb {
+    width: 38px;
+    height: 38px;
+  }
+  /* the line under each capability's name runs on beside it rather than taking a line of its own */
+  .meta span {
+    flex-basis: auto;
+  }
+  .cue {
+    --track: 32px;
+    margin-top: 10px;
+  }
+}
+
+/* The smallest phones held sideways: the Impact Analyser's summary line gives way (the scene shows the same result) */
+@media (max-width: 1023.98px) and (max-height: 340px) and (orientation: landscape) {
+  .summary {
+    display: none;
   }
 }
 

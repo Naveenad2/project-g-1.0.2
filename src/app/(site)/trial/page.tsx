@@ -4,10 +4,11 @@ import { TrialForm } from '@/components/forms/TrialForm';
 import { Section } from '@/components/ui/Section';
 import l from '@/styles/lead.module.css';
 import { GradientBg } from '@/components/ui/GradientBg';
+import { TRIAL_INCLUDES } from '@/lib/trial';
 
 export const metadata: Metadata = {
   title: 'Start your free trial',
-  description: 'Fourteen days. Work email only. No card.',
+  description: 'Thirty days. Work email only. No card.',
 };
 
 const steps: [string, string][] = [
@@ -35,7 +36,7 @@ export default function TrialPage() {
           <div className={`container ${l.grid}`}>
             <div>
               <p className="eyebrow">Free trial</p>
-              <h1 className={l.title}>Fourteen days. Work email only. No card.</h1>
+              <h1 className={l.title}>Thirty days. Work email only. No card.</h1>
               <p className={`lede ${l.lede}`}>
                 You land in a working account with one sample workspace already loaded: policies, risks, controls and an in-progress
                 assessment. The first thing you see is the product doing something rather than an empty screen.
@@ -60,35 +61,7 @@ export default function TrialPage() {
       </section>
 
       <Section>
-        <Tiles
-          columns={3}
-          items={[
-            {
-              title: 'One sample workspace',
-              body: 'Eight policies and three procedures from a sample financial institution, each linked to the included regulatory registers and routed through a working approval chain.',
-            },
-            {
-              title: 'Registers and an RCSA',
-              body: 'A risk register, a control registry mapped to it, and one assessment in progress with scores, a thread and a generated report.',
-            },
-            {
-              title: 'Guided tasks',
-              body: 'In-app tasks walk you through linking a clause, running an approval, tracking acknowledgement and drawing a procedure.',
-            },
-            {
-              title: 'Magpie AI co-pilot',
-              body: 'Enabled with a trial quota so that you can draft against a regulation and see the Consistency Check at work.',
-            },
-            {
-              title: 'Your own documents',
-              body: 'Upload your policies; they stay yours. Export everything at any time, during or after the trial.',
-            },
-            {
-              title: 'Help when you want it',
-              body: 'Help center, short videos on every feature, and a Book a demo banner for a human walkthrough.',
-            },
-          ]}
-        />
+        <Tiles columns={3} items={TRIAL_INCLUDES} />
       </Section>
     </>
   );

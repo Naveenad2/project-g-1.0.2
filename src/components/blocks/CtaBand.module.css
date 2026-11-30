@@ -63,3 +63,11 @@
   justify-content: center;
   margin-top: 14px;
 }
+
+/* a short line under the actions ("30-day free trial") */
+.copy .note {
+  margin-top: -4px;
+  color: var(--muted);
+  font-size: 14.5px;
+  letter-spacing: 0.005em;
+}

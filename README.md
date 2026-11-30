@@ -1,7 +1,8 @@
 # Gieom.cloud — marketing site
 
-Next.js 16 (App Router) + TypeScript rebuild of the Gieom.cloud website. All 33 pages and their copy carry over from the
-original prototype; the design, typography, layout and code are new.
+Next.js 16 (App Router) + TypeScript rebuild of the Gieom.cloud website. The pages and their copy carry over from the
+original prototype, except the Resources pages (blog, guides, webinars, help, glossary) and the sign-in page, which
+were removed on request on 30 November 2026; the design, typography, layout and code are new.
 
 ## Quick start
 
@@ -33,9 +34,16 @@ Cloudflare Pages, Netlify, S3/CloudFront or any static host. `public/_redirects`
 On Cloudflare Pages: build command `npm run build`, output directory `out`. `public/_headers` stops the pricing admin
 from being framed, indexed or cached.
 
+Production runs on Vercel, deployed from `main`. Vercel does not read `_redirects` or `_headers`, so there the old
+prototype URLs and the removed pages (`/blog`, `/login` and the other Resources pages) show the site's 404 page.
+
 ## Live prices and the pricing admin (Firebase)
 
-The prices on `/pricing` come from the Firebase Realtime Database (project `gieom-cloud`, node `/pricing`), and change
+**Since 30 November 2026 `/pricing` shows one plan, the 30-day free trial (`TrialPlan`), and no prices.** The tier
+cards (`PricingTiers`) and the pricing admin below are kept in the code, working, so the tiers can come back by
+putting `<PricingTiers />` back on the page; until then, prices published in the admin show nowhere.
+
+The tier cards' prices come from the Firebase Realtime Database (project `gieom-cloud`, node `/pricing`), and change
 on the page the moment new ones are published. They are edited in the pricing admin at **`/admin`**, which is linked
 from nowhere and is not indexed.
 
@@ -134,8 +142,8 @@ paint, so there is no flash. All colours are tokens in `src/styles/tokens.css`, 
   has one. No hero on the site uses an earth or any other 3D art.
 - **Home hero:** a full-width gradient panel with rounded lower corners, like the inner heroes, with the original
   type sizes. Following the design team's note to keep it light on text, it holds only the headline, one sentence
-  and the two actions, beside the widget board, with the regulators band along its foot. The next section follows in
-  normal flow, so nothing slides over anything. With a mouse, the copy and the board lift as the hero scrolls away;
+  and the two actions, beside the widget board. The next section follows in normal flow, so nothing slides over
+  anything. With a mouse, the copy and the board lift as the hero scrolls away;
   touch screens keep native scrolling with nothing moving against it. On phones and tablets the board sits between
   the actions and the sentence.
 - **Widget board (`ImpactMap`):** the hero's visual: the idea of the impact map in Gieom's design, built as a board
@@ -168,10 +176,28 @@ paint, so there is no flash. All colours are tokens in `src/styles/tokens.css`, 
     screen's edge. Below 440px wide (phones) it becomes one column: the notes, the feed, then the impact map set in
     a little with the wires running down its left into each policy, then the approval and the acknowledgement side
     by side. Linkage coverage is left out there to keep the column short.
+- **Home page order:** the hero, the AI video, the compliance week, the 3D story, the link demo ("Link a clause to
+  the rule…"), the platform, the tour, the roles, the features, the standards, the brands and the closing band.
+- **AI video (`AiFilm` + `AiFilmStage`):** between the hero and the compliance week, a 16:9 frame (4:3 on phones)
+  whose poster is a drawn scene, not a picture: seven light threads run in from both edges to an aperture of two
+  guilloche rings in tangerine and teal, around the play button.
+  - **Layout:** the video sits beside its heading and sentence ("See Magpie AI at work.", set in the home page and
+    written for the placeholder; change them there): the video on the left and the copy on the right from 1024px,
+    the copy above the video below that. The section stops close under the video, as the week story brings its own
+    space.
+  - **Arrival:** once, as it scrolls into view: the frame rises, the threads draw in, the rings engrave and the play
+    button settles. While on screen the rings turn very slowly and the light drifts; off screen everything stops.
+  - **Play:** with a video set, the poster fades and the video plays in place with its own controls; it pauses when
+    scrolled away and returns to the poster when it ends. Until a video exists, play runs a short preview instead
+    (the aperture opens, light runs along every thread into it, then it closes again).
+  - **Adding the video:** put the file in `public/videos/` and set `src` (and optionally `poster`) in
+    `src/lib/media.ts`, for example `src: '/videos/gieom-ai.mp4'`. Nothing else changes.
+  - **Sizes:** the scene is drawn in its own units (`--k`, from container units), so the rings, threads and button
+    keep their proportions at every width. Reduced motion shows the finished poster and plays nothing on its own.
 - **Link demo (`LinkDemo`):** under the document card, the four steps (Select, Link, Choose clauses, Verified) sit
   evenly spaced on a track. The line fills up to the step being shown, and an arrow rides its front and turns into a
   tick at Verified. The replay button starts it again.
-- **Trusted by Leading Brands (`TrustedBrands`):** after the link demo, all 25 client logos at once, each in its
+- **Trusted by Leading Brands (`TrustedBrands`):** near the foot of the home page (and on About), all 25 client logos at once, each in its
   own colours, on a woven wall: rows alternate in length (8-9-8 on wide screens, 5-6-5-6-3, 5-4-5-4-5-2 on tablets,
   3-2 on phones), so each row sits half a step from the next, like brickwork, between fine hairlines that carry a
   whisper of the tangerine-to-teal thread.
@@ -183,8 +209,8 @@ paint, so there is no flash. All colours are tokens in `src/styles/tokens.css`, 
   - **Logos:** in `public/brands`, trimmed to their artwork. To add or change one, put the trimmed `.webp` there and
     add it to the list at the top of `TrustedBrands.tsx` with its name (its alt text), size and brand colour; the
     layouts in the same file set how many sit in each row.
-- **Build on globally recognised standards (`Standards`):** before the closing band, the three ISO certifications
-  (9001, 22301, 27001) and the four awards.
+- **Build on globally recognised standards (`Standards`):** after the features on the home page (and on About), the
+  three ISO certifications (9001, 22301, 27001) and the four awards.
   - **Seals:** each certification is an engraved seal: two guilloche bands in tangerine and teal (drawn on the
     server; each waves as many times round as its standard's first number) around the words, which stay flat and
     crisp. As the seals arrive they engrave themselves while their rings wind into place, then drift very slowly;
@@ -195,7 +221,8 @@ paint, so there is no flash. All colours are tokens in `src/styles/tokens.css`, 
 - **Tour:** the heading, the tour's title and chapters, and a link sit beside a contained, glass-framed poster rather
   than a full-width image.
 - **Closing call to action (`CtaBand`):** open to the page, not a card. Centred copy sits on saturated tangerine
-  and teal light that fades into the page on every side.
+  and teal light that fades into the page on every side. An optional `note` sets a small line under the actions
+  (the home page's "30-day free trial").
 - **Every compliance week (`WeekStory`):** right after the hero, the story from Gieom's design: five moments from
   "A new circular lands on Friday evening" to "Thursday arrives and the auditor asks for proof". Each pairs the copy
   with a live product demo (`CoverageDemo`, `DraftDemo`, `GovernDemo`, `SopDemo` and `ProofDemo`, where the auditor's
@@ -230,14 +257,27 @@ paint, so there is no flash. All colours are tokens in `src/styles/tokens.css`, 
   - **The index:** all ten capabilities stay in view, each with a hairline that fills as the story passes through
     it. Tapping one moves the page to that point in the section, and the camera flies straight there instead of
     sweeping through every capability between.
+  - **The scroll cue:** under the opening copy, "Scroll to explore" beside a short thread. It rises in from below
+    when the story pins, and a drop of light runs down the thread, landing with a small ring, until the reader
+    scrolls; from then on the thread is a gauge that fills with the way into the first capability, with the light
+    riding its front. The first time the story pins, a light also runs along the ten lines of the index in turn.
+  - **The continue button:** a round button at the end of the index, so the story never feels like the end of the
+    page. Its ring fills with the way through the story as you scroll. If the reader stops scrolling while the story
+    is pinned, it pulses gently after a moment and its arrow nudges down, then settles as soon as they scroll again.
+    A tap moves on to the next capability; from the last one it glides the page on past the story.
   - **Desktop:** copy on the left, the scene in its own column on the right, the index of names along the foot.
   - **Phones and tablets:** the scene on top, the index under it as one tappable segment per capability with a
     count, then the copy, all within one screen. Nothing scrolls sideways.
-  - **Moves with the scroll on touch:** on phones and tablets (and any narrow window) the copy is moved by the
-    scroll itself rather than by timed fades. Each capability's copy rises in, line by line, as its chapter begins
-    and lifts away as it ends, eased at the camera's own rate, so the copy and the scene move together and play
-    backwards when you scroll back up. Only a tap on the index makes the camera fly; a fast swipe always moves
-    through the story with the finger. Desktop keeps the copy changing in place with a short rise.
+  - **Phones held sideways** (short landscape screens): the copy runs down the left at the screen's full height and
+    the scene sits on the right with the index under it, so everything still fits one screen. On the smallest of
+    them the Impact Analyser's summary line is left out (the scene shows the same result).
+  - **Moves with the scroll:** on every screen the copy is moved by the scroll itself rather than by timed fades.
+    Each capability's copy rises in from below, line by line, as its chapter begins and lifts away as it ends,
+    eased at the camera's own rate, so the copy and the scene move together and play backwards when you scroll back
+    up. The opening copy starts drifting up with the first scroll and fades over the second half of its chapter.
+    Desktop moves further (40px, the opening 64px); on phones and tablets, where the copy sits just under the index,
+    the distances are smaller (26px and 12px) so nothing reaches the index. Only a tap on the index makes the camera
+    fly; a fast swipe always moves through the story with the finger. With reduced motion the copy changes in place.
   - **Steady copy:** every chapter's copy starts at the same line, so the title never jumps as the chapter
     changes. Copy that would not fit its space on a short screen is set slightly smaller, chapter by chapter
     (`--fit`), and the line above the title keeps its size.
@@ -275,18 +315,24 @@ paint, so there is no flash. All colours are tokens in `src/styles/tokens.css`, 
   `--glass-*` tokens: a mostly solid light fill, a soft top highlight, a quiet rim, a faint teal inner glow and a
   navy shadow, with a light blur and little added saturation. Real backdrop blur is kept to the few surfaces with
   detail behind them, so scrolling stays light on phones.
-- **Pricing switch (`PricingTiers`):** a pill slides under the chosen billing period and turns from teal (monthly)
+- **Pricing page (`TrialPlan`):** one wide card for the 30-day free trial, in the pricing cards' style (the light card
+  with the teal rim, the ruled price, the ticked list): the offer ("Free for 30 days", Start free trial, Book a demo)
+  beside what the trial includes, which comes from `src/lib/trial.ts` (shared with the trial page). From 900px the
+  two sit side by side with a rule between; below that they stack, the list in two columns on tablets and one on
+  phones, where the buttons fill the width.
+- **Pricing switch (`PricingTiers`, not on the page at the moment):** a pill slides under the chosen billing period and turns from teal (monthly)
   to tangerine (annual) along the brand gradient, so the colour sweeps across it as it moves. The three cards follow
   it: a band of the new colour crosses each card in turn (the way the pill moved), each card settles, and its light,
   rim, price rules and ticks turn teal or tangerine; the prices roll over to the new period. Without script the
   chosen option is simply filled, and with reduced motion the colours change at once.
-- **Navigation:** the Solutions menu lists the three roles. The four industry pages are still built, but nothing in
-  the menu or footer links to them.
+- **Navigation:** the second menu is "For consultants", with Compliance officers and Policy & procedure officers
+  (the consultants page). There is no Resources menu and no sign-in link. The footer's Solutions column still lists
+  the three role pages. The four industry pages are still built, but nothing in the menu or footer links to them.
 - **Phones and tablets (touch screens):** built to avoid the usual causes of mobile flicker.
   - Gradients stay still.
   - Only the header bar keeps a backdrop blur.
-  - Nothing masks a live WebGL canvas or the regulators marquee. The 3D story fades its edges inside its own
-    canvas, the regulators marquee simply runs off the screen edges, and soft overlays do the other fades.
+  - Nothing masks a live WebGL canvas. The 3D story fades its edges inside its own canvas, and soft overlays do the
+    other fades.
   - Scrolling is native: Lenis is off, and there are no scroll-linked reveals or parallax. The one scroll-linked
     motion is the copy of the pinned 3D story, which moves inside a screen that is itself holding still.
   - The week story's thread moves chapter to chapter, never with the scroll position.
@@ -307,9 +353,8 @@ src/
       page.tsx               Home
       products/*             Six product pages
       solutions/*            Seven solution pages (three roles linked; four industry pages built but unlinked)
-      about, customers, partners, careers, blog, guides, webinars, help, glossary,
+      about, customers, partners, careers,
       pricing, trust, contact, demo, trial, status, privacy, terms, dpa
-    login/                   Sign-in (own split layout)
     admin/                   Pricing admin (own layout, not indexed)
     not-found.tsx
   components/
@@ -317,13 +362,14 @@ src/
     motion/                  MotionProvider (Lenis + GSAP reveals, scroll position when pages change)
     blocks/                  PageHero, ProblemGrid, FeatureStep, Tiles, CtaBand, Timeline, Faq,
                              IndustryPage template, LegalLayout
-    home/                    HomeHero, ImpactMap (widget board), WeekStory, CapabilityStory, TrustedBrands,
-                             Standards, PlatformStack index, product demos
+    home/                    HomeHero, ImpactMap (widget board), AiFilm (the AI video), WeekStory,
+                             CapabilityStory, TrustedBrands, Standards, PlatformStack index, product demos
     story/                   scene (three.js) for the How it works story
     mocks/                   Product UI mock-ups used across pages (registers, RCSA, workflow…)
     forms/                   Field primitives, Contact and Trial forms, StaticForm
     booking/                 The CRM booking calendar: the dialog for every "Book a demo" link, and its frame
-    pricing/, resources/     Pricing tiers (live prices) and switch, case-study and blog filters
+    pricing/, resources/     The trial plan card, the tier cards (live prices, not shown at the moment) and
+                             switch, case-study filters
     admin/                   Pricing admin: sign-in, setup step, dashboard, password change, form checks
     ui/                      GradientBg, Showcase, Status, Rise, Icon, Logo, ButtonLink, Section, Screenshot, VideoPlayer
   lib/
@@ -336,19 +382,25 @@ src/
     firebase.ts              Firebase config and on-demand Database / Auth (emulators for test builds)
     pricing.ts               Price shape (with the optional fourth tier), checks, formatting and the live subscription
     booking.ts               The CRM booking calendar's address
+    media.ts                 The AI video's file (empty until the video exists)
+    trial.ts                 The free trial's length and what it includes (pricing and trial pages)
   styles/                    Design tokens, fonts, shared page modules
 ```
 
 ## Content notes
 
-- Copy matches the live original site as of 12 November 2026, including the home page's proof list, the closing
-  "Show an auditor…" band and the tour title.
+- Copy matches the live original site as of 12 November 2026, including the home page's proof list and the tour
+  title. Changes the client sent on 30 November 2026 replace it where they apply: the home headline and sentence,
+  the closing band ("Better policies. Clearer procedures. Smarter ways of working."), the Trust & Security hero, the
+  GIEOM section on About, and the support and partners addresses on Contact (security mail goes to support for now).
+- The trial is 30 days (the pricing card, the trial page and the Terms). `/pricing` shows only the trial; the tier
+  comparison table, the tier-only FAQ answers and the "Not sure which tier?" band were removed on request.
 - The home page's "Trusted by Leading Brands" and "Build on globally recognised standards" take their words and
   logos from gieom.com/dev (27 November 2026); their design is the site's own.
 
-- Bracketed items such as `[Starter price]` or `[support email]` are placeholders carried over from the original
+- Bracketed items such as `[period]` or `[default region]` are placeholders carried over from the original
   site. They are highlighted on purpose so they are easy to find and replace.
 - Booking a demo goes through the CRM's own calendar (see “Booking a demo” above). The Contact and Trial forms show
-  their confirmation state on submit; they are not connected to a backend yet, as in the original prototype. The Trust, Partners, newsletter, Help search and Login forms validate and confirm
-  on the button.
-- Cards for articles, guides, roles, recordings and templates link to `#` until those pages exist.
+  their confirmation state on submit; they are not connected to a backend yet, as in the original prototype. The
+  Trust and Partners forms validate and confirm on the button.
+- Case studies, job openings and the DPA download link to `#` until those pages exist.

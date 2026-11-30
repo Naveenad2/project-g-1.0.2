@@ -18,12 +18,23 @@ const SUMMARY =
 const DESKTOP = '(min-width: 1024px)';
 /** Scroll length in chapters: the opening shot (1), the ten capabilities, and a short hold at the end. */
 const SPAN = N + 1.4;
-/** Phones and tablets: the copy changes with the scroll itself, so scrolling back plays it in reverse. */
-const SCRUB = '(max-width: 1023.98px), (hover: none)';
-/** Where in its chapter (in chapters) a panel rises in and where it leaves, and how far it travels. */
+/**
+ * On every screen the copy moves with the scroll itself: each capability rises in from below as its chapter
+ * begins and lifts away as it ends, and scrolling back plays it in reverse, so a scroll always visibly moves the
+ * story. (With reduced motion the copy changes in place instead.)
+ */
+const SCRUB = 'all';
+/** Where in its chapter (in chapters) a panel rises in and where it leaves. */
 const ENTER = [-0.02, 0.12] as const;
 const EXIT = [0.86, 1] as const;
-const RISE = 26;
+/** The opening view drifts up from the first scroll and fades over this part of its chapter. */
+const INTRO_OUT = [0.5, 0.96] as const;
+/**
+ * How far (px) a panel rises in and leaves, and how far the opening view drifts. Desktop's copy column has room
+ * around it; on phones and tablets the copy sits just under the index, so it moves less and never reaches it.
+ */
+const TRAVEL = { desktop: { rise: 40, lift: 64 }, narrow: { rise: 26, lift: 12 } };
+const easeOut = (x: number) => 1 - (1 - x) * (1 - x);
 /** How quickly the copy follows the scroll; the same rate as the scene's camera, so the two move together. */
 const RATE = 7.5;
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
@@ -85,9 +96,10 @@ const LABELS: [string, number, string, Align?][] = [
  * takes you to any capability, with the camera flying straight there.
  *
  * Desktop: copy on the left, the scene in its own column on the right, the index along the foot.
- * Phones and tablets: the scene on top, the index under it, then the copy, all within one screen. There the
- * copy moves with the scroll: each panel rises in as its chapter begins and lifts away as it ends, eased
- * at the camera's rate, so both play backwards when you scroll back up.
+ * Phones and tablets: the scene on top, the index under it, then the copy, all within one screen.
+ * Everywhere the copy moves with the scroll: each panel rises in as its chapter begins and lifts away as it
+ * ends, eased at the camera's rate, so both play backwards when you scroll back up. The opening view drifts
+ * from the first scroll, and its cue ("Scroll to explore") rises in when the story pins and fills as you go.
  * Nothing is masked over the live canvas (its edges fade inside WebGL), so scrolling stays flicker-free.
  */
 export function CapabilityStory({ intro, backdrop }: { intro?: ReactNode; backdrop?: ReactNode }) {
@@ -99,6 +111,9 @@ export function CapabilityStory({ intro, backdrop }: { intro?: ReactNode; backdr
   const panelRefs = useRef<(HTMLDivElement | null)[]>([]);
   const fillRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const handleRef = useRef<StoryHandle | null>(null);
+  const orbRef = useRef<HTMLButtonElement>(null);
+  const ringRef = useRef<SVGCircleElement>(null);
+  const cueRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef(-1);
   const jumpRef = useRef(false);
   const [active, setActive] = useState(-1);
@@ -176,6 +191,8 @@ export function CapabilityStory({ intro, backdrop }: { intro?: ReactNode; backdr
     if (!story) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const scrubQuery = window.matchMedia(SCRUB);
+    const deskQuery = window.matchMedia(DESKTOP);
+    let travel = deskQuery.matches ? TRAVEL.desktop : TRAVEL.narrow;
     let scrub = false;
     let target = -1;
     let cur = -1;
@@ -189,7 +206,7 @@ export function CapabilityStory({ intro, backdrop }: { intro?: ReactNode; backdr
         if (f) f.style.transform = `scaleX(${clamp01(t - i)})`;
       });
 
-    /** Phones and tablets: every panel's place in its own rise-and-leave, at story position t. Lines of a
+    /** Every panel's place in its own rise-and-leave, at story position t. Lines of a
         panel follow one another a little. Only panels on show keep their layers; the rest are let go. */
     const paint = (t: number) => {
       for (let k = -1; k < N; k++) {
@@ -198,10 +215,17 @@ export function CapabilityStory({ intro, backdrop }: { intro?: ReactNode; backdr
         const x = t - k;
         const kids = Array.from(panel.children) as HTMLElement[];
         const vals = kids.map((_, j) => {
-          // the opening view is there from the start; the last capability stays to the end
-          const e = k < 0 ? 1 : easeInOut(clamp01((x - ENTER[0] - j * 0.014) / (ENTER[1] - ENTER[0])));
+          // the opening view moves from the first scroll: it drifts up all the way into the first capability
+          // and fades over the second half (its scroll cue a little after the copy)
+          if (k < 0) {
+            const lift = easeOut(clamp01(x / INTRO_OUT[1])) * travel.lift;
+            const gone = easeInOut(clamp01((x - INTRO_OUT[0] - j * 0.03) / (INTRO_OUT[1] - INTRO_OUT[0])));
+            return [Math.round((1 - gone) * 1000) / 1000, Math.round(-lift * 10) / 10];
+          }
+          // a capability rises in from below as its chapter begins; the last one stays to the end
+          const e = easeInOut(clamp01((x - ENTER[0] - j * 0.014) / (ENTER[1] - ENTER[0])));
           const q = k === N - 1 ? 0 : easeInOut(clamp01((x - EXIT[0] - j * 0.01) / (EXIT[1] - EXIT[0])));
-          return [Math.round(e * (1 - q) * 1000) / 1000, Math.round(((1 - e) * RISE - q * RISE) * 10) / 10];
+          return [Math.round(e * (1 - q) * 1000) / 1000, Math.round(((1 - e) * travel.rise - q * travel.rise) * 10) / 10];
         });
         const seen = vals.some(([o]) => o > 0);
         kids.forEach((el, j) => {
@@ -250,7 +274,7 @@ export function CapabilityStory({ intro, backdrop }: { intro?: ReactNode; backdr
       Array.from(panel.children).forEach((child, j) =>
         (child as HTMLElement).animate(
           [
-            { opacity: 0, transform: `translate3d(0, ${RISE}px, 0)` },
+            { opacity: 0, transform: `translate3d(0, ${travel.rise}px, 0)` },
             { opacity: 1, transform: 'translate3d(0, 0, 0)' },
           ],
           { duration: 820, delay: j * 70, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' },
@@ -258,7 +282,36 @@ export function CapabilityStory({ intro, backdrop }: { intro?: ReactNode; backdr
       );
     };
 
+    /*
+     * The continue orb: its ring fills with the way through the story as the page scrolls, so every scroll
+     * visibly moves something. While the story is pinned and the reader pauses, it pulses and its arrow nudges
+     * downwards, saying there is more; it settles as soon as they scroll again.
+     */
+    let idleTimer = 0;
+    let sweepTimer = 0;
+    let swept = false;
+    let st: ScrollTrigger | null = null;
+    const nudge = (p: number) => {
+      const orb = orbRef.current;
+      ringRef.current?.style.setProperty('stroke-dashoffset', `${(1 - clamp01(p)).toFixed(4)}`);
+      // the scroll cue: its thread fills with the way into the first capability (it fades with the opening copy)
+      const cue = cueRef.current;
+      if (cue) {
+        const t = -1 + p * SPAN;
+        cue.style.setProperty('--k', clamp01((t + 1) / INTRO_OUT[1]).toFixed(4));
+        cue.toggleAttribute('data-moved', t > -0.975);
+      }
+      if (!orb) return;
+      if (orb.dataset.idle !== undefined) delete orb.dataset.idle;
+      orb.toggleAttribute('data-end', p > 0.985);
+      window.clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(() => {
+        if (st?.isActive && st.progress < 0.985) orb.dataset.idle = '';
+      }, 1800);
+    };
+
     const apply = (p: number) => {
+      nudge(p);
       const t = -1 + p * SPAN;
       const jump = jumpRef.current;
       jumpRef.current = false;
@@ -303,20 +356,43 @@ export function CapabilityStory({ intro, backdrop }: { intro?: ReactNode; backdr
 
     // Pinning starts once the script runs; before that (or without it) the story is plain text in flow.
     story.dataset.live = '';
-    const st = ScrollTrigger.create({
+    st = ScrollTrigger.create({
       trigger: story,
       start: 'top top',
       end: 'bottom bottom',
       onUpdate: (self) => apply(self.progress),
       onRefresh: (self) => apply(self.progress),
+      // while the story holds still its scroll cue is up (it rises in from below each time the story pins);
+      // the first time, a light also runs along the ten lines of the index, in order
+      onToggle: (self) => {
+        story.toggleAttribute('data-pinned', !!self.isActive);
+        if (!self.isActive || swept || reduced) return;
+        swept = true;
+        story.dataset.sweep = '';
+        sweepTimer = window.setTimeout(() => delete story.dataset.sweep, 2400);
+      },
     });
+    // (isActive is undefined until the first update, and toggleAttribute would flip on undefined)
+    story.toggleAttribute('data-pinned', !!st.isActive);
     setMode();
     scrubQuery.addEventListener('change', setMode);
+    // a change of layout (a turned tablet, a resized window) repaints the copy with that layout's distances
+    const setTravel = () => {
+      travel = deskQuery.matches ? TRAVEL.desktop : TRAVEL.narrow;
+      written.clear();
+      if (scrub) paint(cur);
+    };
+    deskQuery.addEventListener('change', setTravel);
     ScrollTrigger.refresh();
     return () => {
-      st.kill();
+      st?.kill();
+      window.clearTimeout(idleTimer);
+      window.clearTimeout(sweepTimer);
+      delete story.dataset.sweep;
+      delete story.dataset.pinned;
       cancelAnimationFrame(raf);
       scrubQuery.removeEventListener('change', setMode);
+      deskQuery.removeEventListener('change', setTravel);
       clear();
       delete story.dataset.live;
       delete story.dataset.scrub;
@@ -366,6 +442,23 @@ export function CapabilityStory({ intro, backdrop }: { intro?: ReactNode; backdr
     else window.scrollTo({ top: y, behavior: 'instant' });
   }, []);
 
+  /** The orb: on to the next capability, and from the last one on down the page, past the story. */
+  const next = useCallback(() => {
+    const story = storyRef.current;
+    if (!story) return;
+    const t = progressRef.current;
+    const at = t < 0 ? -1 : Math.min(N - 1, Math.floor(t));
+    if (at < N - 1) {
+      go(at + 1);
+      return;
+    }
+    const y = story.getBoundingClientRect().top + window.scrollY + story.offsetHeight - window.innerHeight + 2;
+    const lenis = scrollState.lenis;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (lenis) lenis.scrollTo(y, { duration: reduced ? 0 : 1.3, force: true });
+    else window.scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
+  }, [go]);
+
   return (
     <div ref={storyRef} className={`${s.story} ${ready ? s.ready : ''}`} style={{ '--span': SPAN } as CSSProperties} data-motion-skip="">
       <div className={s.pin}>
@@ -381,6 +474,16 @@ export function CapabilityStory({ intro, backdrop }: { intro?: ReactNode; backdr
             inert={active >= 0}
           >
             {intro}
+            {/* Says the story moves with the scroll, then shows it doing so */}
+            <div ref={cueRef} className={s.cue} aria-hidden="true">
+              <span className={s.cueInner}>
+                <span className={s.cueTrack}>
+                  <span className={s.cueFill} />
+                  <span className={s.cueBead} />
+                </span>
+                <span>Scroll to explore</span>
+              </span>
+            </div>
           </div>
           {STAGES.map((st, i) => (
             <div
@@ -429,6 +532,7 @@ export function CapabilityStory({ intro, backdrop }: { intro?: ReactNode; backdr
                 key={st.label}
                 type="button"
                 className={`${s.opt} ${i === active ? s.optOn : ''}`}
+                style={{ '--i': i } as CSSProperties}
                 aria-current={i === active ? 'step' : undefined}
                 onClick={() => go(i)}
               >
@@ -446,6 +550,25 @@ export function CapabilityStory({ intro, backdrop }: { intro?: ReactNode; backdr
             {String(Math.max(0, active) + 1).padStart(2, '0')}
             <span> / {N}</span>
           </span>
+          <button
+            ref={orbRef}
+            type="button"
+            className={s.orb}
+            onClick={next}
+            aria-label={active < N - 1 ? `Next: ${STAGES[active + 1].label}` : 'Continue down the page'}
+          >
+            <svg viewBox="0 0 44 44" aria-hidden="true">
+              <defs>
+                <linearGradient id="story-orb" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stopColor="#ff8a24" />
+                  <stop offset="1" stopColor="#00b3aa" />
+                </linearGradient>
+              </defs>
+              <circle cx="22" cy="22" r="20" className={s.orbTrack} />
+              <circle ref={ringRef} cx="22" cy="22" r="20" pathLength={1} className={s.orbRing} />
+              <path d="M16.5 19.5 22 25l5.5-5.5" className={s.orbArrow} />
+            </svg>
+          </button>
         </nav>
       </div>
     </div>

@@ -1,0 +1,191 @@
+/* ── The free trial: the pricing page's one plan, a wide card in the pricing cards' style ── */
+.plan {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: clamp(28px, 4vw, 44px);
+  margin-top: clamp(28px, 4vw, 44px);
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: var(--radius-xl);
+  /* a light island in either theme, like the pricing cards' recommended tier */
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1.5px rgba(0, 179, 170, 0.7),
+    0 40px 90px -30px rgba(0, 96, 92, 0.55);
+  --ink: #0f2d3d;
+  --text: #3a5361;
+  --muted: #5f7783;
+  --faint: #8ea1aa;
+  --line: #e1e8e6;
+  --line-strong: #c9d4d1;
+  --surface: #ffffff;
+  color: var(--text);
+}
+
+:global(:root[data-theme='dark']) .plan {
+  background: #0e1b21;
+  box-shadow:
+    0 0 0 1.5px rgba(76, 208, 196, 0.55),
+    0 40px 90px -30px rgba(0, 0, 0, 0.7);
+  --ink: #eef5f7;
+  --text: #b8c8ce;
+  --muted: #8ba1aa;
+  --faint: #67808a;
+  --line: #1b3039;
+  --line-strong: #284450;
+  --surface: #0e1b21;
+}
+
+/* the card's light: teal from the top corner, a warm glow low on the other side */
+.light {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  background:
+    radial-gradient(70% 90% at 100% 0%, rgba(0, 179, 170, 0.13), rgba(0, 179, 170, 0.04) 46%, transparent 72%),
+    radial-gradient(60% 80% at 0% 100%, rgba(255, 138, 36, 0.1), transparent 70%);
+  pointer-events: none;
+}
+
+.offer {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name {
+  color: var(--ink);
+  font-size: 1.5rem;
+}
+
+.fits {
+  max-width: 40ch;
+  margin-top: 10px;
+  color: var(--text);
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+.price {
+  margin-top: 22px;
+  padding: 18px 0 16px;
+  border-top: 1px solid rgba(0, 179, 170, 0.28);
+  border-bottom: 1px solid rgba(0, 179, 170, 0.28);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 2.1rem + 1.6vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.price small {
+  margin-left: 6px;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.note {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.included {
+  min-width: 0;
+}
+
+.includedTitle {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.features {
+  display: grid;
+  gap: 18px 28px;
+  margin-top: 18px;
+}
+
+.features li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.features li svg {
+  margin-top: 3px;
+  color: #00958d;
+}
+
+:global(:root[data-theme='dark']) .features li svg {
+  color: #4cd0c4;
+}
+
+.features b {
+  display: block;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.008em;
+  line-height: 1.35;
+}
+
+.features p {
+  margin-top: 4px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Phones: the buttons fill the width */
+@media (max-width: 599.98px) {
+  .actions > :global(.btn) {
+    flex: 1 1 100%;
+  }
+}
+
+/* Tablets in portrait: the offer above, the list below in two columns */
+@media (min-width: 600px) and (max-width: 899.98px) {
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* From 900px: the offer and the list side by side, with a rule between them */
+@media (min-width: 900px) {
+  .plan {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+  .included {
+    align-self: stretch;
+    padding-left: clamp(28px, 4vw, 48px);
+    border-left: 1px solid var(--line);
+  }
+}
+
+/* Wide screens: the list in two columns */
+@media (min-width: 1200px) {
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

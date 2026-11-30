@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { useState, type FormEvent } from 'react';
-import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Icon } from '@/components/ui/Icon';
 import { routes } from '@/lib/routes';
 import { Field, FormCard, Input, Select, formStyles as f } from './Field';
@@ -56,7 +55,6 @@ export function TrialForm() {
           </span>
           <h2>Your workspace is ready</h2>
           <p className="lede">We have sent a sign-in link to your work email. The sample workspace is loaded.</p>
-          <ButtonLink href={routes.login}>Open Gieom.cloud</ButtonLink>
           <p className="note">Prototype: no email is actually sent.</p>
         </div>
       )}

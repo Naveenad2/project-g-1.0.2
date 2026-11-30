@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { CtaBand } from '@/components/blocks/CtaBand';
 import { PageHero } from '@/components/blocks/PageHero';
 import { Tiles } from '@/components/blocks/Tiles';
-import { Timeline } from '@/components/blocks/Timeline';
+import { Standards } from '@/components/home/Standards';
+import { TrustedBrands } from '@/components/home/TrustedBrands';
 import { ButtonLink } from '@/components/ui/ButtonLink';
+import { Icon } from '@/components/ui/Icon';
 import { Ph, Section } from '@/components/ui/Section';
 import { routes } from '@/lib/routes';
 import styles from '@/styles/page.module.css';
@@ -52,32 +54,29 @@ export default function AboutPage() {
         </div>
       </Section>
 
+      {/* GIEOM, the company behind Gieom.cloud */}
       <Section tone="deep">
-        <Timeline
-          items={[
-            {
-              when: <Ph>[Year]</Ph>,
-              title: 'Gieom founded',
-              body: <Ph>[One line on the founding and first work with regulated clients]</Ph>,
-            },
-            {
-              when: <Ph>[Year]</Ph>,
-              title: 'On-premise governance platform',
-              body: 'Policy and procedure management deployed inside banks and insurers, with screen simulations for training.',
-            },
-            {
-              when: <Ph>[Year]</Ph>,
-              title: 'Risk, controls and RCSA',
-              body: 'Registers and self-assessment added on the same workflow engine.',
-            },
-            {
-              when: '2026',
-              title: 'Gieom.cloud on gieom.cloud',
-              body: 'The platform rebuilt for the cloud. It launches with policy and procedure management and the wider GRC lifecycle underneath.',
-            },
-          ]}
-        />
+        <div className={a.gieom}>
+          <p className={`${a.gieomLead} reveal`}>
+            Gieom.cloud is built by GIEOM, a trusted technology provider serving over 100 customers globally across banking, financial
+            services, insurance, government and other industries.
+          </p>
+          <div className={`${a.gieomBody} reveal reveal--late`}>
+            <p>
+              Drawing on more than a decade of experience in supporting organisations operating in highly regulated environments, we bring
+              the same commitment to security, data privacy and operational resilience to businesses of every size.
+            </p>
+            <a href="https://www.gieom.com" target="_blank" rel="noopener" className={`link-arrow ${a.gieomLink}`}>
+              Log on to gieom.com
+              <Icon name="arrowRight" size={15} strokeWidth={2} />
+            </a>
+          </div>
+        </div>
       </Section>
+
+      {/* Trusted by Leading Brands and the certifications, as on the home page */}
+      <TrustedBrands />
+      <Standards />
 
       <Section>
         <Tiles

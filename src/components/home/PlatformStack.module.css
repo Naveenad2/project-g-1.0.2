@@ -35,21 +35,6 @@
   min-width: 0;
 }
 
-.state {
-  color: var(--deep-accent);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-}
-
-.live .state {
-  color: #ffb066;
-}
-
-.design .state {
-  color: var(--muted);
-}
-
 .text h3 {
   font-size: clamp(1.2rem, 1rem + 0.6vw, 1.5rem);
   line-height: 1.22;

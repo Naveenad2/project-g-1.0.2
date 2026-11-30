@@ -1,3 +1,17 @@
+/* The hero's opening paragraphs, above the links to each part of the page */
+.intro {
+  display: grid;
+  gap: 14px;
+  max-width: 68ch;
+  margin-bottom: 26px;
+}
+
+.intro p {
+  color: var(--text);
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.0938rem);
+  line-height: 1.68;
+}
+
 .toc {
   display: flex;
   flex-wrap: wrap;

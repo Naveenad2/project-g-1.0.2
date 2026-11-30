@@ -7,15 +7,6 @@
   letter-spacing: -0.048em;
 }
 
-.heroSub {
-  display: block;
-  color: color-mix(in srgb, var(--ink) 46%, transparent);
-}
-
-.nowrap {
-  white-space: nowrap;
-}
-
 .heroLede {
   max-width: 54ch;
   margin-top: 22px;
@@ -26,94 +17,7 @@
   margin-top: 30px;
 }
 
-/* ── Regulators band along the foot of the hero ─────── */
-.regsTitle {
-  margin-bottom: 16px;
-  color: var(--muted);
-  font-family: var(--font-sans);
-  font-size: 13.5px;
-  font-weight: 500;
-  letter-spacing: 0;
-  text-align: center;
-}
-
-.marquee {
-  position: relative;
-  display: flex;
-  overflow: hidden;
-}
-
-/* Faded edges with a mouse. Touch screens skip the mask (masked moving content can flicker there) and let the
-   names run off the screen edge, since a solid overlay cannot match the gradient behind the band. */
-@media (hover: hover) {
-  .marquee {
-    -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-    mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  }
-}
-
-.regs {
-  display: flex;
-  flex: none;
-  animation: marquee 64s linear infinite;
-}
-
-.marquee:hover .regs {
-  animation-play-state: paused;
-}
-
-.regs li {
-  display: grid;
-  align-content: start;
-  gap: 2px;
-  width: 236px;
-  padding: 4px 26px;
-  border-left: 1px solid var(--line-strong);
-}
-
-.regs b {
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-}
-
-.regs span {
-  color: var(--muted);
-  font-size: 12.5px;
-  line-height: 1.35;
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-100%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee {
-    flex-wrap: wrap;
-    justify-content: center;
-    -webkit-mask: none;
-    mask: none;
-  }
-  .regs {
-    flex-wrap: wrap;
-    justify-content: center;
-    animation: none;
-  }
-  .regs[aria-hidden='true'] {
-    display: none;
-  }
-  .regs li {
-    width: 200px;
-    padding-block: 10px;
-  }
-}
-
-/* ── After the hero: a vivid liquid field with the live document in glass ── */
+/* ── Link a clause: a vivid liquid field with the live document in glass ── */
 .cover {
   position: relative;
   isolation: isolate;
@@ -121,7 +25,7 @@
   padding: clamp(64px, 8vw, 128px) 0 clamp(64px, 8vw, 128px);
 }
 
-/* The field rises out of the page under the hero and melts into the page below */
+/* The field rises out of the page above and melts into the page below */
 .cover::before,
 .cover::after {
   content: '';
@@ -456,8 +360,4 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
   }
-}
-
-.regsBand {
-  position: relative;
 }
