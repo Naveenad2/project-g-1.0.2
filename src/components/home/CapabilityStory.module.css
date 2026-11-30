@@ -264,6 +264,137 @@
   }
 }
 
+/*
+ * The scroll rail: down the right side of the pinned story, through all ten capabilities. It shows which one you
+ * are on, a line that fills with the way through the story (--p, set from the scroll) with the light at its
+ * front, "Scroll" set upright, and an arrow that keeps nudging down. Desktop: in the right margin, beside the
+ * scene. Phones and tablets: beside the copy. It rises in while the story holds still and steps away after.
+ */
+.rail {
+  --track: clamp(110px, 20vh, 200px);
+  --p: 0;
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: max(6px, calc(max(var(--gutter), (100% - 1440px) / 2) - 42px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink);
+  pointer-events: none;
+  transform: translate3d(0, -50%, 0);
+}
+
+.railCount {
+  display: grid;
+  justify-items: center;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.railCount small {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.railTrack {
+  position: relative;
+  width: 2px;
+  height: var(--track);
+  border-radius: 2px;
+  background: var(--line-strong);
+}
+
+.railFill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--brand-orange), var(--brand-teal-bright));
+  transform: scaleY(var(--p));
+  transform-origin: 50% 0;
+}
+
+.railBead {
+  position: absolute;
+  top: -5px;
+  left: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 2.5px var(--brand-teal-bright),
+    0 0 16px 4px rgba(0, 179, 170, 0.45);
+  transform: translate3d(0, calc(var(--p) * var(--track)), 0);
+}
+
+/* set upright by the writing mode, so the letters stay crisp text */
+.railText {
+  writing-mode: vertical-rl;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.railArrow {
+  width: 18px;
+  height: 18px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--brand-teal-bright);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.story:not([data-live]) .rail {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rail {
+    transition:
+      opacity 600ms var(--ease),
+      translate 900ms var(--ease-out);
+  }
+  .story:not([data-pinned]) .rail {
+    opacity: 0;
+    translate: 14px 0;
+  }
+  .story[data-pinned] .railArrow {
+    animation: rail-nudge 1.5s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story:not([data-pinned]) .rail {
+    opacity: 0;
+  }
+}
+
+@keyframes rail-nudge {
+  0%,
+  100% {
+    transform: translate3d(0, -2px, 0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(0, 4px, 0);
+    opacity: 1;
+  }
+}
+
 /* The first time the story holds still, a light runs along the index's lines in order: there are ten to go */
 .optTrack::after {
   content: '';
@@ -693,13 +824,13 @@
     height: calc(100svh + var(--span) * var(--step));
   }
   .pin {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: auto auto minmax(0, 1fr);
     column-gap: 0;
     padding: calc(var(--header-space) + 2px) 0 10px;
   }
   .stage {
-    grid-column: 1;
+    grid-column: 1 / -1;
     grid-row: 1;
     height: clamp(180px, 34svh, 460px);
   }
@@ -716,6 +847,7 @@
     display: flex;
     align-items: center;
     gap: 14px;
+    grid-column: 1 / -1;
     grid-row: 2;
     padding: 0 var(--gutter);
   }
@@ -772,7 +904,26 @@
     grid-column: 1;
     grid-row: 3;
     align-content: start;
-    padding: clamp(10px, 2svh, 22px) var(--gutter) 0;
+    padding: clamp(10px, 2svh, 22px) 14px 0 var(--gutter);
+  }
+  /* the rail stands beside the copy, on its right */
+  .rail {
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
+    grid-column: 2;
+    grid-row: 3;
+    align-self: center;
+    --track: clamp(56px, 9svh, 96px);
+    gap: 10px;
+    margin-right: var(--gutter);
+  }
+  .railCount {
+    display: none;
+  }
+  .railText {
+    font-size: 14px;
   }
   .meta {
     font-size: 15px;
@@ -851,6 +1002,9 @@
   .cue {
     --track: 32px;
     margin-top: 10px;
+  }
+  .rail {
+    display: none;
   }
 }
 

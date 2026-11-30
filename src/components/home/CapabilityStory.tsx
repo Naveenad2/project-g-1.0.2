@@ -114,6 +114,7 @@ export function CapabilityStory({ intro, backdrop }: { intro?: ReactNode; backdr
   const orbRef = useRef<HTMLButtonElement>(null);
   const ringRef = useRef<SVGCircleElement>(null);
   const cueRef = useRef<HTMLDivElement>(null);
+  const railRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef(-1);
   const jumpRef = useRef(false);
   const [active, setActive] = useState(-1);
@@ -294,6 +295,7 @@ export function CapabilityStory({ intro, backdrop }: { intro?: ReactNode; backdr
     const nudge = (p: number) => {
       const orb = orbRef.current;
       ringRef.current?.style.setProperty('stroke-dashoffset', `${(1 - clamp01(p)).toFixed(4)}`);
+      railRef.current?.style.setProperty('--p', clamp01(p).toFixed(4));
       // the scroll cue: its thread fills with the way into the first capability (it fades with the opening copy)
       const cue = cueRef.current;
       if (cue) {
@@ -522,6 +524,22 @@ export function CapabilityStory({ intro, backdrop }: { intro?: ReactNode; backdr
               </span>
             ))}
           </div>
+        </div>
+
+        {/* The scroll rail down the right side, through all ten: where you are, how far through, and to keep scrolling */}
+        <div ref={railRef} className={s.rail} aria-hidden="true">
+          <span className={s.railCount}>
+            {String(Math.max(0, active) + 1).padStart(2, '0')}
+            <small>/ {N}</small>
+          </span>
+          <span className={s.railTrack}>
+            <span className={s.railFill} />
+            <span className={s.railBead} />
+          </span>
+          <span className={s.railText}>Scroll</span>
+          <svg className={s.railArrow} viewBox="0 0 16 16">
+            <path d="M3.5 6 8 10.5 12.5 6" />
+          </svg>
         </div>
 
         {/* Desktop: all ten by name. Phones and tablets: one tappable segment each, and a count. */}
