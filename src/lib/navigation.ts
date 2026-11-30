@@ -29,7 +29,6 @@ export const productLinks: NavLink[] = [
   { label: 'Policy & procedure management', href: routes.productPolicy, description: 'Registry, authoring, approvals, acknowledgement' },
   { label: 'Risk & control registers', href: routes.productRegisters, description: 'Risks mapped to the controls that treat them' },
   { label: 'Regulatory change tracking', href: routes.productRegulatory, description: 'Obligations linked to policies and controls' },
-  { label: 'RCSA', href: routes.productRcsa, description: 'Self-assessments, scoring, generated reports' },
   { label: 'Workflow automation', href: routes.productWorkflow, description: 'No-code workflow and form builder' },
   { label: 'Reporting & dashboards', href: routes.productReporting, description: 'Widgets, report designer, execution history' },
 ];

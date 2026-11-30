@@ -205,8 +205,8 @@ export default function HomePage() {
 
       {/* The AI film, just above the week story, with its heading beside it */}
       <AiFilm
-        title="See Magpie AI at work."
-        lede="Watch the co-pilot draft clause text that cites the regulation, suggest links to the risks and controls it touches, and check the draft against your existing policies."
+        title="A second pair of eyes on every policy you write."
+        lede="Watch Magpie AI work alongside your team: drafting clauses that cite the regulation, suggesting the risks and controls they touch, and flagging anything that contradicts a policy you already have. Your team still reviews and approves every word."
       />
 
       {/* Every compliance week: the story from the circular to the auditor, under one heading with the calls to action */}

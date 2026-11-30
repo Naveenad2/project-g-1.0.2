@@ -181,8 +181,8 @@ paint, so there is no flash. All colours are tokens in `src/styles/tokens.css`, 
 - **AI video (`AiFilm` + `AiFilmStage`):** between the hero and the compliance week, a 16:9 frame (4:3 on phones)
   whose poster is a drawn scene, not a picture: seven light threads run in from both edges to an aperture of two
   guilloche rings in tangerine and teal, around the play button.
-  - **Layout:** the video sits beside its heading and sentence ("See Magpie AI at work.", set in the home page and
-    written for the placeholder; change them there): the video on the left and the copy on the right from 1024px,
+  - **Layout:** the video sits beside its heading and sentence ("A second pair of eyes on every policy you
+    write.", set in the home page; change them there): the video on the left and the copy on the right from 1024px,
     the copy above the video below that. The section stops close under the video, as the week story brings its own
     space.
   - **Arrival:** once, as it scrolls into view: the frame rises, the threads draw in, the rings engrave and the play
