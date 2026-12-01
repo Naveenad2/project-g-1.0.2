@@ -107,7 +107,7 @@ export default function ReportingPage() {
           <p>
             The Admin Dashboard is the entry point to every configuration tool: Masters for org-wide reference data such as business units
             and tag pools; registry administration for risks, controls, regulations; branding presets that apply live across the platform;
-            platform settings such as enabling Magpie AI or the board-approval tier; and role-based access control.
+            platform settings such as enabling MagpieAI or the board-approval tier; and role-based access control.
           </p>
         </FeatureStep>
       </Section>

@@ -81,7 +81,7 @@ export default function PrivacyPage() {
           <Link href={routes.dpa}>DPA</Link>. Professional advisers and authorities where the law requires. We do not sell personal data.
         </p>
         <p>
-          Content you place in the Magpie AI co-pilot is processed to produce drafts and suggestions for you, using AI services hosted on
+          Content you place in the MagpieAI co-pilot is processed to produce drafts and suggestions for you, using AI services hosted on
           Microsoft Azure in the United States. It is not used to train AI models.
         </p>
 

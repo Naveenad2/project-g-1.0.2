@@ -29,7 +29,7 @@ const subs: [string, string, string, string][] = [
   ],
   [
     'Microsoft (Azure OpenAI, Azure AI Document Intelligence)',
-    'Magpie AI drafting, suggestions and document processing',
+    'MagpieAI drafting, suggestions and document processing',
     'Prompts and the document content submitted to the co-pilot; prompts may be kept by the provider for up to 30 days for abuse monitoring and are never used for training',
     'United States',
   ],

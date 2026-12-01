@@ -74,7 +74,7 @@ export default function WorkflowPage() {
         >
           <p>
             Add steps, assign roles, set access per step, define deadlines and the escalation matrix. Describe the process in a sentence and
-            Magpie AI generates a starting workflow to edit. The test runner walks the workflow with sample data before it goes live.
+            MagpieAI generates a starting workflow to edit. The test runner walks the workflow with sample data before it goes live.
           </p>
         </FeatureStep>
         <FeatureStep
@@ -88,7 +88,7 @@ export default function WorkflowPage() {
         >
           <p>
             Workflows collect information through forms designed in a three-panel builder: a field palette, the form, and the properties of
-            the selected field. Choice fields draw from org-wide Masters so the options stay consistent. Magpie AI can generate the fields
+            the selected field. Choice fields draw from org-wide Masters so the options stay consistent. MagpieAI can generate the fields
             from a description of what the step needs.
           </p>
         </FeatureStep>

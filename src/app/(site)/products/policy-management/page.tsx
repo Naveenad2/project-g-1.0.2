@@ -99,8 +99,8 @@ export default function PolicyManagementPage() {
           >
             <p>
               Write in a rich document editor built for policy work. Select any sentence and link it to a regulatory clause, a control, a
-              risk or another document. Ask the Magpie AI co-pilot to draft a section against a named standard, rephrase to your house
-              style, or flag where a new clause contradicts an existing policy.
+              risk or another document. Ask the MagpieAI co-pilot to draft a section against a named standard, rephrase to your house style,
+              or flag where a new clause contradicts an existing policy.
             </p>
           </FeatureStep>
           <FeatureStep

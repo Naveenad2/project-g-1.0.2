@@ -172,7 +172,7 @@ export default function TrustPage() {
             },
             {
               title: 'AI co-pilot data use',
-              body: 'Magpie AI processes your content to produce drafts and suggestions for you, using AI services hosted on Microsoft Azure in the United States. Your data is not used to train AI models. The co-pilot can be disabled per tenant.',
+              body: 'MagpieAI processes your content to produce drafts and suggestions for you, using AI services hosted on Microsoft Azure in the United States. Your data is not used to train AI models. The co-pilot can be disabled per tenant.',
             },
           ]}
         />
@@ -198,7 +198,7 @@ export default function TrustPage() {
               {[
                 ['Microsoft Azure', 'Hosting, storage, backups', 'United States'],
                 ['Microsoft (Azure Communication Services)', 'Transactional email', 'United States'],
-                ['Microsoft (Azure OpenAI, Azure AI Document Intelligence)', 'Magpie AI features', 'United States'],
+                ['Microsoft (Azure OpenAI, Azure AI Document Intelligence)', 'MagpieAI features', 'United States'],
               ].map(([who, what, where]) => (
                 <Tr key={who}>
                   <span className={m.ink}>{who}</span>

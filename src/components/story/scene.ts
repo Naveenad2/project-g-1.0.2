@@ -1105,7 +1105,7 @@ export function createStory(canvas: HTMLCanvasElement, opts: StoryOptions): Stor
     };
   }
 
-  /* 2 · Magpie AI, working on the document: a scan, then suggestions lifting off the clauses they touch */
+  /* 2 · MagpieAI, working on the document: a scan, then suggestions lifting off the clauses they touch */
   function magpie(): Mod {
     const g = new Group();
     const k = kit();

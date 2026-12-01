@@ -45,7 +45,7 @@ export const solutionGroups: NavGroup[] = [
 
 export const primaryNav: NavItem[] = [
   { id: 'product', label: 'Product', links: productLinks, layout: 'grid' },
-  { id: 'solutions', label: 'For consultants', groups: solutionGroups, layout: 'columns' },
+  { id: 'solutions', label: 'For Consultants', groups: solutionGroups, layout: 'columns' },
   { label: 'Trust & Security', href: routes.trust },
   { label: 'Pricing', href: routes.pricing },
   { label: 'Contact', href: routes.contact },

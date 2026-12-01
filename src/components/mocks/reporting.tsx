@@ -135,7 +135,7 @@ export function ReportDesigner() {
 
 export function PlatformSettings() {
   const rows: [string, string, boolean | null][] = [
-    ['Magpie AI co-pilot', 'Enabled', true],
+    ['MagpieAI co-pilot', 'Enabled', true],
     ['Board approval tier', 'Enabled · policies only', true],
     ['Acknowledgement reminders', 'Weekly, Monday 09:00', null],
     ['Branding preset', 'Kuwait Finance House', null],

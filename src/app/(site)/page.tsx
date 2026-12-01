@@ -71,7 +71,7 @@ const features: { title: string; items: string[] }[] = [
     title: 'Authoring and review',
     items: [
       'Rich document editor with regulatory, control and risk linkage',
-      'Magpie AI co-pilot inside drafting, workflow and form setup',
+      'MagpieAI co-pilot inside drafting, workflow and form setup',
       'Co-creator invitations, structured review and approval screens',
       'Optional board-approval tier for documents that need it',
       'Publish step that starts acknowledgement tracking automatically',

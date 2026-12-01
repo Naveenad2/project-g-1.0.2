@@ -79,7 +79,7 @@ export default function TermsPage() {
 
         <h2 id="s7">6. AI co-pilot</h2>
         <p>
-          Magpie AI produces drafts and suggestions from the Customer&apos;s content and prompts. Output is a starting point for the
+          MagpieAI produces drafts and suggestions from the Customer&apos;s content and prompts. Output is a starting point for the
           Customer&apos;s own review and approval; it is not legal or regulatory advice, and the Customer remains responsible for the
           content it publishes. The co-pilot can be disabled per tenant by an administrator.
         </p>

@@ -55,7 +55,7 @@ export function DraftDemo() {
                 <path d="M3 2.5h7l3 3v8H3z M10 2.5v3h3 M5.5 8.5h5 M5.5 11h3" fill="none" stroke="currentColor" strokeWidth="1.4" />
               </svg>
             </span>
-            Document Assistant <span className={d.assistantSub}>Magpie AI</span>
+            Document Assistant <span className={d.assistantSub}>MagpieAI</span>
           </div>
           <div className={d.prompt}>
             <Typewriter key={run} text={PROMPT} active={D >= 1} complete={D >= 2} caret={D >= 1 && D < 2} />

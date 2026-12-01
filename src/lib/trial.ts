@@ -16,7 +16,7 @@ export const TRIAL_INCLUDES: { title: string; body: string }[] = [
     body: 'In-app tasks walk you through linking a clause, running an approval, tracking acknowledgement and drawing a procedure.',
   },
   {
-    title: 'Magpie AI co-pilot',
+    title: 'MagpieAI co-pilot',
     body: 'Enabled with a trial quota so that you can draft against a regulation and see the Consistency Check at work.',
   },
   {

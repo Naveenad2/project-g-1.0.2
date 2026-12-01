@@ -68,7 +68,7 @@ export function AssistantCard() {
             Generate policy text for customer due diligence under AML regulations, referencing CBUAE standards.
           </div>
           <h4 className={s.h6} style={{ marginTop: 18 }}>
-            Magpie AI drafts
+            MagpieAI drafts
           </h4>
           <div className={s.output}>
             The Bank shall conduct customer due diligence at onboarding and on an ongoing basis, in line with{' '}
