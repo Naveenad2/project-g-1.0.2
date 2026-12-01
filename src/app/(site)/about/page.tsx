@@ -151,9 +151,7 @@ export default function AboutPage() {
         lede="Partner firms and a contact form are one click away."
         actions={
           <>
-            <ButtonLink href={routes.partners} arrow>
-              Partner programme
-            </ButtonLink>
+            <ButtonLink href={routes.partners}>Partner programme</ButtonLink>
             <ButtonLink href={routes.contact} variant="secondary">
               Contact
             </ButtonLink>

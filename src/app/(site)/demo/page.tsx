@@ -82,7 +82,6 @@ export default function DemoPage() {
             {
               title: 'For you',
               body: 'The two-minute tour and the short feature videos so that the demo can go straight to your questions.',
-              footer: <ArrowLink href={`${routes.home}#tour`}>Watch the tour</ArrowLink>,
             },
           ]}
         />

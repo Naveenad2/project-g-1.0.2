@@ -22,9 +22,7 @@ export default function PartnersPage() {
         lede="Advisory, audit and GRC consulting firms refer, resell and deliver Gieom.cloud for their clients. The programme gives you the platform, the commercial terms and the marketing to go with it."
         actions={
           <>
-            <ButtonLink href="#apply" arrow>
-              Apply to partner
-            </ButtonLink>
+            <ButtonLink href="#apply">Apply to partner</ButtonLink>
             <ButtonLink href={routes.solConsultants} variant="secondary">
               The consultant model
             </ButtonLink>

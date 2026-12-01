@@ -53,9 +53,7 @@ export function IndustryPage(p: IndustryPageProps) {
         }
         actions={
           <>
-            <ButtonLink href={p.primary.href} arrow>
-              {p.primary.label}
-            </ButtonLink>
+            <ButtonLink href={p.primary.href}>{p.primary.label}</ButtonLink>
             <ButtonLink href={p.secondary.href} variant="secondary">
               {p.secondary.label}
             </ButtonLink>
@@ -94,9 +92,7 @@ export function IndustryPage(p: IndustryPageProps) {
         lede={p.cta.lede}
         actions={
           <>
-            <ButtonLink href={p.cta.primary.href} arrow>
-              {p.cta.primary.label}
-            </ButtonLink>
+            <ButtonLink href={p.cta.primary.href}>{p.cta.primary.label}</ButtonLink>
             <ButtonLink href={p.cta.secondary.href} variant="secondary">
               {p.cta.secondary.label}
             </ButtonLink>

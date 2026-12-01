@@ -61,9 +61,7 @@ export default function ComplianceOfficersPage() {
         lede="You own dozens of policies across several regulators and you have to justify every purchase internally. Gieom.cloud gives you the one thing a shared drive never will: proof. Which policy, which version, who approved it, who read it, which rule it satisfies."
         actions={
           <>
-            <ButtonLink href={routes.trial} arrow>
-              Start free trial
-            </ButtonLink>
+            <ButtonLink href={routes.trial}>Start free trial</ButtonLink>
             <ButtonLink href={routes.trust} variant="secondary">
               Read the security page
             </ButtonLink>
@@ -165,9 +163,7 @@ export default function ComplianceOfficersPage() {
         lede="Work email and no card. Sample policies loaded so day one shows the product doing something."
         actions={
           <>
-            <ButtonLink href={routes.trial} arrow>
-              Start free trial
-            </ButtonLink>
+            <ButtonLink href={routes.trial}>Start free trial</ButtonLink>
             <ButtonLink href={routes.demo} variant="secondary">
               Book a demo
             </ButtonLink>

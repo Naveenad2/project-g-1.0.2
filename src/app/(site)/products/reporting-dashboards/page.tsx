@@ -16,9 +16,7 @@ export const metadata: Metadata = {
 
 const actions = (
   <>
-    <ButtonLink href={routes.trial} arrow>
-      Start free trial
-    </ButtonLink>
+    <ButtonLink href={routes.trial}>Start free trial</ButtonLink>
     <ButtonLink href={routes.demo} variant="secondary">
       Book a demo
     </ButtonLink>

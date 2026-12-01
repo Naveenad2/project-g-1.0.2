@@ -24,9 +24,7 @@ export default function RegulatoryPage() {
         lede="The Regulations Library holds the obligations you answer to. Each one is linked clause by clause to the policies and controls that satisfy it. When a regulator issues a change you can see exactly what needs to move."
         actions={
           <>
-            <ButtonLink href={routes.trial} arrow>
-              Start free trial
-            </ButtonLink>
+            <ButtonLink href={routes.trial}>Start free trial</ButtonLink>
             <ButtonLink href={routes.demo} variant="secondary">
               Book a demo
             </ButtonLink>
@@ -143,9 +141,7 @@ export default function RegulatoryPage() {
         lede="Start with the registers already loaded, or book a demo and bring the regulation that worries you most."
         actions={
           <>
-            <ButtonLink href={routes.trial} arrow>
-              Start free trial
-            </ButtonLink>
+            <ButtonLink href={routes.trial}>Start free trial</ButtonLink>
             <ButtonLink href={routes.demo} variant="secondary">
               Book a demo
             </ButtonLink>

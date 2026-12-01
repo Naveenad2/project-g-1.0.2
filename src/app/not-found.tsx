@@ -17,9 +17,7 @@ export default function NotFound() {
           <p className="eyebrow">404</p>
           <h1 style={{ marginTop: 16, maxWidth: '16ch' }}>Page not found</h1>
           <div className="actions" style={{ marginTop: 32 }}>
-            <ButtonLink href={routes.home} arrow>
-              Gieom.cloud home
-            </ButtonLink>
+            <ButtonLink href={routes.home}>Gieom.cloud home</ButtonLink>
             <ButtonLink href={routes.contact} variant="secondary">
               Contact
             </ButtonLink>

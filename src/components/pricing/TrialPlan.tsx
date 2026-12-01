@@ -24,9 +24,7 @@ export function TrialPlan() {
           Free <small>for {TRIAL_DAYS} days</small>
         </p>
         <div className={s.actions}>
-          <ButtonLink href={routes.trial} arrow>
-            Start free trial
-          </ButtonLink>
+          <ButtonLink href={routes.trial}>Start free trial</ButtonLink>
           <ButtonLink href={routes.demo} variant="secondary">
             Book a demo
           </ButtonLink>

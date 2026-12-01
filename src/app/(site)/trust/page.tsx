@@ -221,9 +221,7 @@ export default function TrustPage() {
               NDA. Tell us who you are and what you need.
             </p>
             <div className="actions" style={{ marginTop: '1.75rem' }}>
-              <ButtonLink href={mailto(EMAIL.support, 'Security pack request')} arrow>
-                Email {EMAIL.support}
-              </ButtonLink>
+              <ButtonLink href={mailto(EMAIL.support, 'Security pack request')}>Email {EMAIL.support}</ButtonLink>
             </div>
             <p className="note" style={{ marginTop: '1rem' }}>
               We reply within two business days with an NDA where required.

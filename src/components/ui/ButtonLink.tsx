@@ -8,7 +8,6 @@ interface ButtonLinkProps {
   href: string;
   variant?: Variant;
   size?: 'md' | 'sm';
-  arrow?: boolean;
   block?: boolean;
   className?: string;
   children: ReactNode;
@@ -17,14 +16,9 @@ interface ButtonLinkProps {
 /** Mail, phone and other sites go through a plain link; pages on this site through the router. */
 const isExternal = (href: string) => /^(mailto:|tel:|https?:)/.test(href);
 
-export function ButtonLink({ href, variant = 'primary', size = 'md', arrow, block, className, children }: ButtonLinkProps) {
+export function ButtonLink({ href, variant = 'primary', size = 'md', block, className, children }: ButtonLinkProps) {
   const cls = ['btn', `btn--${variant}`, size === 'sm' && 'btn--sm', block && 'btn--block', className].filter(Boolean).join(' ');
-  const inner = (
-    <>
-      {children}
-      {arrow && <Icon name="arrowRight" size={16} strokeWidth={2} />}
-    </>
-  );
+  const inner = children;
   if (isExternal(href)) {
     return (
       <a href={href} className={cls} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>

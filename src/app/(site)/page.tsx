@@ -189,9 +189,7 @@ export default function HomePage() {
         }
         actions={
           <div className={`actions load-in ${styles.heroActions}`} style={delay(720)}>
-            <ButtonLink href={routes.trial} arrow>
-              Start free trial
-            </ButtonLink>
+            <ButtonLink href={routes.trial}>Start free trial</ButtonLink>
             <ButtonLink href={routes.demo} variant="secondary">
               Book a demo
             </ButtonLink>
@@ -296,7 +294,7 @@ export default function HomePage() {
               <li>Show auditors live readiness instead of a binder</li>
               <li>Handover in hours rather than weeks</li>
             </ul>
-            <ButtonLink href={routes.solConsultants} variant="secondary" arrow>
+            <ButtonLink href={routes.solConsultants} variant="secondary">
               For consultants
             </ButtonLink>
           </article>
@@ -313,7 +311,7 @@ export default function HomePage() {
               <li>Find regulatory gaps before the audit does</li>
               <li>Prove staff read and understood each procedure</li>
             </ul>
-            <ButtonLink href={routes.solCompliance} variant="secondary" arrow>
+            <ButtonLink href={routes.solCompliance} variant="secondary">
               For policy and procedure authors
             </ButtonLink>
           </article>
@@ -344,9 +342,7 @@ export default function HomePage() {
             ))}
           </div>
           <div className={`actions ${styles.featureActions}`}>
-            <ButtonLink href={routes.trial} arrow>
-              Start free trial
-            </ButtonLink>
+            <ButtonLink href={routes.trial}>Start free trial</ButtonLink>
             <ButtonLink href={routes.productPolicy} variant="secondary">
               Explore the product
             </ButtonLink>
@@ -364,11 +360,7 @@ export default function HomePage() {
         tone="deep"
         title="Better policies. Clearer procedures. Smarter ways of working."
         lede="Start building your organisational knowledge with Gieom.cloud today."
-        actions={
-          <ButtonLink href={routes.trial} arrow>
-            Start free trial
-          </ButtonLink>
-        }
+        actions={<ButtonLink href={routes.trial}>Start free trial</ButtonLink>}
         note="30-day free trial"
       />
     </>

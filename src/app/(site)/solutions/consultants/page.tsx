@@ -24,9 +24,7 @@ export default function ConsultantsPage() {
         lede="Each client runs in its own Gieom.cloud deployment with its own login, registers, respondents and branding. Your consultants work inside it with a consultant role, carry templates from one engagement to the next, and the reports go out under the client's name."
         actions={
           <>
-            <ButtonLink href={routes.trial} arrow>
-              Start free trial
-            </ButtonLink>
+            <ButtonLink href={routes.trial}>Start free trial</ButtonLink>
             <ButtonLink href={routes.partners} variant="secondary">
               Partner programme
             </ButtonLink>
@@ -139,9 +137,7 @@ export default function ConsultantsPage() {
         lede="The trial includes the RCSA, the templates and white-label reporting so that you can see how an engagement runs before you bring a client in."
         actions={
           <>
-            <ButtonLink href={routes.trial} arrow>
-              Start free trial
-            </ButtonLink>
+            <ButtonLink href={routes.trial}>Start free trial</ButtonLink>
             <ButtonLink href={routes.demo} variant="secondary">
               Talk to us about your firm
             </ButtonLink>

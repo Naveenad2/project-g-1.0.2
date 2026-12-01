@@ -25,13 +25,10 @@ export default function PolicyManagementPage() {
         lede="Gieom.cloud gives compliance teams a single place to write, review, approve, publish and track acknowledgement of policies and procedures. The regulation each clause satisfies is attached to the document itself."
         actions={
           <>
-            <ButtonLink href={routes.trial} arrow>
-              Start free trial
-            </ButtonLink>
+            <ButtonLink href={routes.trial}>Start free trial</ButtonLink>
             <ButtonLink href={routes.demo} variant="secondary">
               Book a demo
             </ButtonLink>
-            <ArrowLink href="#tour">Watch the tour</ArrowLink>
           </>
         }
         visual={<RegistryTable />}
@@ -200,9 +197,7 @@ export default function PolicyManagementPage() {
         lede="Start a free trial with sample policies loaded, or book a demo for a walkthrough on your own regulators."
         actions={
           <>
-            <ButtonLink href={routes.trial} arrow>
-              Start free trial
-            </ButtonLink>
+            <ButtonLink href={routes.trial}>Start free trial</ButtonLink>
             <ButtonLink href={routes.demo} variant="secondary">
               Book a demo
             </ButtonLink>
