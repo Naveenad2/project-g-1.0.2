@@ -29,7 +29,6 @@ export const routes = {
 
   about: '/about',
   partners: '/partners',
-  careers: '/careers',
 
   privacy: '/privacy',
   terms: '/terms',

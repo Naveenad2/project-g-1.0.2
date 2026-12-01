@@ -74,7 +74,6 @@ export const footerColumns: NavGroup[] = [
     links: [
       { label: 'About us', href: routes.about },
       { label: 'Partners', href: routes.partners },
-      { label: 'Careers', href: routes.careers },
       { label: 'Contact', href: routes.contact },
     ],
   },

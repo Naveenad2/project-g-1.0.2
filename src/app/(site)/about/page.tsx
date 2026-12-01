@@ -148,14 +148,11 @@ export default function AboutPage() {
 
       <CtaBand
         title="Work with us, or work for us."
-        lede="Partner firms, careers and a contact form are one click away."
+        lede="Partner firms and a contact form are one click away."
         actions={
           <>
             <ButtonLink href={routes.partners} arrow>
               Partner programme
-            </ButtonLink>
-            <ButtonLink href={routes.careers} variant="secondary">
-              Careers
             </ButtonLink>
             <ButtonLink href={routes.contact} variant="secondary">
               Contact

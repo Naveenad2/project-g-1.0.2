@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LegalLayout } from '@/components/blocks/LegalLayout';
 import { PageHero } from '@/components/blocks/PageHero';
-import { Ph } from '@/components/ui/Section';
 import { routes } from '@/lib/routes';
 
 export const metadata: Metadata = {
@@ -19,8 +18,8 @@ export default function PrivacyPage() {
         title="Privacy policy"
         lede={
           <>
-            How Gieom collects, uses and protects personal data on this website and in the Gieom.cloud platform. Last updated{' '}
-            <Ph>[date]</Ph>.
+            How Gieom collects, uses and protects personal data on this website and in the Gieom.cloud platform. Last updated 1 December
+            2026.
           </>
         }
       />
@@ -41,10 +40,11 @@ export default function PrivacyPage() {
       >
         <h2 id="who">1. Who we are</h2>
         <p>
-          <Ph>[Gieom legal entity name]</Ph>, <Ph>[registered address]</Ph>, is the controller of personal data collected through this
-          website and, for customer account data, in Gieom.cloud. For content customers put into Gieom.cloud (policies, registers,
-          assessments), the customer is the controller and Gieom is the processor under the{' '}
-          <Link href={routes.dpa}>Data Processing Agreement</Link>.
+          Gieom Business Solutions Private Limited, SR Infotech Complex, No. 5/4-2, Tavarekere Main Road, S.G. Palya, D.R. College Post,
+          Koramangala, Bengaluru 560029, Karnataka, India, is the controller (the data fiduciary under India&apos;s Digital Personal Data
+          Protection Act) of personal data collected through this website and, for customer account data, in Gieom.cloud. For content
+          customers put into Gieom.cloud (policies, registers, assessments), the customer is the controller and Gieom is the processor under
+          the <Link href={routes.dpa}>Data Processing Agreement</Link>.
         </p>
 
         <h2 id="what">2. What we collect</h2>
@@ -65,6 +65,7 @@ export default function PrivacyPage() {
         <ul>
           <li>To provide and secure the service, including authentication, audit logging and support.</li>
           <li>To respond to requests for demos, documents or partnership.</li>
+          <li>To review subscription requests and contact you about them.</li>
           <li>To send product and regulatory updates you have opted into; you can unsubscribe at any time.</li>
           <li>To improve the website and product using aggregated usage data.</li>
           <li>To meet legal obligations.</li>
@@ -76,39 +77,46 @@ export default function PrivacyPage() {
 
         <h2 id="share">4. Who we share it with</h2>
         <p>
-          Sub-processors who help us run the service (hosting, email, AI drafting, support tooling), listed with their locations in the{' '}
+          Sub-processors who help us run the service (hosting, email and AI services), listed with their locations in the{' '}
           <Link href={routes.dpa}>DPA</Link>. Professional advisers and authorities where the law requires. We do not sell personal data.
         </p>
         <p>
-          Content you place in the Magpie AI co-pilot is processed to produce drafts and suggestions for you. It is not used to train models
-          shared with other customers.
+          Content you place in the Magpie AI co-pilot is processed to produce drafts and suggestions for you, using AI services hosted on
+          Microsoft Azure in the United States. It is not used to train AI models.
         </p>
 
         <h2 id="where">5. Where it is stored</h2>
         <p>
-          Customer content is hosted in the region chosen at provisioning: <Ph>[regions]</Ph>. Website and account data may be processed in{' '}
-          <Ph>[regions]</Ph>. Transfers between jurisdictions are covered by{' '}
-          <Ph>[mechanism, e.g. standard contractual clauses or adequacy]</Ph>. See <Link href={routes.trust}>Trust &amp; Security</Link>.
+          Customer content, account data and this website are hosted on Microsoft Azure in the United States, and may be accessed from India
+          by Gieom staff for support and operations. Transfers between jurisdictions are covered by contractual safeguards: the European
+          Commission&apos;s standard contractual clauses for transfers from the EU, the UK or Switzerland, and equivalent clauses where
+          other laws require them. See <Link href={routes.trust}>Trust &amp; Security</Link>.
         </p>
 
         <h2 id="keep">6. How long we keep it</h2>
         <p>
-          Account data for the life of the account plus <Ph>[period]</Ph>. Customer content until the customer deletes it or the contract
-          ends, after which it is deleted within <Ph>[period]</Ph>. Website form submissions for <Ph>[period]</Ph>. Audit logs for{' '}
-          <Ph>[period]</Ph>.
+          Account data for the life of the account plus 30 days. Customer content until the customer deletes it or the contract ends; it
+          then stays available for export for 30 days and is deleted from the live service. Deleted data is removed from backups as they
+          expire, within 12 months. Website form submissions for 12 months. Audit logs for the life of the customer&apos;s subscription.
+          Security logs for at least 180 days, as Indian law requires.
         </p>
 
         <h2 id="rights">7. Your rights</h2>
         <p>
           Depending on your jurisdiction you may have the right to access, correct, delete or export your personal data, to object to or
-          restrict processing, and to withdraw consent. Write to <Ph>[privacy email]</Ph>. If you are a user of a customer&apos;s
-          Gieom.cloud account, we may direct your request to that customer as controller.
+          restrict processing, and to withdraw consent, and in India to nominate another person to exercise your rights if you die or become
+          unable to. Write to <a href="mailto:privacy@gieom.cloud">privacy@gieom.cloud</a>. If you are a user of a customer&apos;s
+          Gieom.cloud account, we may direct your request to that customer as controller. If you are in India and are not satisfied with our
+          response, you may complain to the Data Protection Board of India.
+        </p>
+        <p>
+          Gieom.cloud is a service for organisations and is not intended for anyone under 18. We do not knowingly collect children&apos;s
+          personal data.
         </p>
 
         <h2 id="cookies">8. Cookies</h2>
         <p>
-          The website uses strictly necessary cookies for the site to work, and analytics cookies only with your consent. Gieom.cloud uses
-          session cookies for authentication. <Ph>[Link to cookie settings]</Ph>.
+          The website uses only strictly necessary cookies, which it needs to work. Gieom.cloud uses session cookies for authentication.
         </p>
 
         <h2 id="changes">9. Changes</h2>
@@ -116,7 +124,8 @@ export default function PrivacyPage() {
 
         <h2 id="contact">10. Contact</h2>
         <p>
-          Privacy questions: <Ph>[privacy email]</Ph>. Data protection officer, where appointed: <Ph>[name and contact]</Ph>.
+          Privacy questions: <a href="mailto:privacy@gieom.cloud">privacy@gieom.cloud</a>. Grievance Officer: Ajhas Ashok,{' '}
+          <a href="mailto:grievance@gieom.cloud">grievance@gieom.cloud</a>. We respond to grievances within the time the law requires.
         </p>
       </LegalLayout>
     </>

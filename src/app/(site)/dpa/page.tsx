@@ -1,10 +1,12 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageHero } from '@/components/blocks/PageHero';
 import { Tiles } from '@/components/blocks/Tiles';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Icon } from '@/components/ui/Icon';
-import { Ph, Section, SectionLabel } from '@/components/ui/Section';
+import { Section, SectionLabel } from '@/components/ui/Section';
 import { routes } from '@/lib/routes';
 import r from '@/styles/resources.module.css';
 
@@ -13,16 +15,24 @@ export const metadata: Metadata = {
   description: 'The DPA applies to every customer and forms part of the terms. Current sub-processor list.',
 };
 
-/** The DPA as a PDF: put the file at public/documents/gieom-dpa.pdf and the download button works. */
+/** The approved DPA as a PDF. The download button shows only once the file is at public/documents/gieom-dpa.pdf. */
 const DPA_PDF = '/documents/gieom-dpa.pdf';
+const hasDpaPdf = fs.existsSync(path.join(process.cwd(), 'public', DPA_PDF));
 
 const subs: [string, string, string, string][] = [
-  ['[Cloud infrastructure provider]', 'Hosting, storage, backups, key management', 'All customer content and account data', '[Region(s)]'],
-  ['[Transactional email provider]', 'Sign-in links, notifications, reminders', 'Names, email addresses, notification content', '[Region]'],
-  ['[AI model provider]', 'Magpie AI drafting and suggestions', 'Prompts and the document content submitted to the co-pilot', '[Region]'],
-  ['[Support and ticketing tool]', 'Customer support', 'Names, email addresses, support correspondence', '[Region]'],
-  ['[Product analytics tool]', 'Aggregated usage analytics', 'Pseudonymous usage events', '[Region]'],
-  ['[Error monitoring tool]', 'Reliability monitoring', 'Technical error data, which may include identifiers', '[Region]'],
+  ['Microsoft Azure', 'Hosting, storage, backups, key management, monitoring', 'All customer content and account data', 'United States'],
+  [
+    'Microsoft (Azure Communication Services)',
+    'Account set-up, notifications and trial reminders',
+    'Names, email addresses, notification content',
+    'United States',
+  ],
+  [
+    'Microsoft (Azure OpenAI, Azure AI Document Intelligence)',
+    'Magpie AI drafting, suggestions and document processing',
+    'Prompts and the document content submitted to the co-pilot; prompts may be kept by the provider for up to 30 days for abuse monitoring and are never used for training',
+    'United States',
+  ],
 ];
 
 export default function DpaPage() {
@@ -34,16 +44,18 @@ export default function DpaPage() {
         title="Data processing agreement and sub-processors"
         lede={
           <>
-            The DPA applies to every customer and forms part of the terms. The sub-processor list below is current as of <Ph>[date]</Ph>;
-            changes are notified <Ph>[notice period]</Ph> in advance to account administrators.
+            The DPA applies to every customer and forms part of the terms. The sub-processor list below is current as of 1 December 2026;
+            changes are notified 30 days in advance to account administrators.
           </>
         }
         actions={
           <>
-            <a href={DPA_PDF} className="btn btn--dark" download>
-              <Icon name="download" size={16} strokeWidth={2} />
-              Download the DPA (PDF)
-            </a>
+            {hasDpaPdf && (
+              <a href={DPA_PDF} className="btn btn--dark" download>
+                <Icon name="download" size={16} strokeWidth={2} />
+                Download the DPA (PDF)
+              </a>
+            )}
             <ButtonLink href={`${routes.trust}#docs`} variant="secondary">
               Request the signed version
             </ButtonLink>
@@ -53,9 +65,6 @@ export default function DpaPage() {
 
       <Section>
         <SectionLabel>Sub-processors</SectionLabel>
-        <div className={r.notice} style={{ marginBottom: 24 }}>
-          Placeholder list for legal and security review. Replace with the actual providers, purposes and locations before publication.
-        </div>
         <div className={`${r.tableWrap} reveal`}>
           <table className={r.table}>
             <thead>
@@ -69,14 +78,10 @@ export default function DpaPage() {
             <tbody>
               {subs.map(([who, purpose, data, loc]) => (
                 <tr key={who}>
-                  <th scope="row">
-                    <Ph>{who}</Ph>
-                  </th>
+                  <th scope="row">{who}</th>
                   <td>{purpose}</td>
                   <td>{data}</td>
-                  <td>
-                    <Ph>{loc}</Ph>
-                  </td>
+                  <td>{loc}</td>
                 </tr>
               ))}
             </tbody>
@@ -90,7 +95,7 @@ export default function DpaPage() {
           items={[
             {
               title: 'Roles',
-              body: "The Customer is the controller of content it places in Gieom.cloud; Gieom is the processor and acts only on the Customer's documented instructions.",
+              body: "The Customer is the controller (data fiduciary) of content it places in Gieom.cloud; Gieom is the processor and acts only on the Customer's documented instructions.",
             },
             {
               title: 'Security measures',
@@ -107,28 +112,15 @@ export default function DpaPage() {
             },
             {
               title: 'International transfers',
-              body: (
-                <>
-                  Transfers outside the hosting region are covered by <Ph>[mechanism]</Ph>, with the applicable clauses annexed.
-                </>
-              ),
+              body: "Customer data is hosted in the United States and may be accessed from India for support and operations. Transfers from the EU, the UK or Switzerland are covered by the European Commission's standard contractual clauses (controller-to-processor module, with the UK addendum and Swiss amendments); other transfers are covered by this DPA's contractual safeguards. The applicable clauses are annexed.",
             },
             {
               title: 'Assistance and audits',
-              body: (
-                <>
-                  Support for data subject requests, impact assessments and breach notification within <Ph>[period]</Ph>; audit rights with
-                  reasonable notice, or reliance on the SOC 2 report.
-                </>
-              ),
+              body: 'Support for data subject requests, impact assessments and breach notification without undue delay and within 72 hours; audit rights with reasonable notice, or reliance on our ISO/IEC 27001 certificate and independent penetration-test summary.',
             },
             {
               title: 'Return and deletion',
-              body: (
-                <>
-                  Export at any time; deletion within <Ph>[period]</Ph> of termination with written confirmation.
-                </>
-              ),
+              body: 'Export on request at any time and for 30 days after termination; then deletion from the live service, with backups expiring within 12 months, and written confirmation.',
             },
           ]}
         />

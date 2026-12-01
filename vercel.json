@@ -118,7 +118,7 @@
     },
     {
       "source": "/Careers.html",
-      "destination": "/careers",
+      "destination": "/about",
       "permanent": true
     },
     {
@@ -168,6 +168,11 @@
     },
     {
       "source": "/customers",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/careers",
       "destination": "/about",
       "permanent": true
     },
