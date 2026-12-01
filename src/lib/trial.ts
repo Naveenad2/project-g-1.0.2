@@ -5,11 +5,11 @@ export const TRIAL_DAYS = 30;
 export const TRIAL_INCLUDES: { title: string; body: string }[] = [
   {
     title: 'One sample workspace',
-    body: 'Eight policies and three procedures from a sample financial institution, each linked to the included regulatory registers and routed through a working approval chain.',
+    body: 'Client-specific policies and procedures, linked to relevant regulatory registers and routed through a structured approval workflow.',
   },
   {
-    title: 'Registers and an RCSA',
-    body: 'A risk register, a control registry mapped to it, and one assessment in progress with scores, a thread and a generated report.',
+    title: 'Risk and Control Registers',
+    body: 'A comprehensive risk register and mapped control registry, providing a structured view of identified risks, associated controls, assessment details, and supporting reports.',
   },
   {
     title: 'Guided tasks',
