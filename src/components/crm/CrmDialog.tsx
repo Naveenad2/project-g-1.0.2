@@ -65,6 +65,28 @@ export function CrmDialog() {
     release();
   }, [release]);
 
+  // A hover, focus or touch on a demo or trial link starts loading its widget out of sight, so it is ready or nearly
+  // ready by the time the click opens it.
+  useEffect(() => {
+    const warm = (e: Event) => {
+      const link = e.target instanceof Element ? e.target.closest('a[href]') : null;
+      if (!(link instanceof HTMLAnchorElement)) return;
+      const url = new URL(link.href, window.location.href);
+      const k = kindOf(url.pathname);
+      if (!k || url.origin !== window.location.origin || url.hash || window.location.pathname === KINDS[k].path) return;
+      setOpened((o) => (o[k] ? o : { ...o, [k]: true }));
+    };
+    const opts = { passive: true, capture: true } as const;
+    window.addEventListener('pointerover', warm, opts);
+    window.addEventListener('focusin', warm, opts);
+    window.addEventListener('touchstart', warm, opts);
+    return () => {
+      window.removeEventListener('pointerover', warm, opts);
+      window.removeEventListener('focusin', warm, opts);
+      window.removeEventListener('touchstart', warm, opts);
+    };
+  }, []);
+
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

@@ -144,8 +144,8 @@
   --hero-radius: clamp(28px, 3.4vw, 52px);
   --header-gap: 12px;
   --header-space: calc(var(--header-gap) + var(--header-h));
-  --section-y: clamp(64px, 7.5vw, 120px);
-  --section-y-tight: clamp(48px, 5.5vw, 84px);
+  --section-y: clamp(48px, 5vw, 80px);
+  --section-y-tight: clamp(40px, 4vw, 60px);
 
   /* Motion */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);

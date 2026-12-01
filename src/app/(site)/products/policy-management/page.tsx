@@ -61,7 +61,7 @@ export default function PolicyManagementPage() {
           lede="Setup, draft, co-create, review, approve, optional board approval, publish, acknowledge. The same chain for policies and procedures, configurable to your governance structure."
         />
         <LifecycleRail />
-        <div style={{ marginTop: 'clamp(40px, 5vw, 64px)' }}>
+        <div style={{ marginTop: 'clamp(40px, 5vw, 64px)', display: 'flex', flexDirection: 'column', gap: 'clamp(16px, 2vw, 24px)' }}>
           <FeatureStep
             first
             num="01"

@@ -284,7 +284,7 @@ export default function HomePage() {
         <div className={styles.audiences}>
           <article className={`${styles.audience} reveal`} data-spotlight="">
             <p className="eyebrow">Consultants</p>
-            <h3>Hand clients a working framework instead of a folder of Word files</h3>
+            <h3>Hand clients a working framework instead of a folder of word files</h3>
             <p>
               Configure the governance structure and pre-link the regulatory register for a client, then hand over an environment that works
               on day one. Your framework stays visible and in use long after the engagement ends.

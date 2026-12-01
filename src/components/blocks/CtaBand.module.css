@@ -1,7 +1,7 @@
 .band {
   isolation: isolate;
   overflow: clip;
-  padding-block: clamp(64px, 7vw, 112px);
+  padding-block: clamp(56px, 5.5vw, 88px);
   text-align: center;
 }
 

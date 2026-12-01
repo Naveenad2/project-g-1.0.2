@@ -17,6 +17,9 @@ const useInBrowser = () =>
 
 /** After this long without the frame, offer it in a new tab as well. */
 const SLOW_MS = 9000;
+/** The frame says it has loaded before the widget inside has drawn (the calendar still fetches its free times), so the
+ * loading message stays this much longer and the visitor never sees an empty widget. */
+const SETTLE_MS = 1400;
 
 interface CrmFrameProps {
   src: string;
@@ -38,8 +41,15 @@ interface CrmFrameProps {
  */
 function CrmFrame({ src, title, what, className, style, frame, header }: CrmFrameProps) {
   const inBrowser = useInBrowser();
+  const [frameLoaded, setFrameLoaded] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [slow, setSlow] = useState(false);
+
+  useEffect(() => {
+    if (!frameLoaded) return;
+    const t = window.setTimeout(() => setLoaded(true), SETTLE_MS);
+    return () => window.clearTimeout(t);
+  }, [frameLoaded]);
 
   useEffect(() => {
     if (!inBrowser || loaded) return;
@@ -54,7 +64,7 @@ function CrmFrame({ src, title, what, className, style, frame, header }: CrmFram
         {!loaded && (
           <div className={s.loading} role="status">
             <span className={s.spinner} aria-hidden="true" />
-            Loading {what}…
+            Loading {what}, please wait…
             {slow && (
               <a className={s.slow} href={src} target="_blank" rel="noopener">
                 Open it in a new tab
@@ -62,7 +72,7 @@ function CrmFrame({ src, title, what, className, style, frame, header }: CrmFram
             )}
           </div>
         )}
-        {inBrowser && <iframe src={src} title={title} onLoad={() => setLoaded(true)} {...frame} />}
+        {inBrowser && <iframe src={src} title={title} onLoad={() => setFrameLoaded(true)} {...frame} />}
       </div>
     </div>
   );
