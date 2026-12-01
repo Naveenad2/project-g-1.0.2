@@ -11,3 +11,6 @@ npm-debug.log*
 firebase-debug.log
 database-debug.log
 ui-debug.log
+
+# the full-size original of the tour video (256 MB, over GitHub's 100 MB limit); the site uses public/videos/gieom-tour.mp4
+public/Blueprint+*

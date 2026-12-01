@@ -37,7 +37,7 @@ export const solutionGroups: NavGroup[] = [
   {
     heading: 'By role',
     links: [
-      { label: 'Compliance officers', href: routes.solCompliance },
+      { label: 'Policy and procedure authors', href: routes.solCompliance },
       { label: 'Policy & procedure officers', href: routes.solConsultants },
     ],
   },
@@ -58,7 +58,6 @@ export const footerColumns: NavGroup[] = [
       { label: 'Policy management', href: routes.productPolicy },
       { label: 'Risk & control registers', href: routes.productRegisters },
       { label: 'Regulatory tracking', href: routes.productRegulatory },
-      { label: 'RCSA', href: routes.productRcsa },
       { label: 'Workflow automation', href: routes.productWorkflow },
       { label: 'Reporting', href: routes.productReporting },
     ],
@@ -66,7 +65,7 @@ export const footerColumns: NavGroup[] = [
   {
     heading: 'Solutions',
     links: [
-      { label: 'Compliance officers', href: routes.solCompliance },
+      { label: 'Policy and procedure authors', href: routes.solCompliance },
       { label: 'Consultants', href: routes.solConsultants },
       { label: 'Internal audit', href: routes.solAudit },
     ],

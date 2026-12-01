@@ -267,7 +267,7 @@
 /*
  * The scroll rail: down the right side of the pinned story, through all ten capabilities. It shows which one you
  * are on, a line that fills with the way through the story (--p, set from the scroll) with the light at its
- * front, "Scroll" set upright, and an arrow that keeps nudging down. Desktop: in the right margin, beside the
+ * front, and an arrow that keeps nudging down. Desktop: in the right margin, beside the
  * scene. Phones and tablets: beside the copy. It rises in while the story holds still and steps away after.
  */
 .rail {
@@ -335,16 +335,6 @@
     0 0 0 2.5px var(--brand-teal-bright),
     0 0 16px 4px rgba(0, 179, 170, 0.45);
   transform: translate3d(0, calc(var(--p) * var(--track)), 0);
-}
-
-/* set upright by the writing mode, so the letters stay crisp text */
-.railText {
-  writing-mode: vertical-rl;
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
 }
 
 .railArrow {
@@ -921,9 +911,6 @@
   }
   .railCount {
     display: none;
-  }
-  .railText {
-    font-size: 14px;
   }
   .meta {
     font-size: 15px;

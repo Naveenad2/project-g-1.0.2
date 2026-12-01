@@ -536,7 +536,6 @@ export function CapabilityStory({ intro, backdrop }: { intro?: ReactNode; backdr
             <span className={s.railFill} />
             <span className={s.railBead} />
           </span>
-          <span className={s.railText}>Scroll</span>
           <svg className={s.railArrow} viewBox="0 0 16 16">
             <path d="M3.5 6 8 10.5 12.5 6" />
           </svg>

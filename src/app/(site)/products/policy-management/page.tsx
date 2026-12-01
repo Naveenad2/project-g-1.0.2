@@ -188,9 +188,9 @@ export default function PolicyManagementPage() {
           variant="cards"
           items={[
             {
-              title: 'Compliance officers',
+              title: 'Policy and procedure authors',
               body: 'Own the full policy set with an audit-ready history on demand and know who has and has not read what.',
-              footer: <ArrowLink href={routes.solCompliance}>For compliance officers</ArrowLink>,
+              footer: <ArrowLink href={routes.solCompliance}>For policy and procedure authors</ArrowLink>,
             },
             {
               title: 'Consultants',

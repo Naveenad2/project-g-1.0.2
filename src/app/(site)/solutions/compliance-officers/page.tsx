@@ -9,7 +9,7 @@ import { routes } from '@/lib/routes';
 import styles from '@/styles/page.module.css';
 
 export const metadata: Metadata = {
-  title: 'For compliance officers',
+  title: 'For policy and procedure authors',
   description: 'Answer the auditor\'s "show me" with one click.',
 };
 
@@ -56,7 +56,7 @@ export default function ComplianceOfficersPage() {
   return (
     <>
       <PageHero
-        eyebrow="For compliance officers"
+        eyebrow="For policy and procedure authors"
         title={<>Answer the auditor&apos;s &ldquo;show me&rdquo; with one click.</>}
         lede="You own dozens of policies across several regulators and you have to justify every purchase internally. Gieom.cloud gives you the one thing a shared drive never will: proof. Which policy, which version, who approved it, who read it, which rule it satisfies."
         actions={

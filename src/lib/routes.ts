@@ -8,7 +8,6 @@ export const routes = {
   productPolicy: '/products/policy-management',
   productRegisters: '/products/risk-control-registers',
   productRegulatory: '/products/regulatory-change',
-  productRcsa: '/products/rcsa',
   productWorkflow: '/products/workflow-automation',
   productReporting: '/products/reporting-dashboards',
 

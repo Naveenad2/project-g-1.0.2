@@ -96,7 +96,7 @@ export function WeekStory({
 }: {
   title: string;
   lede: string;
-  actions: ReactNode;
+  actions?: ReactNode;
   chapters: WeekChapter[];
 }) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -320,7 +320,7 @@ export function WeekStory({
           {title}
         </h2>
         <p className={`lede reveal ${s.introLede}`}>{lede}</p>
-        <div className={`actions reveal ${s.introActions}`}>{actions}</div>
+        {actions && <div className={`actions reveal ${s.introActions}`}>{actions}</div>}
       </div>
       <span ref={originRef} className={s.origin} aria-hidden="true" />
 

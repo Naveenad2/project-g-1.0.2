@@ -1,13 +1,9 @@
 /**
- * The AI video on the home page (just above the week story). Put the file in `/public/videos` and set its path in
- * `src`; until then the play button plays a short animated preview of the thumbnail instead.
+ * The product tour video on the home page (second section, after the hero). It plays on its own, muted and looping.
+ * Put the file in `/public/videos` under this name (MP4, H.264, 16:9), or change `src` to match the file.
  */
-export const AI_VIDEO: {
-  /** e.g. '/videos/gieom-ai.mp4' (MP4, H.264, for every browser). */
-  src: string;
-  /** Optional still shown while the video loads, e.g. '/videos/gieom-ai.jpg'. */
-  poster: string;
-} = {
-  src: '',
-  poster: '',
+export const TOUR_VIDEO = {
+  src: '/videos/gieom-tour.mp4',
+  /** Shown until the video has loaded (and if the file is not there yet). */
+  poster: '/assets/policy_editor.jpg',
 };

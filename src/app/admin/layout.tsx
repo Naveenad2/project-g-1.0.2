@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false, nocache: true },
 };
 
-/** The pricing admin stands on its own: no site header, footer or navigation. */
+/** The pricing admin is alone no heder and footer */
 export default function AdminLayout({ children }: { children: ReactNode }) {
   return children;
 }

@@ -81,7 +81,7 @@ export const STAGES: Stage[] = [
     sub: 'RCSA with scoring and comments',
     title: 'RCSA runs on the registers',
     body: 'Checklist and risk scoring tabs structure each assessment. Reviewers and clients discuss specific risks in threaded comments on the assessment itself. A PDF report is generated per assessment and a management view spans all of them.',
-    href: routes.productRcsa,
+    href: routes.productRegisters,
     cta: 'Risk assessment',
   },
   {

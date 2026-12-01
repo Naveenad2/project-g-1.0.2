@@ -21,7 +21,7 @@ const studies: CaseStudy[] = [
     name: '[Bank name]',
     color: '#0F2D3D',
     tags: ['Financial services', 'Compliance', 'UAE'],
-    role: 'Compliance officers',
+    role: 'Policy and procedure authors',
     industry: 'Financial services',
     title: 'From 14 policy versions in three drives to one register with board sign-off recorded',
     body: 'How a mid-sized bank consolidated its AML, KYC and risk policies, linked them to CBUAE circulars, and walked its next inspection with the evidence pack open.',
@@ -97,7 +97,7 @@ const studies: CaseStudy[] = [
   },
 ];
 
-const roleFilters = ['All', 'Compliance officers', 'Consultants', 'Internal audit'];
+const roleFilters = ['All', 'Policy and procedure authors', 'Consultants', 'Internal audit'];
 const industryFilters = ['Financial services', 'Insurance', 'Healthcare', 'Public sector'];
 
 function CaseStudyFilters({ value, onChange }: { value: string; onChange: (v: string) => void }) {

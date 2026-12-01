@@ -174,32 +174,6 @@
   margin-bottom: 0;
 }
 
-.tourMeta {
-  display: grid;
-  gap: 6px;
-  margin-top: clamp(24px, 3vw, 32px);
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-}
-
-.tourMeta b {
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-}
-
-.tourMeta span {
-  color: var(--muted);
-  font-size: 14.5px;
-  line-height: 1.55;
-}
-
-.tourCta {
-  margin-top: 20px;
-}
-
 .tourStage {
   position: relative;
   width: 100%;
@@ -219,6 +193,16 @@
     grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
     gap: clamp(48px, 6vw, 96px);
   }
+}
+
+/* the video fills its frame edge to edge at 16:9, so no bars show at any width */
+.tourVideo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-xl);
+  background: #0f2d3d;
+  object-fit: cover;
 }
 
 /* ── Who it's for ───────────────────────────────────── */

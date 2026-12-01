@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { CoverageDemo } from '@/components/home/CoverageDemo';
 import { DraftDemo } from '@/components/home/DraftDemo';
 import { CtaBand } from '@/components/blocks/CtaBand';
-import { AiFilm } from '@/components/home/AiFilm';
 import { GovernDemo } from '@/components/home/GovernDemo';
 import { LinkDemo } from '@/components/home/LinkDemo';
 import { CapabilityStory } from '@/components/home/CapabilityStory';
@@ -13,6 +12,7 @@ import { PlatformStack, type PlatformModule } from '@/components/home/PlatformSt
 import { ProofDemo } from '@/components/home/ProofDemo';
 import { SopDemo } from '@/components/home/SopDemo';
 import { Standards } from '@/components/home/Standards';
+import { TourVideo } from '@/components/home/TourVideo';
 import { TrustedBrands } from '@/components/home/TrustedBrands';
 import { WeekStory, type WeekChapter } from '@/components/home/WeekStory';
 import { ButtonLink } from '@/components/ui/ButtonLink';
@@ -20,7 +20,7 @@ import { GradientBg } from '@/components/ui/GradientBg';
 import { Icon } from '@/components/ui/Icon';
 import { Rise } from '@/components/ui/Rise';
 import { Section, SectionHeader } from '@/components/ui/Section';
-import { VideoPlayer } from '@/components/ui/VideoPlayer';
+import { TOUR_VIDEO } from '@/lib/media';
 import { routes } from '@/lib/routes';
 import styles from './home.module.css';
 
@@ -41,10 +41,6 @@ const modules: PlatformModule[] = [
   {
     title: 'Regulations library',
     body: 'Applicable requirements linked at clause level to the documents that satisfy them.',
-  },
-  {
-    title: 'Risk and control self-assessment',
-    body: 'Checklists, risk scoring, threaded review and generated PDF reports.',
   },
   {
     title: 'Workflow and form builder',
@@ -183,7 +179,7 @@ export default function HomePage() {
       <HomeHero
         intro={
           <h1 className={styles.heroTitle}>
-            <Rise>AI-powered policies and procedures.</Rise>
+            <Rise>AI-powered policies and procedure authoring.</Rise>
           </h1>
         }
         lede={
@@ -203,11 +199,21 @@ export default function HomePage() {
         }
       />
 
-      {/* The AI film, just above the week story, with its heading beside it */}
-      <AiFilm
-        title="A second pair of eyes on every policy you write."
-        lede="Watch Magpie AI work alongside your team: drafting clauses that cite the regulation, suggesting the risks and controls they touch, and flagging anything that contradicts a policy you already have. Your team still reviews and approves every word."
-      />
+      {/* Feature tour: the product video, playing on its own, right after the hero */}
+      <Section id="tour" className={styles.tour}>
+        <div className={styles.tourGrid}>
+          <div className={styles.tourCopy}>
+            <SectionHeader
+              split={false}
+              title="See how Gieom.cloud saves your team hours every week."
+              lede="A two-minute tour of the policy lifecycle from the first draft to the last acknowledgement. Then shorter clips on each feature."
+            />
+          </div>
+          <div className={`${styles.tourStage} reveal`}>
+            <TourVideo className={styles.tourVideo} src={TOUR_VIDEO.src} poster={TOUR_VIDEO.poster} />
+          </div>
+        </div>
+      </Section>
 
       {/* Every compliance week: the story from the circular to the auditor, under one heading with the calls to action */}
       <section id="week" className={`section ${styles.week}`}>
@@ -216,16 +222,6 @@ export default function HomePage() {
           <WeekStory
             title="Every compliance week tells the same story."
             lede="It begins with a circular and ends with an auditor. Here is how the week usually goes and how it can go with Gieom.cloud."
-            actions={
-              <>
-                <ButtonLink href={routes.demo} arrow>
-                  Book a demo
-                </ButtonLink>
-                <ButtonLink href={routes.trial} variant="secondary">
-                  Start free trial
-                </ButtonLink>
-              </>
-            }
             chapters={week}
           />
         </div>
@@ -282,30 +278,6 @@ export default function HomePage() {
         <PlatformStack modules={modules} />
       </Section>
 
-      {/* Feature tour */}
-      <Section id="tour" className={styles.tour}>
-        <div className={styles.tourGrid}>
-          <div className={styles.tourCopy}>
-            <SectionHeader
-              split={false}
-              title="See how Gieom.cloud saves your team hours every week."
-              lede="A two-minute tour of the policy lifecycle from the first draft to the last acknowledgement. Then shorter clips on each feature."
-            />
-            <div className={`${styles.tourMeta} reveal`}>
-              <b>Gieom.cloud, start to finish</b>
-              <span>Registry · drafting · linkage · approvals · acknowledgement</span>
-            </div>
-            <Link href={`${routes.productPolicy}#tour`} className={`link-arrow ${styles.tourCta}`}>
-              Open the feature tour
-              <Icon name="arrowRight" size={15} strokeWidth={2} />
-            </Link>
-          </div>
-          <div className={`${styles.tourStage} reveal`}>
-            <VideoPlayer href={`${routes.productPolicy}#tour`} image="/assets/policy_editor.jpg" label="Open the feature tour" />
-          </div>
-        </div>
-      </Section>
-
       {/* Who it's for */}
       <Section id="who" tone="mint">
         <h2 className={styles.whoTitle} data-split="">
@@ -342,7 +314,7 @@ export default function HomePage() {
               <li>Prove staff read and understood each procedure</li>
             </ul>
             <ButtonLink href={routes.solCompliance} variant="secondary" arrow>
-              For compliance officers
+              For policy and procedure authors
             </ButtonLink>
           </article>
         </div>

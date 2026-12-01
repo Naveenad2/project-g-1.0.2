@@ -5,7 +5,7 @@ import { PageHero } from '@/components/blocks/PageHero';
 import { ProblemGrid } from '@/components/blocks/ProblemGrid';
 import { Tiles } from '@/components/blocks/Tiles';
 import { ImpactTrace, RiskControlPolicyMap, RiskScoreList } from '@/components/mocks/registers';
-import { ArrowLink, ButtonLink } from '@/components/ui/ButtonLink';
+import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Screenshot, screenshots } from '@/components/ui/Screenshot';
 import { Section } from '@/components/ui/Section';
 import { routes } from '@/lib/routes';
@@ -127,12 +127,7 @@ export default function RegistersPage() {
             },
             {
               title: 'Built for RCSA',
-              body: (
-                <>
-                  Self-assessments run on these registers directly so that scores land on the real risk and the real control.{' '}
-                  <ArrowLink href={routes.productRcsa}>See RCSA</ArrowLink>
-                </>
-              ),
+              body: <>Self-assessments run on these registers directly so that scores land on the real risk and the real control.</>,
             },
             {
               title: 'Audit-ready by construction',
