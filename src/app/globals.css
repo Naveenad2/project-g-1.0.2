@@ -849,8 +849,9 @@
   .rise {
     display: inline-block;
     overflow: hidden;
-    padding-bottom: 0.14em;
-    margin-bottom: -0.14em;
+    /* room for letters that overhang the word box (tight tracking), cancelled out so spacing is unchanged */
+    padding: 0 0.08em 0.14em;
+    margin: 0 -0.08em -0.14em;
     vertical-align: top;
   }
   .rise > span {

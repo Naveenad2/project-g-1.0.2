@@ -179,7 +179,7 @@ export default function HomePage() {
       <HomeHero
         intro={
           <h1 className={styles.heroTitle}>
-            <Rise>AI-powered policies and procedure authoring.</Rise>
+            <Rise>AI-powered policies and procedures authoring.</Rise>
           </h1>
         }
         lede={
