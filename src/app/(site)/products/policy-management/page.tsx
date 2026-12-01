@@ -8,7 +8,6 @@ import { AckCard, AssistantCard, LifecycleRail, RegistryTable } from '@/componen
 import { ArrowLink, ButtonLink } from '@/components/ui/ButtonLink';
 import { Screenshot, screenshots } from '@/components/ui/Screenshot';
 import { Section, SectionHeader, SectionLabel } from '@/components/ui/Section';
-import { VideoPlayer } from '@/components/ui/VideoPlayer';
 import { routes } from '@/lib/routes';
 
 export const metadata: Metadata = {
@@ -177,14 +176,9 @@ export default function PolicyManagementPage() {
         />
       </Section>
 
-      <Section id="tour">
-        <SectionHeader title="See the policy lifecycle in two minutes." />
-        <VideoPlayer href={`${routes.home}#tour`} image="/assets/doc_assistant.jpg" label="Play the feature tour" duration="2:10" />
-      </Section>
-
       <Section tone="subtle" tight bordered>
         <Tiles
-          columns={3}
+          columns={2}
           variant="cards"
           items={[
             {
@@ -196,11 +190,6 @@ export default function PolicyManagementPage() {
               title: 'Consultants',
               body: "Stand up a client's policy framework fast, pre-link the regulatory register, and hand over a working system.",
               footer: <ArrowLink href={routes.solConsultants}>For consultants</ArrowLink>,
-            },
-            {
-              title: 'Internal audit',
-              body: 'Independent visibility into which policies are current, approved and acknowledged, without asking anyone.',
-              footer: <ArrowLink href={routes.solAudit}>For internal audit</ArrowLink>,
             },
           ]}
         />

@@ -2,6 +2,9 @@
  * Single source of truth for every internal URL on the site.
  * Components import from here rather than hard-coding paths.
  */
+/** The live site's address, for links that leave the page (sitemap, social previews). */
+export const SITE_URL = 'https://gieom.cloud';
+
 export const routes = {
   home: '/',
 
@@ -13,7 +16,6 @@ export const routes = {
 
   solCompliance: '/solutions/compliance-officers',
   solConsultants: '/solutions/consultants',
-  solAudit: '/solutions/internal-audit',
   solFinancial: '/solutions/financial-services',
   solInsurance: '/solutions/insurance',
   solHealthcare: '/solutions/healthcare',
@@ -26,11 +28,9 @@ export const routes = {
   trial: '/trial',
 
   about: '/about',
-  customers: '/customers',
   partners: '/partners',
   careers: '/careers',
 
-  status: '/status',
   privacy: '/privacy',
   terms: '/terms',
   dpa: '/dpa',

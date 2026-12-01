@@ -1,165 +1,5 @@
-/* Status and legal pages. */
+/* Legal pages: Privacy, Terms and the DPA. */
 
-/* ── Status ───────────────────────────────────────── */
-.okBanner {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 4px 16px;
-  margin-top: 28px;
-  padding: 20px 22px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  box-shadow: var(--shadow-md);
-}
-
-.okBanner i {
-  grid-row: span 2;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6.5 12.4 3.6 3.6 7.4-7.6' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-      center / 60% no-repeat,
-    var(--success);
-  box-shadow: 0 0 0 6px var(--success-soft);
-}
-
-.okBanner b {
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: 1.375rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.okBanner span {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.components {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
-}
-
-@media (min-width: 900px) {
-  .components {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.component {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--line);
-}
-
-@media (min-width: 900px) {
-  .component:nth-child(odd) {
-    border-right: 1px solid var(--line);
-  }
-}
-
-.component b {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.component > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--ink);
-  font-size: 13.5px;
-  font-weight: 500;
-}
-
-.component > span::before {
-  content: '';
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4.3 7.2 6.1 9l3.6-3.8' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-      center / contain no-repeat,
-    var(--success);
-}
-
-.history {
-  display: grid;
-  grid-template-columns: repeat(90, minmax(0, 1fr));
-  gap: 2px;
-  height: 44px;
-}
-
-.history i {
-  border-radius: 1px;
-  background: linear-gradient(180deg, var(--success), color-mix(in srgb, var(--success) 70%, var(--surface)));
-  opacity: 0.9;
-  transition:
-    opacity var(--dur-fast) var(--ease),
-    transform var(--dur-fast) var(--ease);
-}
-
-.history i:hover {
-  opacity: 1;
-  transform: scaleY(1.15);
-}
-
-@media (max-width: 640px) {
-  .history {
-    grid-template-columns: repeat(45, minmax(0, 1fr));
-    height: 68px;
-    grid-auto-rows: 1fr;
-  }
-}
-
-.historyLegend {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 10px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.incident {
-  padding: clamp(22px, 3vw, 30px);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-}
-
-.incident b {
-  display: block;
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 600;
-}
-
-.incident small {
-  display: block;
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.incident p {
-  margin-top: 14px;
-  color: var(--text);
-}
-
-/* ── Legal ────────────────────────────────────────── */
 .legal {
   display: grid;
   gap: 40px;
@@ -251,4 +91,57 @@
   background: var(--surface);
   font-size: 14.5px;
   line-height: 1.6;
+}
+
+/* The sub-processor table on the DPA page */
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.table {
+  min-width: 720px;
+  font-size: 14.5px;
+}
+
+.table th,
+.table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  padding-block: 18px;
+  background:
+    radial-gradient(120% 200% at 0% 0%, color-mix(in srgb, var(--brand-teal-bright) 10%, transparent), transparent 60%), var(--surface-2);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.table tbody th {
+  width: 36%;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table tbody tr:hover {
+  background: var(--surface-2);
+}
+
+.table td {
+  color: var(--text);
 }

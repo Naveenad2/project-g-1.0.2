@@ -14,12 +14,27 @@ interface ButtonLinkProps {
   children: ReactNode;
 }
 
+/** Mail, phone and other sites go through a plain link; pages on this site through the router. */
+const isExternal = (href: string) => /^(mailto:|tel:|https?:)/.test(href);
+
 export function ButtonLink({ href, variant = 'primary', size = 'md', arrow, block, className, children }: ButtonLinkProps) {
   const cls = ['btn', `btn--${variant}`, size === 'sm' && 'btn--sm', block && 'btn--block', className].filter(Boolean).join(' ');
-  return (
-    <Link href={href} className={cls}>
+  const inner = (
+    <>
       {children}
       {arrow && <Icon name="arrowRight" size={16} strokeWidth={2} />}
+    </>
+  );
+  if (isExternal(href)) {
+    return (
+      <a href={href} className={cls} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
+        {inner}
+      </a>
+    );
+  }
+  return (
+    <Link href={href} className={cls}>
+      {inner}
     </Link>
   );
 }

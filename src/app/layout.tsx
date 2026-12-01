@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
-import { PlaceholderLinkGuard } from '@/components/layout/PlaceholderLinkGuard';
 import { MotionProvider } from '@/components/motion/MotionProvider';
 import { SpotlightController } from '@/components/layout/SpotlightController';
+import { SITE_URL } from '@/lib/routes';
 import { themeInitScript } from '@/lib/theme';
 import './globals.css';
 
@@ -13,7 +13,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://gieom.cloud'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'Gieom.cloud — Policy and procedure management',
     template: '%s — Gieom.cloud',
@@ -45,7 +45,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
-        <PlaceholderLinkGuard />
         <SpotlightController />
         <MotionProvider />
       </body>

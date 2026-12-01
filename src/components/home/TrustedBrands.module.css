@@ -1,6 +1,7 @@
 /* ── Trusted by Leading Brands: every client logo, in its own colours, on a woven wall of hairlines ── */
 .brands {
   isolation: isolate;
+  padding-bottom: clamp(24px, 3vw, 44px);
 }
 
 .title {

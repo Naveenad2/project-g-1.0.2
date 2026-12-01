@@ -5,8 +5,8 @@ import { TRIAL_DAYS, TRIAL_INCLUDES } from '@/lib/trial';
 import s from './TrialPlan.module.css';
 
 /**
- * The one plan on the pricing page: the free trial, as a single wide card in the pricing cards' style (the light
- * card with the teal rim, the ruled price, the ticked list). The offer sits on the left and what the trial
+ * The one plan on the pricing page: the free trial, as a single wide light card with a teal rim, the ruled price and
+ * the ticked list. The offer sits on the left and what the trial
  * includes on the right; below 900px they stack, and on phones the list is one column and the buttons fill the width.
  */
 export function TrialPlan() {

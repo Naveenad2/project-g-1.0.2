@@ -45,7 +45,7 @@ export function MotionProvider() {
   }, [pathname]);
 
   // A link to the page you are already on (the logo on the home page, say) glides back to its top.
-  // Fragment links, including the placeholder "#" cards, are left alone.
+  // Fragment links are left alone.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;

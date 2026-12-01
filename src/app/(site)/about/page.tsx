@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { CtaBand } from '@/components/blocks/CtaBand';
 import { PageHero } from '@/components/blocks/PageHero';
 import { Tiles } from '@/components/blocks/Tiles';
@@ -6,7 +7,7 @@ import { Standards } from '@/components/home/Standards';
 import { TrustedBrands } from '@/components/home/TrustedBrands';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Icon } from '@/components/ui/Icon';
-import { Ph, Section } from '@/components/ui/Section';
+import { Section, SectionHeader } from '@/components/ui/Section';
 import { routes } from '@/lib/routes';
 import styles from '@/styles/page.module.css';
 import a from './about.module.css';
@@ -15,6 +16,26 @@ export const metadata: Metadata = {
   title: 'About Gieom',
   description: 'We build the systems regulated organisations run their governance on.',
 };
+
+/** The team and offices as gieom.com lists them. Photos live in /public/team. */
+const team: { name: string; roles: string[]; photo: string }[] = [
+  { name: 'John Santhosh', roles: ['Founder', 'Chief Executive Officer'], photo: 'john-santhosh' },
+  { name: 'Bhavana Mallesh', roles: ['Co-Founder', 'Chief Technology Officer'], photo: 'bhavana-mallesh' },
+  { name: 'Vinod Menon', roles: ['Chief Product Officer', 'Mumbai, India'], photo: 'vinod-menon' },
+  { name: 'Mohammed Shakir', roles: ['Chief Business Officer', 'Dubai, UAE'], photo: 'mohammed-shakir' },
+  { name: 'Ajhas Ashok', roles: ['R&D Head, Labs'], photo: 'ajhas-ashok' },
+  { name: 'Himanshu Srivastava', roles: ['Product Head, Risk Central'], photo: 'himanshu-srivastava' },
+  { name: 'Karthik Radhakrishna', roles: ['Product Head, Digital Validator'], photo: 'karthik-radhakrishna' },
+];
+
+const offices = [
+  {
+    place: 'Bengaluru, India',
+    line: 'Navami Arcade, #18, 4th Floor, 1st Main Road, 3rd Block, 3rd Stage, Basaveshwaranagar, Bengaluru 560079',
+  },
+  { place: 'Sharjah, UAE', line: 'GIEOM Business Solutions (FZE), SAIF Zone, P.O. Box 122800' },
+  { place: 'Working across', line: 'India, UAE, Saudi Arabia, Bahrain, Qatar, Kuwait, Oman' },
+];
 
 export default function AboutPage() {
   return (
@@ -25,7 +46,7 @@ export default function AboutPage() {
         titleWidth="wide"
         lede={
           <>
-            Gieom has worked with banks, insurers and regulators across India and the Middle East for <Ph>[years]</Ph>, on the unglamorous
+            Gieom has worked with banks, insurers and regulators across India and the Middle East for more than a decade, on the unglamorous
             work of policies, procedures, risk and compliance. Gieom.cloud is that experience turned into a cloud platform.
           </>
         }
@@ -98,19 +119,17 @@ export default function AboutPage() {
         />
       </Section>
 
-      <Section tone="subtle" tight bordered>
+      {/* The team, as on gieom.com */}
+      <Section tone="subtle" bordered>
+        <SectionHeader title="Meet the team." />
         <ul className={a.people}>
-          {[0, 1, 2, 3].map((i) => (
-            <li key={i} className={`${a.person} reveal`}>
-              <div className={a.photo}>
-                <span>[Photo]</span>
-              </div>
-              <b>
-                <Ph>[Name]</Ph>
-              </b>
-              <span>
-                <Ph>[Title]</Ph>
-              </span>
+          {team.map((p) => (
+            <li key={p.name} className={`${a.person} reveal`}>
+              <Image className={a.photo} src={`/team/${p.photo}.webp`} alt={p.name} width={360} height={360} />
+              <b>{p.name}</b>
+              {p.roles.map((r) => (
+                <span key={r}>{r}</span>
+              ))}
             </li>
           ))}
         </ul>
@@ -118,32 +137,18 @@ export default function AboutPage() {
 
       <Section tight>
         <ul className={a.offices}>
-          <li className="reveal">
-            <b>
-              <Ph>[City, India]</Ph>
-            </b>
-            <span>
-              <Ph>[Address line]</Ph>
-            </span>
-          </li>
-          <li className="reveal">
-            <b>
-              <Ph>[City, UAE]</Ph>
-            </b>
-            <span>
-              <Ph>[Address line]</Ph>
-            </span>
-          </li>
-          <li className="reveal">
-            <b>Working across</b>
-            <span>India, UAE, Saudi Arabia, Bahrain, Qatar, Kuwait, Oman</span>
-          </li>
+          {offices.map((o) => (
+            <li key={o.place} className="reveal">
+              <b>{o.place}</b>
+              <span>{o.line}</span>
+            </li>
+          ))}
         </ul>
       </Section>
 
       <CtaBand
         title="Work with us, or work for us."
-        lede="Partner firms, open roles and a contact form are one click away."
+        lede="Partner firms, careers and a contact form are one click away."
         actions={
           <>
             <ButtonLink href={routes.partners} arrow>

@@ -1,4 +1,4 @@
-import { BookingDialog } from '@/components/booking/BookingDialog';
+import { CrmDialog } from '@/components/crm/CrmDialog';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 
@@ -11,7 +11,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <Header />
       <main id="main">{children}</main>
       <Footer />
-      <BookingDialog />
+      <CrmDialog />
     </>
   );
 }

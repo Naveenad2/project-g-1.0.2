@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageHero } from '@/components/blocks/PageHero';
 import { Tiles } from '@/components/blocks/Tiles';
-import p from '@/components/pricing/Pricing.module.css';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Icon } from '@/components/ui/Icon';
 import { Ph, Section, SectionLabel } from '@/components/ui/Section';
@@ -13,6 +12,9 @@ export const metadata: Metadata = {
   title: 'Data processing agreement and sub-processors',
   description: 'The DPA applies to every customer and forms part of the terms. Current sub-processor list.',
 };
+
+/** The DPA as a PDF: put the file at public/documents/gieom-dpa.pdf and the download button works. */
+const DPA_PDF = '/documents/gieom-dpa.pdf';
 
 const subs: [string, string, string, string][] = [
   ['[Cloud infrastructure provider]', 'Hosting, storage, backups, key management', 'All customer content and account data', '[Region(s)]'],
@@ -38,7 +40,7 @@ export default function DpaPage() {
         }
         actions={
           <>
-            <a href="#" className="btn btn--dark">
+            <a href={DPA_PDF} className="btn btn--dark" download>
               <Icon name="download" size={16} strokeWidth={2} />
               Download the DPA (PDF)
             </a>
@@ -54,8 +56,8 @@ export default function DpaPage() {
         <div className={r.notice} style={{ marginBottom: 24 }}>
           Placeholder list for legal and security review. Replace with the actual providers, purposes and locations before publication.
         </div>
-        <div className={`${p.tableWrap} reveal`}>
-          <table className={p.table}>
+        <div className={`${r.tableWrap} reveal`}>
+          <table className={r.table}>
             <thead>
               <tr>
                 <th scope="col">Sub-processor</th>

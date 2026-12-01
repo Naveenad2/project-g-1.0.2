@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Tiles } from '@/components/blocks/Tiles';
-import { TrialForm } from '@/components/forms/TrialForm';
+import { LeadForm } from '@/components/crm/CrmFrame';
 import { Section } from '@/components/ui/Section';
 import l from '@/styles/lead.module.css';
 import { GradientBg } from '@/components/ui/GradientBg';
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const steps: [string, string][] = [
-  ['Create your account', 'Work email, name, organisation and your role. Nothing else is asked for.'],
+  ['Tell us who you are', 'Your name, work email, company, sector and country. Everything else on the form is optional.'],
   [
     'Your workspace is ready',
     'The same sample workspace for everyone: policies linked to the included registers, a risk and control register, a running approval workflow and an RCSA mid-flight.',
@@ -53,8 +53,15 @@ export default function TrialPage() {
                 ))}
               </ol>
             </div>
-            <div className={`is-light ${l.formCol}`}>
-              <TrialForm />
+            <div className={`is-light ${l.formCol} ${l.flow}`}>
+              <LeadForm
+                form="trial"
+                header={
+                  <div className={l.formHead}>
+                    <h2>Start your free trial</h2>
+                  </div>
+                }
+              />
             </div>
           </div>
         </div>

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Tiles } from '@/components/blocks/Tiles';
-import { BookingFrame } from '@/components/booking/BookingFrame';
+import { BookingFrame } from '@/components/crm/CrmFrame';
 import { ArrowLink } from '@/components/ui/ButtonLink';
 import { Section } from '@/components/ui/Section';
 import { routes } from '@/lib/routes';
@@ -76,7 +76,7 @@ export default function DemoPage() {
             },
             {
               title: 'For procurement',
-              body: 'Tiers, the comparison table and the procurement FAQ.',
+              body: 'The free trial and everything it includes.',
               footer: <ArrowLink href={routes.pricing}>Pricing</ArrowLink>,
             },
             {

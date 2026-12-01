@@ -1,76 +1,16 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { CtaBand } from '@/components/blocks/CtaBand';
 import { PageHero } from '@/components/blocks/PageHero';
 import { Tiles } from '@/components/blocks/Tiles';
-import { Icon } from '@/components/ui/Icon';
-import { Ph, Section } from '@/components/ui/Section';
+import { ButtonLink } from '@/components/ui/ButtonLink';
+import { Section } from '@/components/ui/Section';
+import { EMAIL, mailto } from '@/lib/contact';
 import { routes } from '@/lib/routes';
-import c from './careers.module.css';
 
 export const metadata: Metadata = {
   title: 'Careers at Gieom',
   description: 'Build the software that regulated organisations trust with their rulebook.',
 };
-
-const teams: { team: string; roles: { title: string; where: React.ReactNode }[] }[] = [
-  {
-    team: 'Engineering',
-    roles: [
-      {
-        title: 'Senior full-stack engineer',
-        where: (
-          <>
-            <Ph>[City]</Ph> or remote in India · Full time
-          </>
-        ),
-      },
-      {
-        title: 'Backend engineer, workflow engine',
-        where: (
-          <>
-            <Ph>[City]</Ph> · Full time
-          </>
-        ),
-      },
-    ],
-  },
-  {
-    team: 'Product and design',
-    roles: [
-      {
-        title: 'Product designer',
-        where: (
-          <>
-            <Ph>[City]</Ph> or remote · Full time
-          </>
-        ),
-      },
-      { title: 'Product manager, registers and regulatory content', where: 'Dubai · Full time' },
-    ],
-  },
-  {
-    team: 'Customers and go-to-market',
-    roles: [
-      { title: 'Customer success manager, GCC', where: 'Dubai · Full time' },
-      {
-        title: 'Partner manager, consulting firms',
-        where: (
-          <>
-            Dubai or <Ph>[City, India]</Ph> · Full time
-          </>
-        ),
-      },
-      {
-        title: 'Regulatory content analyst',
-        where: (
-          <>
-            <Ph>[City, India]</Ph> · Full time
-          </>
-        ),
-      },
-    ],
-  },
-];
 
 export default function CareersPage() {
   return (
@@ -96,12 +36,7 @@ export default function CareersPage() {
             },
             {
               title: 'Two regions, one team',
-              body: (
-                <>
-                  Offices in <Ph>[City, India]</Ph> and <Ph>[City, UAE]</Ph>, with customers across both. Hybrid working; travel between the
-                  two when it helps.
-                </>
-              ),
+              body: 'Offices in Bengaluru and Sharjah, with customers across India and the Middle East. Hybrid working; travel between the two when it helps.',
             },
             {
               title: 'Depth over sprawl',
@@ -111,41 +46,24 @@ export default function CareersPage() {
               title: 'Design is a first-class discipline',
               body: 'Information-dense screens for specialists need real design. We hire for it and we listen to it.',
             },
-            {
-              title: 'Benefits',
-              body: <Ph>[Health cover, leave, learning budget, equipment, and anything else Gieom offers]</Ph>,
-            },
           ]}
         />
       </Section>
 
-      <Section tone="peach" bordered>
-        <div className={c.roles}>
-          {teams.map((t) => (
-            <div key={t.team} className={`${c.team} reveal`}>
-              <h2 className={c.teamName}>{t.team}</h2>
-              <ul>
-                {t.roles.map((r) => (
-                  <li key={r.title}>
-                    <a href="#" className={c.job}>
-                      <span>
-                        <b>{r.title}</b>
-                        <span className={c.where}>{r.where}</span>
-                      </span>
-                      <span className={c.go}>
-                        View role <Icon name="arrowRight" size={15} strokeWidth={2} />
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <p className="note" style={{ marginTop: '1.6rem' }}>
-          Roles above are placeholders for the launch hiring plan. Nothing that fits? <Link href={routes.contact}>Write to us anyway.</Link>
-        </p>
-      </Section>
+      <CtaBand
+        title="Want to work with us?"
+        lede="We are always glad to hear from engineers, designers, product people and GRC specialists who care about getting the details right. Send your CV and a few lines about the work you want to do."
+        actions={
+          <>
+            <ButtonLink href={mailto(EMAIL.careers, 'Careers at Gieom')} arrow>
+              Email {EMAIL.careers}
+            </ButtonLink>
+            <ButtonLink href={routes.about} variant="secondary">
+              About Gieom
+            </ButtonLink>
+          </>
+        }
+      />
     </>
   );
 }

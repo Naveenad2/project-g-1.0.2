@@ -4,6 +4,6 @@
  */
 export const TOUR_VIDEO = {
   src: '/videos/gieom-tour.mp4',
-  /** Shown until the video has loaded (and if the file is not there yet). */
-  poster: '/assets/policy_editor.jpg',
+  /** The video's own first frame, so nothing changes when it starts playing. */
+  poster: '/videos/gieom-tour.jpg',
 };

@@ -1,0 +1,68 @@
+.wrap {
+  position: relative;
+}
+
+/* the sound button, over the film's lower right corner */
+.sound {
+  position: absolute;
+  right: clamp(10px, 1.6vw, 18px);
+  bottom: clamp(10px, 1.6vw, 18px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px 0 11px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(15, 45, 61, 0.72);
+  box-shadow: 0 8px 22px -10px rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 250ms var(--ease),
+    transform 300ms var(--ease-out);
+}
+
+.sound svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sound svg path:first-child {
+  fill: currentColor;
+}
+
+@media (hover: hover) {
+  .sound:hover {
+    background: rgba(15, 45, 61, 0.9);
+    transform: translateY(-1px);
+  }
+}
+
+.sound:focus-visible {
+  outline: 2px solid var(--brand-teal-bright);
+  outline-offset: 3px;
+}
+
+/* phones: just the icon */
+@media (max-width: 479.98px) {
+  .sound {
+    padding: 0 10px;
+  }
+  .sound span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

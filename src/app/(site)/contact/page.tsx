@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ContactForm } from '@/components/forms/ContactForm';
+import { LeadForm } from '@/components/crm/CrmFrame';
+import { EMAIL } from '@/lib/contact';
 import { routes } from '@/lib/routes';
 import l from '@/styles/lead.module.css';
 import { GradientBg } from '@/components/ui/GradientBg';
@@ -10,8 +11,6 @@ export const metadata: Metadata = {
   description: 'Sales, support, partnerships, press or security. We reply within two business days.',
 };
 
-const SUPPORT = 'support@gieom.cloud';
-const PARTNERS = 'partners@gieom.cloud';
 const mail = (to: string) => <a href={`mailto:${to}`}>{to}</a>;
 
 const ways: { title: string; body: React.ReactNode }[] = [
@@ -25,13 +24,14 @@ const ways: { title: string; body: React.ReactNode }[] = [
   },
   {
     title: 'Support',
-    body: <>Technical issues, product assistance and customer support: {mail(SUPPORT)}.</>,
+    body: <>Technical issues, product assistance and customer support: {mail(EMAIL.support)}.</>,
   },
   {
     title: 'Security',
     body: (
       <>
-        Report a vulnerability or request the security pack: {mail(SUPPORT)}. See <Link href={routes.trust}>Trust &amp; Security</Link>.
+        Report a vulnerability or request the security pack: {mail(EMAIL.support)}. See{' '}
+        <Link href={routes.trust}>Trust &amp; Security</Link>.
       </>
     ),
   },
@@ -40,7 +40,7 @@ const ways: { title: string; body: React.ReactNode }[] = [
     body: (
       <>
         Consultants, channel partners, resellers and strategic partnerships: <Link href={routes.partners}>the partner programme</Link>, or
-        write to {mail(PARTNERS)}.
+        write to {mail(EMAIL.partners)}.
       </>
     ),
   },
@@ -69,8 +69,15 @@ export default function ContactPage() {
               ))}
             </ul>
           </div>
-          <div className={`is-light ${l.formCol}`}>
-            <ContactForm />
+          <div className={`is-light ${l.formCol} ${l.flow}`}>
+            <LeadForm
+              form="contact"
+              header={
+                <div className={l.formHead}>
+                  <h2>Send a message</h2>
+                </div>
+              }
+            />
           </div>
         </div>
       </div>

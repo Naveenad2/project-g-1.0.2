@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
 import { PageHero } from '@/components/blocks/PageHero';
 import { Tiles } from '@/components/blocks/Tiles';
-import { Field, FormCard, Input, Select, Textarea } from '@/components/forms/Field';
-import { StaticForm } from '@/components/forms/StaticForm';
 import { Table, Tr, mockStyles as m } from '@/components/mocks/primitives';
-import { ArrowLink } from '@/components/ui/ButtonLink';
+import { ArrowLink, ButtonLink } from '@/components/ui/ButtonLink';
 import { Section, SectionHeader, SectionLabel } from '@/components/ui/Section';
+import { EMAIL, mailto } from '@/lib/contact';
 import { routes } from '@/lib/routes';
 import styles from '@/styles/page.module.css';
 import t from './trust.module.css';
@@ -73,10 +72,7 @@ export default function TrustPage() {
 
       <Section id="certs">
         <SectionLabel>Certifications</SectionLabel>
-        <SectionHeader
-          title="Independently assessed."
-          lede="Reports are available to customers and prospects under NDA through the request form below."
-        />
+        <SectionHeader title="Independently assessed." lede="Reports are available to customers and prospects under NDA on request." />
         <Tiles
           columns={2}
           variant="cards"
@@ -217,14 +213,25 @@ export default function TrustPage() {
 
       <Section id="docs" tone="peach" bordered>
         <SectionLabel>Documents</SectionLabel>
-        <div className={styles.split}>
+        <div className={`${styles.split} ${styles.splitCenter}`}>
           <div className="reveal">
             <h2>Request the security pack.</h2>
             <p className="lede" style={{ marginTop: '1rem' }}>
               Our ISO certificates, penetration-test summary, security whitepaper and completed security questionnaires are shared under
               NDA. Tell us who you are and what you need.
             </p>
-            <ul className="checklist" style={{ marginTop: '1.5rem' }}>
+            <div className="actions" style={{ marginTop: '1.75rem' }}>
+              <ButtonLink href={mailto(EMAIL.support, 'Security pack request')} arrow>
+                Email {EMAIL.support}
+              </ButtonLink>
+            </div>
+            <p className="note" style={{ marginTop: '1rem' }}>
+              We reply within two business days with an NDA where required.
+            </p>
+          </div>
+          <div className={`${t.pack} reveal reveal--late`}>
+            <h3>In the pack</h3>
+            <ul className="checklist">
               <li>ISO 22301 certificate</li>
               <li>ISO/IEC 27001 certificate and statement of applicability</li>
               <li>Penetration-test executive summary</li>
@@ -233,29 +240,6 @@ export default function TrustPage() {
               <li>DPA and sub-processor list</li>
             </ul>
           </div>
-          <FormCard className="reveal reveal--late">
-            <StaticForm submitLabel="Request documents" footer="We reply within two business days with an NDA where required.">
-              <Field id="tr-name" label="Full name">
-                <Input id="tr-name" type="text" name="name" autoComplete="name" required />
-              </Field>
-              <Field id="tr-email" label="Work email">
-                <Input id="tr-email" type="email" name="email" autoComplete="email" required />
-              </Field>
-              <Field id="tr-org" label="Organisation">
-                <Input id="tr-org" type="text" name="org" autoComplete="organization" />
-              </Field>
-              <Field id="tr-role" label="Your role">
-                <Select
-                  id="tr-role"
-                  name="role"
-                  options={['Compliance or risk', 'IT security', 'Legal or procurement', 'Consultant evaluating for a client', 'Other']}
-                />
-              </Field>
-              <Field id="tr-need" label="What do you need?">
-                <Textarea id="tr-need" name="need" />
-              </Field>
-            </StaticForm>
-          </FormCard>
         </div>
       </Section>
     </>

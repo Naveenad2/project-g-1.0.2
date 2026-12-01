@@ -1,54 +1,71 @@
+/* ── The team: round portraits on calm cards. Four to a row on desktop (the leadership, then the product heads),
+   three on tablets and two on phones; a short last row sits in the middle. ── */
 .people {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  --gap: 14px;
+  --per-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+  margin-top: clamp(28px, 3.6vw, 48px);
 }
 
-@media (min-width: 900px) {
+@media (min-width: 640px) {
   .people {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 24px;
+    --gap: 20px;
+    --per-row: 3;
+  }
+}
+
+@media (min-width: 1024px) {
+  .people {
+    --gap: 24px;
+    --per-row: 4;
   }
 }
 
 .person {
   display: grid;
-  gap: 4px;
-  padding: 10px 10px 18px;
+  flex: 0 1 calc((100% - (var(--per-row) - 1) * var(--gap)) / var(--per-row));
+  justify-items: center;
+  align-content: start;
+  gap: 3px;
+  min-width: 0;
+  padding: clamp(18px, 2.4vw, 28px) clamp(10px, 1.6vw, 18px) clamp(18px, 2.2vw, 26px);
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
   color: var(--muted);
   font-size: 14px;
-}
-
-.person b,
-.person > span {
-  padding-inline: 10px;
-}
-
-.person b {
-  margin-top: 10px;
-  color: var(--ink);
-  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
 }
 
 .photo {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 6px;
-  aspect-ratio: 16 / 11;
-  border-radius: calc(var(--radius-xl) - 8px);
-  background:
-    radial-gradient(80% 80% at 20% 10%, rgba(94, 224, 214, 0.32), transparent 60%),
-    radial-gradient(70% 70% at 90% 100%, rgba(255, 138, 36, 0.22), transparent 60%), linear-gradient(160deg, #0b3540, #071c24);
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 12.5px;
-  font-weight: 600;
+  display: block;
+  width: clamp(88px, 9vw, 120px);
+  height: auto;
+  aspect-ratio: 1;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--line);
+  /* a thin ring a step away from the photo */
+  box-shadow:
+    0 0 0 4px var(--surface),
+    0 0 0 5px var(--line-strong);
 }
 
+.person b {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.008em;
+}
+
+/* ── Offices ── */
 .offices {
   display: grid;
   border: 1px solid var(--line);
@@ -59,20 +76,14 @@
 
 .offices li {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 4px 12px;
+  align-content: start;
+  gap: 6px;
   padding: 22px 24px;
   background: var(--surface);
 }
 
 .offices li + li {
   border-top: 1px solid var(--line);
-}
-
-.offices svg {
-  grid-row: span 2;
-  margin-top: 3px;
-  color: var(--primary-text);
 }
 
 .offices b {
@@ -83,6 +94,7 @@
 .offices span {
   color: var(--muted);
   font-size: 14.5px;
+  line-height: 1.5;
 }
 
 @media (min-width: 900px) {

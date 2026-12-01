@@ -92,9 +92,9 @@ export default function TermsPage() {
 
         <h2 id="s8">8. Availability and support</h2>
         <p>
-          Gieom aims for the availability described on the <Link href={routes.trust}>Trust &amp; Security</Link> page and publishes status
-          at the <Link href={routes.status}>status page</Link>. Support is provided by email and in-app chat during business hours in GST
-          and IST. Service levels with credits are available under an Enterprise agreement.
+          Gieom aims for the availability described on the <Link href={routes.trust}>Trust &amp; Security</Link> page. Support is provided
+          by email and in-app chat during business hours in GST and IST. Service levels with credits are available under an Enterprise
+          agreement.
         </p>
 
         <h2 id="s9">9. Confidentiality and data protection</h2>
