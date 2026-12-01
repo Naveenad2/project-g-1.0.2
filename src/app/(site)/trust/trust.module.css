@@ -25,30 +25,15 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px 6px 0;
-  margin-right: 14px;
+  padding: 6px 0;
+  margin-right: 28px;
   color: var(--ink);
   font-size: 14.5px;
   font-weight: 600;
 }
 
-.toc a::after {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-right: 1.5px solid var(--faint);
-  border-bottom: 1.5px solid var(--faint);
-  transform: rotate(45deg) translateY(-2px);
-  transition: transform var(--dur) var(--ease);
-}
-
 .toc a:hover {
   color: var(--primary-text);
-}
-
-.toc a:hover::after {
-  border-color: currentColor;
-  transform: rotate(45deg) translate(1px, -1px);
 }
 
 .kv {

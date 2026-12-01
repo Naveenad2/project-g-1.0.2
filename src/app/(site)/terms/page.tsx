@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LegalLayout } from '@/components/blocks/LegalLayout';
 import { PageHero } from '@/components/blocks/PageHero';
-import { Ph } from '@/components/ui/Section';
 import { routes } from '@/lib/routes';
 
 export const metadata: Metadata = {
@@ -106,9 +105,9 @@ export default function TermsPage() {
         <h2 id="s11">10. Warranties and liability</h2>
         <p>
           Gieom warrants that the service will perform materially as described. Except as stated, the service is provided without other
-          warranties. Neither party is liable for indirect or consequential loss. Each party&apos;s total liability is limited to{' '}
-          <Ph>[the fees paid in the twelve months before the claim]</Ph>, except for breaches of confidentiality, data protection or
-          intellectual property, and liabilities that cannot be limited by law.
+          warranties. Neither party is liable for indirect or consequential loss. Each party&apos;s total liability is limited to the fees
+          paid in the twelve months before the claim, except for breaches of confidentiality, data protection or intellectual property, and
+          liabilities that cannot be limited by law.
         </p>
 
         <h2 id="s12">11. Term and termination</h2>
