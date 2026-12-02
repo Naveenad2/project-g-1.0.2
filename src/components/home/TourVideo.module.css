@@ -2,11 +2,45 @@
   position: relative;
 }
 
-/* the sound button, over the film's lower right corner */
-.sound {
+/* full screen: the film fills the screen on black, whole, with the buttons still over it */
+.wrap:fullscreen {
+  display: grid;
+  place-items: center;
+  background: #000000;
+}
+
+.wrap:fullscreen > video {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+  object-fit: contain;
+}
+
+.wrap:-webkit-full-screen {
+  display: grid;
+  place-items: center;
+  background: #000000;
+}
+
+.wrap:-webkit-full-screen > video {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+  object-fit: contain;
+}
+
+/* the sound and full screen buttons, over the film's lower right corner */
+.controls {
   position: absolute;
   right: clamp(10px, 1.6vw, 18px);
   bottom: clamp(10px, 1.6vw, 18px);
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -26,7 +60,7 @@
     transform 300ms var(--ease-out);
 }
 
-.sound svg {
+.btn svg {
   width: 20px;
   height: 20px;
   fill: none;
@@ -41,23 +75,23 @@
 }
 
 @media (hover: hover) {
-  .sound:hover {
+  .btn:hover {
     background: rgba(15, 45, 61, 0.9);
     transform: translateY(-1px);
   }
 }
 
-.sound:focus-visible {
+.btn:focus-visible {
   outline: 2px solid var(--brand-teal-bright);
   outline-offset: 3px;
 }
 
 /* phones: just the icon */
 @media (max-width: 479.98px) {
-  .sound {
+  .btn {
     padding: 0 10px;
   }
-  .sound span {
+  .btn span {
     position: absolute;
     width: 1px;
     height: 1px;
