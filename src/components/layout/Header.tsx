@@ -151,7 +151,7 @@ export function Header() {
       <div className={`container ${styles.shell}`}>
         <div className={styles.bar} data-keep-blur="">
           <Link href={routes.home} className={styles.brand} aria-label="Gieom.cloud home" onClick={closeAll}>
-            <Logo height={22} />
+            <Logo height={20} />
           </Link>
 
           <nav ref={navRef} className={styles.nav} aria-label="Primary">

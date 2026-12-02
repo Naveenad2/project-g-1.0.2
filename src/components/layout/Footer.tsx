@@ -15,7 +15,7 @@ export function Footer() {
           <div className={styles.top}>
             <div className={styles.brand}>
               <Link href={routes.home} aria-label="Gieom.cloud home">
-                <Logo height={22} />
+                <Logo height={20} />
               </Link>
               <p>
                 Gieom.cloud is the policy and procedure platform from Gieom built for regulated industries in India and the Middle East.
