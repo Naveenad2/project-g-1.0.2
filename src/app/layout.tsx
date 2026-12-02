@@ -15,8 +15,8 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Gieom.cloud — Policy and procedure management',
-    template: '%s — Gieom.cloud',
+    default: 'Gieom.cloud | Policy and procedure management',
+    template: '%s | Gieom.cloud',
   },
   description:
     'Gieom.cloud ties every policy clause to the rule it meets, turns procedures into flows staff can follow, runs the approvals and keeps the evidence.',

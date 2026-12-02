@@ -25,7 +25,7 @@ import { routes } from '@/lib/routes';
 import styles from './home.module.css';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Gieom.cloud — Policy and procedure management' },
+  title: { absolute: 'Gieom.cloud | Policy and procedure management' },
 };
 
 const modules: PlatformModule[] = [
