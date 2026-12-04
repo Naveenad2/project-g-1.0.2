@@ -1,0 +1,252 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ProductPolicy.html",
+      "destination": "/products/policy-management",
+      "permanent": true
+    },
+    {
+      "source": "/ProductRegisters.html",
+      "destination": "/products/risk-control-registers",
+      "permanent": true
+    },
+    {
+      "source": "/ProductRegulatory.html",
+      "destination": "/products/regulatory-change",
+      "permanent": true
+    },
+    {
+      "source": "/ProductRCSA.html",
+      "destination": "/products/risk-control-registers",
+      "permanent": true
+    },
+    {
+      "source": "/ProductWorkflow.html",
+      "destination": "/products/workflow-automation",
+      "permanent": true
+    },
+    {
+      "source": "/ProductReporting.html",
+      "destination": "/products/reporting-dashboards",
+      "permanent": true
+    },
+    {
+      "source": "/SolComplianceOfficers.html",
+      "destination": "/solutions/compliance-officers",
+      "permanent": true
+    },
+    {
+      "source": "/SolConsultants.html",
+      "destination": "/solutions/consultants",
+      "permanent": true
+    },
+    {
+      "source": "/SolInternalAudit.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/SolFinancialServices.html",
+      "destination": "/solutions/financial-services",
+      "permanent": true
+    },
+    {
+      "source": "/SolInsurance.html",
+      "destination": "/solutions/insurance",
+      "permanent": true
+    },
+    {
+      "source": "/SolHealthcare.html",
+      "destination": "/solutions/healthcare",
+      "permanent": true
+    },
+    {
+      "source": "/SolPublicSector.html",
+      "destination": "/solutions/public-sector",
+      "permanent": true
+    },
+    {
+      "source": "/Trust.html",
+      "destination": "/trust",
+      "permanent": true
+    },
+    {
+      "source": "/Pricing.html",
+      "destination": "/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/Contact.html",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/Demo.html",
+      "destination": "/demo",
+      "permanent": true
+    },
+    {
+      "source": "/Trial.html",
+      "destination": "/trial",
+      "permanent": true
+    },
+    {
+      "source": "/Login.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/About.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/Customers.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/Partners.html",
+      "destination": "/partners",
+      "permanent": true
+    },
+    {
+      "source": "/Careers.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/Blog.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/Guides.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/Webinars.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/Help.html",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/Glossary.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/Status.html",
+      "destination": "/trust",
+      "permanent": true
+    },
+    {
+      "source": "/Privacy.html",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/Terms.html",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/DPA.html",
+      "destination": "/dpa",
+      "permanent": true
+    },
+    {
+      "source": "/customers",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/careers",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/status",
+      "destination": "/trust",
+      "permanent": true
+    },
+    {
+      "source": "/solutions/internal-audit",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/products/rcsa",
+      "destination": "/products/risk-control-registers",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/guides",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/webinars",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/help",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/glossary",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/login",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://link.msgsndr.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://stcdn.leadconnectorhq.com; font-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src https://api.leadconnectorhq.com https://link.msgsndr.com; object-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+        }
+      ]
+    }
+  ]
+}

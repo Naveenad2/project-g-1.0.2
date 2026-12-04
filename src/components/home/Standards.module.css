@@ -1,0 +1,512 @@
+/* ── Build on globally recognised standards: engraved ISO seals and the awards on a thread ── */
+.standards {
+  isolation: isolate;
+}
+
+.wrap {
+  display: grid;
+  gap: clamp(52px, 6.4vw, 96px);
+}
+
+.top {
+  display: grid;
+  gap: clamp(34px, 4.4vw, 60px);
+}
+
+@media (min-width: 1024px) {
+  .top {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(40px, 5vw, 84px);
+  }
+}
+
+.title {
+  max-width: 21ch;
+}
+
+.br {
+  display: none;
+}
+
+@media (min-width: 700px) {
+  .br {
+    display: inline;
+  }
+}
+
+.lede {
+  max-width: 46ch;
+  margin-top: 18px;
+}
+
+/* the engraving's colours: tangerine to teal along the light */
+.stopA {
+  stop-color: #ff8a24;
+}
+
+.stopB {
+  stop-color: #f08f3c;
+}
+
+.stopC {
+  stop-color: #00a39a;
+}
+
+:global(:root[data-theme='dark']) .stopA {
+  stop-color: #ffa04a;
+}
+
+:global(:root[data-theme='dark']) .stopB {
+  stop-color: #ffb067;
+}
+
+:global(:root[data-theme='dark']) .stopC {
+  stop-color: #3fd0c6;
+}
+
+/* ── Seals ── */
+.seals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 2.4vw, 32px);
+}
+
+.seal {
+  --turn: 0deg;
+  --sheen: 0;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+}
+
+.disc {
+  position: relative;
+  width: min(100%, 232px);
+  aspect-ratio: 1;
+}
+
+/* a soft light under each seal */
+.halo {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 179, 170, 0.13), rgba(255, 138, 36, 0.07) 62%, transparent);
+  transition: opacity 500ms var(--ease);
+  opacity: 0.85;
+}
+
+.seal:hover .halo {
+  opacity: 1;
+}
+
+:global(:root[data-theme='dark']) .halo {
+  background: radial-gradient(closest-side, rgba(63, 208, 198, 0.16), rgba(255, 160, 74, 0.08) 62%, transparent);
+}
+
+/* the two engraved rings turn against each other; the mouse turns them further, like dials */
+/* each ring is its own layer, so turning it never redraws the engraving */
+.ring {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.ringOuter {
+  transform: rotate(var(--turn));
+}
+
+.ringInner {
+  transform: rotate(calc(var(--turn) * -0.7));
+}
+
+.spin {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.trace {
+  stroke-width: 0.78;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 0;
+  stroke-linecap: round;
+}
+
+.fine {
+  stroke-width: 0.6;
+}
+
+.edge {
+  stroke-width: 0.6;
+  opacity: 0.75;
+}
+
+.ticks {
+  stroke-width: 0.55;
+  opacity: 0.7;
+}
+
+/* the sheen that follows the mouse across a seal */
+.sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(96px circle at var(--sx, 50%) var(--sy, 50%), rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0) 72%);
+  opacity: calc(var(--sheen) * 0.85);
+  pointer-events: none;
+}
+
+:global(:root[data-theme='dark']) .sheen {
+  background: radial-gradient(96px circle at var(--sx, 50%) var(--sy, 50%), rgba(190, 255, 248, 0.26), rgba(190, 255, 248, 0) 72%);
+}
+
+/* the words in the middle of the seal: flat, crisp, never turned */
+.sealText {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: min(100%, 232px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  container-type: inline-size;
+  text-align: center;
+  pointer-events: none;
+}
+
+.iso {
+  display: block;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: max(10px, 7.2cqw);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.num {
+  display: block;
+  margin-top: 1.4cqw;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: max(15px, 15.5cqw);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.cert {
+  display: block;
+  margin-top: 2.6cqw;
+  color: var(--primary-text);
+  font-size: max(10px, 6.3cqw);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+/* ── Awards on a thread ── */
+.awards {
+  --lw: clamp(78px, 7vw, 98px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.award {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--lw) minmax(0, 1fr);
+  align-items: start;
+  column-gap: 18px;
+  padding-block: 0 28px;
+}
+
+/* phones: the words sit level with the middle of the laurel */
+.award > p {
+  margin-top: calc(var(--lw) * 0.31 - 0.72em);
+}
+
+.laurel {
+  display: block;
+  width: var(--lw);
+  height: auto;
+  overflow: visible;
+  transition: transform 500ms var(--ease-out);
+}
+
+.stem {
+  fill: none;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 0;
+}
+
+.leaf {
+  fill-opacity: 0.12;
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: fill-opacity 450ms var(--ease);
+}
+
+.knot {
+  stroke: none;
+}
+
+.award p {
+  max-width: 26ch;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(15.5px, 0.35vw + 14px, 18px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  transition: color 400ms var(--ease);
+}
+
+@media (hover: hover) {
+  .award:hover .laurel {
+    transform: translate3d(0, -3px, 0);
+  }
+  .award:hover .leaf {
+    fill-opacity: 0.4;
+  }
+  .award:hover p {
+    color: var(--ink);
+  }
+}
+
+/* the thread: a hairline through the laurels, broken where each one sits, with its colour drawn over it */
+.award::before,
+.award::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+/* phones: the thread runs down the left, through each laurel */
+.award::before {
+  top: calc(var(--lw) * 0.64 + 6px);
+  bottom: -2px;
+  left: calc(var(--lw) / 2);
+  width: 1px;
+  background: linear-gradient(180deg, var(--line-strong), var(--line-strong));
+}
+
+.award::after {
+  top: calc(var(--lw) * 0.64 + 6px);
+  bottom: -2px;
+  left: calc(var(--lw) / 2);
+  width: 1px;
+  background: linear-gradient(180deg, var(--brand-orange), var(--brand-teal-bright));
+  transform-origin: 50% 0;
+}
+
+.award:last-child::before,
+.award:last-child::after {
+  display: none;
+}
+
+.award:last-child {
+  padding-bottom: 0;
+}
+
+/*
+ * Tablets and up: laurels above their words, joined by the thread. A segment runs from one laurel to the next one
+ * in its row: it starts just past this laurel and ends just short of the next (half a column further on).
+ */
+@media (min-width: 640px) {
+  .awards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: clamp(34px, 4vw, 48px);
+  }
+  .award {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    row-gap: 14px;
+    padding: 0 clamp(10px, 1.6vw, 22px);
+    text-align: center;
+  }
+  .award > p {
+    margin-top: 0;
+  }
+  .award::before,
+  .award::after {
+    top: calc(var(--lw) * 0.31);
+    bottom: auto;
+    left: calc(50% + var(--lw) / 2 + 12px);
+    right: calc(-50% + var(--lw) / 2 + 12px);
+    width: auto;
+    height: 1px;
+  }
+  .award::before {
+    background: linear-gradient(90deg, var(--line-strong), var(--line-strong));
+  }
+  .award::after {
+    background: linear-gradient(90deg, var(--brand-orange), var(--brand-teal-bright));
+    transform-origin: 0 50%;
+  }
+  /* two to a row: the second of each pair ends its row */
+  .award:nth-child(even)::before,
+  .award:nth-child(even)::after {
+    display: none;
+  }
+}
+
+/* wide screens: one row of four on a single thread */
+@media (min-width: 1024px) {
+  .awards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .award:nth-child(even)::before,
+  .award:nth-child(even)::after {
+    display: block;
+  }
+  .award:last-child::before,
+  .award:last-child::after {
+    display: none;
+  }
+}
+
+/* ── Motion ── */
+@media (prefers-reduced-motion: no-preference) {
+  .ringOuter .spin {
+    animation: st-spin 260s linear infinite;
+  }
+  .ringInner .spin {
+    animation: st-spin 340s linear infinite reverse;
+  }
+
+  /* arrival: the seals engrave themselves as their rings wind into place, then the words settle in the middle */
+  .standards[data-armed] .trace,
+  .standards[data-armed] .stem {
+    stroke-dashoffset: 1;
+  }
+  .standards[data-armed] .ticks,
+  .standards[data-armed] .halo,
+  .standards[data-armed] .sealText > *,
+  .standards[data-armed] .leaf,
+  .standards[data-armed] .knot,
+  .standards[data-armed] .award p {
+    opacity: 0;
+  }
+  .standards[data-armed] .award::after {
+    transform: scale(0);
+  }
+
+  .standards[data-armed][data-in] .ringOuter {
+    animation: st-wind-out 2800ms cubic-bezier(0.16, 1, 0.3, 1) calc(150ms + var(--i) * 240ms) backwards;
+  }
+  .standards[data-armed][data-in] .ringInner {
+    animation: st-wind-in 2800ms cubic-bezier(0.16, 1, 0.3, 1) calc(150ms + var(--i) * 240ms) backwards;
+  }
+  .standards[data-armed][data-in] .trace {
+    animation: st-draw 2300ms cubic-bezier(0.33, 0.6, 0.2, 1) calc(200ms + var(--i) * 240ms + var(--j, 0) * 60ms) both;
+  }
+  .standards[data-armed][data-in] .ticks {
+    animation: st-fade 900ms var(--ease) calc(1100ms + var(--i) * 240ms) both;
+  }
+  .standards[data-armed][data-in] .halo {
+    animation: st-fade 1400ms var(--ease) calc(400ms + var(--i) * 240ms) both;
+  }
+  .standards[data-armed][data-in] .sealText > * {
+    animation: st-rise 800ms var(--ease-out) calc(1000ms + var(--i) * 240ms) both;
+  }
+  .standards[data-armed][data-in] .sealText > :nth-child(2) {
+    animation-delay: calc(1080ms + var(--i) * 240ms);
+  }
+  .standards[data-armed][data-in] .sealText > :nth-child(3) {
+    animation-delay: calc(1160ms + var(--i) * 240ms);
+  }
+
+  /* the awards: the thread draws across, and each laurel grows its leaves as the thread reaches it */
+  .standards[data-armed][data-in] .award::after {
+    animation: st-thread 900ms cubic-bezier(0.45, 0, 0.2, 1) calc(1500ms + var(--i) * 420ms) both;
+  }
+  .standards[data-armed][data-in] .stem {
+    animation: st-draw 900ms var(--ease-out) calc(1300ms + var(--i) * 420ms) both;
+  }
+  .standards[data-armed][data-in] .leaf {
+    animation: st-leaf 620ms var(--ease-out) calc(1500ms + var(--i) * 420ms + var(--k) * 70ms) both;
+  }
+  .standards[data-armed][data-in] .knot {
+    animation: st-fade 400ms var(--ease) calc(1300ms + var(--i) * 420ms) both;
+  }
+  .standards[data-armed][data-in] .award p {
+    animation: st-rise 800ms var(--ease-out) calc(1700ms + var(--i) * 420ms) both;
+  }
+}
+
+@keyframes st-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes st-wind-out {
+  from {
+    transform: rotate(-80deg);
+  }
+}
+
+@keyframes st-wind-in {
+  from {
+    transform: rotate(70deg);
+  }
+}
+
+@keyframes st-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes st-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes st-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes st-thread {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes st-leaf {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,150 @@
+/* ── The team: round portraits on calm cards. Four to a row on desktop (the leadership, then the product heads),
+   three on tablets and two on phones; a short last row sits in the middle. ── */
+.people {
+  --gap: 14px;
+  --per-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+  margin-top: clamp(28px, 3.6vw, 48px);
+}
+
+@media (min-width: 640px) {
+  .people {
+    --gap: 20px;
+    --per-row: 3;
+  }
+}
+
+@media (min-width: 1024px) {
+  .people {
+    --gap: 24px;
+    --per-row: 4;
+  }
+}
+
+.person {
+  display: grid;
+  flex: 0 1 calc((100% - (var(--per-row) - 1) * var(--gap)) / var(--per-row));
+  justify-items: center;
+  align-content: start;
+  gap: 3px;
+  min-width: 0;
+  padding: clamp(18px, 2.4vw, 28px) clamp(10px, 1.6vw, 18px) clamp(18px, 2.2vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.photo {
+  display: block;
+  width: clamp(88px, 9vw, 120px);
+  height: auto;
+  aspect-ratio: 1;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--line);
+  /* a thin ring a step away from the photo */
+  box-shadow:
+    0 0 0 4px var(--surface),
+    0 0 0 5px var(--line-strong);
+}
+
+.person b {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.008em;
+}
+
+/* ── Offices ── */
+.offices {
+  display: grid;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.offices li {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 22px 24px;
+  background: var(--surface);
+}
+
+.offices li + li {
+  border-top: 1px solid var(--line);
+}
+
+.offices b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.offices span {
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+@media (min-width: 900px) {
+  .offices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .offices li + li {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}
+
+/* GIEOM, the company behind Gieom.cloud: a statement beside its detail */
+.gieom {
+  display: grid;
+  gap: clamp(22px, 3vw, 36px);
+}
+
+.gieomLead {
+  max-width: 24ch;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.1rem + 2.2vw, 3rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+
+.gieomBody {
+  display: grid;
+  gap: 22px;
+  justify-items: start;
+  max-width: 56ch;
+}
+
+.gieomBody p {
+  color: var(--text);
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  line-height: 1.65;
+}
+
+.gieomLink {
+  font-size: 17px;
+}
+
+@media (min-width: 1024px) {
+  .gieom {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+    align-items: end;
+    column-gap: clamp(48px, 6vw, 96px);
+  }
+}

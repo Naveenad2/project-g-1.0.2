@@ -1,0 +1,321 @@
+/*
+ * Light, flowing mesh: five soft radial lights drift on long, offset loops so the field never
+ * visibly repeats. Only `transform` animates, which the compositor handles without repainting.
+ */
+.root {
+  --g-base: linear-gradient(172deg, #f7fdfb 0%, #e8f8f3 46%, #d6f2ea 100%);
+  --g1: rgba(0, 179, 170, 0.64);
+  --g2: rgba(255, 138, 36, 0.6);
+  --g3: rgba(255, 255, 255, 0.82);
+  --g4: rgba(255, 150, 64, 0.64);
+  --g5: rgba(40, 210, 198, 0.64);
+  --g-grain: var(--grain);
+  --g-grain-o: 0.16;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--g-base);
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+/* Teal light, upper right */
+.b1 {
+  top: -34%;
+  right: -16%;
+  width: 72%;
+  height: 112%;
+  background: radial-gradient(closest-side, var(--g1), transparent);
+  animation-name: flow-a;
+  animation-duration: 34s;
+}
+
+/* Tangerine light, lower left */
+.b2 {
+  bottom: -52%;
+  left: -20%;
+  width: 70%;
+  height: 112%;
+  background: radial-gradient(closest-side, var(--g2), transparent);
+  animation-name: flow-b;
+  animation-duration: 40s;
+  animation-delay: -12s;
+}
+
+/* White bloom that keeps the centre luminous */
+.b3 {
+  top: -6%;
+  left: 18%;
+  width: 52%;
+  height: 76%;
+  background: radial-gradient(closest-side, var(--g3), transparent);
+  animation-name: flow-c;
+  animation-duration: 30s;
+  animation-delay: -6s;
+}
+
+/* Peach light, lower right */
+.b4 {
+  right: -8%;
+  bottom: -40%;
+  width: 58%;
+  height: 96%;
+  background: radial-gradient(closest-side, var(--g4), transparent);
+  animation-name: flow-d;
+  animation-duration: 44s;
+  animation-delay: -20s;
+}
+
+/* Aqua light, upper left */
+.b5 {
+  top: -30%;
+  left: -6%;
+  width: 46%;
+  height: 80%;
+  background: radial-gradient(closest-side, var(--g5), transparent);
+  animation-name: flow-e;
+  animation-duration: 38s;
+  animation-delay: -9s;
+}
+
+/* Tangerine-to-teal light along the lower edge */
+.horizon {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -38%;
+  height: 62%;
+  border-radius: 50%;
+  background:
+    radial-gradient(40% 46% at 30% 50%, rgba(255, 138, 36, 0.29), transparent 72%),
+    radial-gradient(44% 50% at 70% 50%, rgba(0, 179, 170, 0.27), transparent 72%);
+  animation: horizon 26s ease-in-out infinite alternate;
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  opacity: var(--g-grain-o);
+  background: var(--g-grain) 0 0 / 220px 220px repeat;
+}
+
+/* ── Variants ───────────────────────────────────────── */
+
+/* Wash for light sections: transparent base, feathered top and bottom. Static: these sections can be
+   thousands of pixels tall, and a still background costs nothing while scrolling. */
+.soft {
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+  --g-base: transparent;
+  --g1: rgba(0, 179, 170, 0.36);
+  --g2: rgba(255, 138, 36, 0.32);
+  --g3: rgba(255, 255, 255, 0.55);
+  --g4: rgba(255, 160, 80, 0.3);
+  --g5: rgba(40, 210, 198, 0.38);
+  --g-grain-o: 0;
+}
+
+.soft .blob {
+  animation: none;
+}
+
+/* Vivid stage: the most saturated light, for showpieces under liquid glass */
+.vivid {
+  --g-base: linear-gradient(160deg, #d8f3ed 0%, #f3faf8 42%, #ffead6 100%);
+  --g1: rgba(0, 179, 170, 0.75);
+  --g2: rgba(255, 138, 36, 0.69);
+  --g3: rgba(255, 255, 255, 0.8);
+  --g4: rgba(255, 150, 64, 0.67);
+  --g5: rgba(40, 210, 198, 0.73);
+  --g-grain-o: 0.15;
+}
+
+/* Navy band */
+.deep {
+  --g-base: linear-gradient(160deg, #0b2431 0%, #0f2d3d 46%, #113a4c 100%);
+  --g1: rgba(0, 179, 170, 0.66);
+  --g2: rgba(255, 138, 36, 0.5);
+  --g3: rgba(94, 224, 214, 0.12);
+  --g4: rgba(255, 160, 72, 0.25);
+  --g5: rgba(0, 128, 122, 0.54);
+  --g-grain: var(--grain-light);
+  --g-grain-o: 0.16;
+}
+
+/* Closing call to action: navy into deep teal with warm light */
+.cta {
+  --g-base: linear-gradient(128deg, #0f2d3d 0%, #0d3e4a 48%, #00655f 100%);
+  --g1: rgba(0, 196, 186, 0.72);
+  --g2: rgba(255, 138, 36, 0.62);
+  --g3: rgba(94, 224, 214, 0.18);
+  --g4: rgba(255, 170, 90, 0.39);
+  --g5: rgba(0, 128, 122, 0.64);
+  --g-grain: var(--grain-light);
+  --g-grain-o: 0.16;
+}
+
+.warm {
+  --g2: rgba(255, 138, 36, 0.66);
+  --g4: rgba(255, 150, 64, 0.67);
+}
+
+.soft.warm {
+  --g2: rgba(255, 138, 36, 0.34);
+  --g4: rgba(255, 160, 80, 0.31);
+}
+
+.deep.warm,
+.cta.warm {
+  --g2: rgba(255, 138, 36, 0.54);
+  --g4: rgba(255, 170, 90, 0.39);
+}
+
+/* Navy theme */
+:root[data-theme='dark'] .root:not(.deep):not(.cta):not(.soft) {
+  --g-base: linear-gradient(172deg, #0c2633 0%, #0f2d3d 50%, #0f3442 100%);
+  --g1: rgba(0, 179, 170, 0.55);
+  --g2: rgba(255, 138, 36, 0.42);
+  --g3: rgba(94, 224, 214, 0.08);
+  --g4: rgba(255, 160, 72, 0.27);
+  --g5: rgba(0, 128, 122, 0.55);
+  --g-grain: var(--grain);
+  --g-grain-o: 0.18;
+}
+
+:root[data-theme='dark'] .soft {
+  --g1: rgba(0, 179, 170, 0.27);
+  --g2: rgba(255, 138, 36, 0.18);
+  --g3: rgba(94, 224, 214, 0.04);
+  --g4: rgba(255, 160, 72, 0.08);
+  --g5: rgba(0, 128, 122, 0.18);
+}
+
+:root[data-theme='dark'] .deep {
+  --g-base: linear-gradient(160deg, #061820 0%, #081d27 50%, #0a2630 100%);
+}
+
+:root[data-theme='dark'] .horizon {
+  opacity: 0.8;
+}
+
+/* ── Motion ─────────────────────────────────────────── */
+@keyframes flow-a {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate3d(-9%, 7%, 0) rotate(10deg) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-3%, 14%, 0) rotate(-6deg) scale(0.96);
+  }
+}
+
+@keyframes flow-b {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate3d(12%, -8%, 0) rotate(-12deg) scale(1.1);
+  }
+  100% {
+    transform: translate3d(22%, -2%, 0) rotate(6deg) scale(0.94);
+  }
+}
+
+@keyframes flow-c {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(14%, 8%, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(-10%, 12%, 0) scale(0.92);
+  }
+}
+
+@keyframes flow-d {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate3d(-14%, -10%, 0) rotate(14deg) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-24%, 4%, 0) rotate(-4deg) scale(1.12);
+  }
+}
+
+@keyframes flow-e {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(16%, 12%, 0) scale(1.14);
+  }
+  100% {
+    transform: translate3d(6%, 22%, 0) scale(0.95);
+  }
+}
+
+@keyframes horizon {
+  to {
+    transform: translate3d(4%, -6%, 0) scaleX(1.06);
+  }
+}
+
+/* Phones and tablets: every light stays still (moving layers under glass and canvases can flicker on
+   mobile browsers), and hero lights become circles placed by viewport width. */
+@media (hover: none), (max-width: 767px) {
+  .blob,
+  .horizon {
+    animation: none;
+  }
+  .root:not(.soft) .blob {
+    height: auto;
+    aspect-ratio: 1;
+    bottom: auto;
+  }
+  .root:not(.soft) .b1 {
+    top: -38vw;
+    right: -46vw;
+    width: 128vw;
+  }
+  .root:not(.soft) .b2 {
+    top: 64vw;
+    left: -56vw;
+    width: 130vw;
+  }
+  .root:not(.soft) .b3 {
+    top: 6vw;
+    left: -10vw;
+    width: 110vw;
+  }
+  .root:not(.soft) .b4 {
+    top: 128vw;
+    right: -50vw;
+    width: 130vw;
+  }
+  .root:not(.soft) .b5 {
+    top: 190vw;
+    left: -40vw;
+    width: 120vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob,
+  .horizon {
+    animation: none;
+  }
+}

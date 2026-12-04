@@ -1,0 +1,1040 @@
+/* ── Brings all of it together: a pinned 3D story ──
+   The section is tall; inside it one screen stays pinned while the scroll moves the story along. */
+.story {
+  --step: 80svh;
+  position: relative;
+  height: calc(100vh + var(--span) * 80vh);
+  height: calc(100svh + var(--span) * var(--step));
+}
+
+.pin {
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  column-gap: clamp(24px, 3vw, 56px);
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  /* full-bleed screen (its light reaches both edges); the content keeps to the page width */
+  padding: calc(var(--header-space) + clamp(8px, 2vh, 24px)) max(var(--gutter), calc((100% - 1440px) / 2)) clamp(14px, 2.6vh, 30px);
+}
+
+/* The section's light belongs to the pinned screen, so nothing slides behind the copy while it holds still.
+   It reaches below the screen by the height of a collapsing browser toolbar, so no band ever shows. */
+.backdrop {
+  position: absolute;
+  inset: 0 0 calc(100svh - 100lvh);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── The copy: every panel shares one cell and the current one fades up in place.
+   They all start at the same line, so the title never moves as the story changes chapter. ── */
+.panels {
+  --fit: 1;
+  position: relative;
+  z-index: 1;
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  align-content: center;
+  min-height: 0;
+}
+
+.panel {
+  grid-area: 1 / 1;
+  align-self: start;
+  max-height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 360ms var(--ease),
+    visibility 0s linear 360ms;
+}
+
+.panel.on {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 520ms var(--ease) 100ms,
+    visibility 0s;
+}
+
+.panel.on > * {
+  animation: cap-rise 900ms var(--ease-out) both;
+}
+
+.panel.on > :nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.panel.on > :nth-child(3) {
+  animation-delay: 160ms;
+}
+
+.panel.on > :nth-child(4) {
+  animation-delay: 230ms;
+}
+
+.panel.on > :nth-child(5) {
+  animation-delay: 290ms;
+}
+
+@keyframes cap-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+/* The scroll itself moves the copy (see CapabilityStory; everywhere unless motion is reduced), so it has no timed fades */
+.story[data-scrub] .panel,
+.story[data-scrub] .panel.on {
+  opacity: 1;
+  transition: none;
+}
+
+.story[data-scrub] .panel.on > * {
+  animation: none;
+}
+
+.introPanel :global(.section-head) {
+  margin: 0;
+}
+
+/*
+ * The scroll cue, under the opening copy. It rises in from below when the story pins. Until the reader scrolls,
+ * a drop of light runs down a short thread beside "Scroll to explore". Once they scroll, the thread becomes a
+ * gauge: it fills with the way into the first capability and the light rides its front (--k, set from the
+ * scroll), so the first scroll visibly moves something.
+ */
+.cue {
+  --track: clamp(46px, 7vh, 64px);
+  --k: 0;
+  width: max-content;
+  margin-top: clamp(18px, 3.6vh, 42px);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.006em;
+}
+
+.cueInner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cueTrack {
+  position: relative;
+  flex: none;
+  width: 2px;
+  height: var(--track);
+  border-radius: 2px;
+  background: var(--line-strong);
+}
+
+.cueFill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--brand-orange), var(--brand-teal-bright));
+  transform: scaleY(var(--k));
+  transform-origin: 50% 0;
+}
+
+.cueBead {
+  position: absolute;
+  top: -5px;
+  left: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 2.5px var(--brand-teal-bright),
+    0 0 18px 5px rgba(0, 179, 170, 0.45),
+    0 0 6px 1px rgba(255, 138, 36, 0.35);
+  transform: translate3d(0, calc(var(--k) * var(--track)), 0);
+}
+
+/* the drop's tail, streaming into its top edge */
+.cueBead::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 1px);
+  left: 50%;
+  width: 3px;
+  height: 40px;
+  margin-left: -1.5px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, transparent, var(--brand-orange) 70%, var(--brand-teal-bright));
+  opacity: 0;
+}
+
+.story:not([data-live]) .cue {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* it waits below until the story pins, then rises into place */
+  .story:not([data-pinned]) .cueInner {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0);
+  }
+  .story[data-pinned] .cueInner {
+    transition:
+      opacity 700ms var(--ease) 160ms,
+      transform 1000ms var(--ease-out) 160ms;
+  }
+  .story[data-pinned] .introPanel.on .cue:not([data-moved]) .cueBead {
+    animation: cue-drop 2.4s cubic-bezier(0.55, 0, 0.3, 1) infinite;
+  }
+  .story[data-pinned] .introPanel.on .cue:not([data-moved]) .cueBead::before {
+    animation: cue-tail 2.4s cubic-bezier(0.55, 0, 0.3, 1) infinite;
+  }
+  .story[data-pinned] .introPanel.on .cue:not([data-moved]) .cueTrack::after {
+    animation: cue-land 2.4s var(--ease-out) infinite;
+  }
+}
+
+/* where the drop lands, a ring opens and fades */
+.cueTrack::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  left: -6px;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--brand-teal-bright);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+@keyframes cue-drop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  14% {
+    opacity: 1;
+  }
+  64% {
+    opacity: 1;
+    transform: translate3d(0, var(--track), 0);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translate3d(0, var(--track), 0);
+  }
+}
+
+@keyframes cue-tail {
+  0%,
+  10% {
+    opacity: 0;
+  }
+  30%,
+  56% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes cue-land {
+  0%,
+  60% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  66% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+/*
+ * The scroll rail: down the right side of the pinned story, through all ten capabilities. It shows which one you
+ * are on, a line that fills with the way through the story (--p, set from the scroll) with the light at its
+ * front, and an arrow that keeps nudging down. Desktop: in the right margin, beside the
+ * scene. Phones and tablets: beside the copy. It rises in while the story holds still and steps away after.
+ */
+.rail {
+  --track: clamp(110px, 20vh, 200px);
+  --p: 0;
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: max(6px, calc(max(var(--gutter), (100% - 1440px) / 2) - 42px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink);
+  pointer-events: none;
+  transform: translate3d(0, -50%, 0);
+}
+
+.railCount {
+  display: grid;
+  justify-items: center;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.railCount small {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.railTrack {
+  position: relative;
+  width: 2px;
+  height: var(--track);
+  border-radius: 2px;
+  background: var(--line-strong);
+}
+
+.railFill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--brand-orange), var(--brand-teal-bright));
+  transform: scaleY(var(--p));
+  transform-origin: 50% 0;
+}
+
+.railBead {
+  position: absolute;
+  top: -5px;
+  left: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 2.5px var(--brand-teal-bright),
+    0 0 16px 4px rgba(0, 179, 170, 0.45);
+  transform: translate3d(0, calc(var(--p) * var(--track)), 0);
+}
+
+.railArrow {
+  width: 18px;
+  height: 18px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--brand-teal-bright);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.story:not([data-live]) .rail {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rail {
+    transition:
+      opacity 600ms var(--ease),
+      translate 900ms var(--ease-out);
+  }
+  .story:not([data-pinned]) .rail {
+    opacity: 0;
+    translate: 14px 0;
+  }
+  .story[data-pinned] .railArrow {
+    animation: rail-nudge 1.5s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story:not([data-pinned]) .rail {
+    opacity: 0;
+  }
+}
+
+@keyframes rail-nudge {
+  0%,
+  100% {
+    transform: translate3d(0, -2px, 0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(0, 4px, 0);
+    opacity: 1;
+  }
+}
+
+/* The first time the story holds still, a light runs along the index's lines in order: there are ten to go */
+.optTrack::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--brand-orange) 40%, var(--brand-teal-bright) 70%, transparent);
+  opacity: 0;
+  transform: translateX(-101%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .story[data-sweep] .optTrack::after {
+    animation: cap-sweep 820ms var(--ease) calc(200ms + var(--i, 0) * 75ms) both;
+  }
+}
+
+@keyframes cap-sweep {
+  from {
+    opacity: 1;
+    transform: translateX(-101%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(101%);
+  }
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.meta b,
+.analyser {
+  color: var(--brand-orange);
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+:root[data-theme='dark'] .meta b,
+:root[data-theme='dark'] .analyser {
+  color: #ffb066;
+}
+
+.meta span {
+  color: var(--muted);
+}
+
+.analyser {
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 138, 36, 0.6);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+  transition: color var(--dur) var(--ease);
+}
+
+.analyser:hover {
+  color: var(--accent-text);
+}
+
+.title {
+  margin-top: 16px;
+  font-size: calc(clamp(2.1rem, 1.2rem + 1.8vw, 3.15rem) * var(--fit));
+  line-height: 1.05;
+  letter-spacing: -0.036em;
+}
+
+.body {
+  margin-top: calc(18px * var(--fit));
+  max-width: 56ch;
+  color: var(--text);
+  font-size: calc(clamp(1.0625rem, 0.95rem + 0.3vw, 1.25rem) * var(--fit));
+  line-height: 1.6;
+}
+
+.summary {
+  margin-top: calc(18px * var(--fit));
+  padding-top: calc(14px * var(--fit));
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: calc(15px * var(--fit));
+  font-weight: 500;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+
+.cta {
+  margin-top: calc(24px * var(--fit));
+  font-size: 17px;
+}
+
+/* ── The scene: its own column, nothing laid over the canvas ── */
+.stage {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  grid-row: 1;
+  min-height: 0;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease);
+}
+
+.ready .canvas {
+  opacity: 1;
+}
+
+/* Annotations: plain text beside the objects, never in boxes */
+.labels {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  opacity: 0;
+  text-shadow:
+    0 0 12px var(--bg),
+    0 0 4px var(--bg),
+    0 0 2px var(--bg);
+  transition: opacity 380ms var(--ease);
+}
+
+.label::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+.label[data-a='above'] {
+  translate: -50% calc(-100% - 12px);
+}
+
+.label[data-a='above']::after {
+  left: 50%;
+  top: calc(100% + 2px);
+  width: 1px;
+  height: 9px;
+}
+
+.label[data-a='below'] {
+  translate: -50% 12px;
+}
+
+.label[data-a='below']::after {
+  left: 50%;
+  bottom: calc(100% + 2px);
+  width: 1px;
+  height: 9px;
+}
+
+.label[data-a='right'] {
+  translate: 14px -50%;
+}
+
+.label[data-a='right']::after {
+  right: calc(100% + 3px);
+  top: 50%;
+  width: 9px;
+  height: 1px;
+}
+
+.label[data-a='left'] {
+  translate: calc(-100% - 14px) -50%;
+}
+
+.label[data-a='left']::after {
+  left: calc(100% + 3px);
+  top: 50%;
+  width: 9px;
+  height: 1px;
+}
+
+/* ── The index: all ten, filling as the story moves, each one a way in ── */
+.index {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  padding-top: clamp(10px, 2vh, 20px);
+}
+
+.indexList {
+  position: relative;
+  display: grid;
+  /* equal columns, except that a long name (Acknowledgement) keeps its own width on smaller laptops */
+  grid-template-columns: repeat(10, minmax(min-content, 1fr));
+  gap: 6px clamp(10px, 1.1vw, 18px);
+}
+
+.opt {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 12px 0 2px;
+  color: var(--muted);
+  text-align: left;
+  transition: color 300ms var(--ease);
+}
+
+.optTrack {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--line-strong);
+}
+
+.optFill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--brand-orange), var(--brand-teal-bright));
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.optNum {
+  color: var(--faint);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: color 300ms var(--ease);
+}
+
+.optName {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.008em;
+}
+
+.opt:hover,
+.optOn {
+  color: var(--ink);
+}
+
+.optOn .optNum {
+  color: var(--brand-orange);
+}
+
+.opt:focus-visible {
+  outline: 2px solid var(--brand-teal-bright);
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+
+.count {
+  display: none;
+}
+
+/* ── The continue orb: the way through the story, and a way on ──
+   Its ring fills as the page scrolls through the story; when the reader pauses while it holds still, it pulses
+   and its arrow nudges downwards (see CapabilityStory), and a click goes on to the next capability. */
+.index {
+  display: flex;
+  align-items: center;
+}
+
+.indexList {
+  flex: 1;
+  min-width: 0;
+}
+
+.orb {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-left: clamp(14px, 1.6vw, 26px);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  box-shadow: 0 10px 24px -14px rgba(15, 45, 61, 0.4);
+  color: var(--ink);
+  transition:
+    background-color 300ms var(--ease),
+    transform 420ms var(--ease-out);
+}
+
+.orb svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.orbTrack {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.4;
+}
+
+.orbRing {
+  fill: none;
+  stroke: url(#story-orb);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  transform: rotate(-90deg);
+  transform-origin: 22px 22px;
+}
+
+.orbArrow {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 360ms var(--ease-out);
+}
+
+/* the ripples that say "there is more" while the reader pauses */
+.orb::before,
+.orb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid rgba(255, 138, 36, 0.6);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.orb::after {
+  border-color: rgba(0, 179, 170, 0.55);
+}
+
+@media (hover: hover) {
+  .orb:hover {
+    background: var(--surface);
+    transform: translate3d(0, -2px, 0);
+  }
+  .orb:hover .orbArrow {
+    transform: translate3d(0, 2px, 0);
+  }
+}
+
+.orb:focus-visible {
+  outline: 2px solid var(--brand-teal-bright);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orb[data-idle]::before {
+    animation: orb-ripple 2.4s var(--ease-out) infinite;
+  }
+  .orb[data-idle]::after {
+    animation: orb-ripple 2.4s var(--ease-out) 1.2s infinite;
+  }
+  .orb[data-idle] .orbArrow {
+    animation: orb-nudge 1.2s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb[data-idle] {
+    box-shadow:
+      0 0 0 4px rgba(255, 138, 36, 0.2),
+      0 10px 24px -14px rgba(15, 45, 61, 0.4);
+  }
+}
+
+@keyframes orb-ripple {
+  0% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.95);
+  }
+}
+
+@keyframes orb-nudge {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 3.5px, 0);
+  }
+}
+
+/* Laptops and tablets in landscape: the index in two lines of five */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .indexList {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* ── Phones and tablets: the scene on top, the index under it, then the copy, all on one screen ── */
+@media (max-width: 1023.98px) {
+  .story {
+    --step: 72svh;
+    height: calc(100vh + var(--span) * 72vh);
+    height: calc(100svh + var(--span) * var(--step));
+  }
+  .pin {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    column-gap: 0;
+    padding: calc(var(--header-space) + 2px) 0 10px;
+  }
+  .stage {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    height: clamp(180px, 34svh, 460px);
+  }
+  /* Tablets in portrait have the height for a larger scene */
+  @media (min-width: 600px) {
+    .stage {
+      height: clamp(300px, 42svh, 560px);
+    }
+  }
+  .label {
+    font-size: 11px;
+  }
+  .index {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding: 0 var(--gutter);
+  }
+  .orb {
+    width: 42px;
+    height: 42px;
+    margin-left: 0;
+  }
+  /* one segment per capability: it fills as the story passes through, and a tap goes there */
+  .indexList {
+    display: flex;
+    flex: 1;
+    gap: 5px;
+  }
+  .opt {
+    flex: 1 1 0;
+    display: block;
+    min-width: 0;
+    height: 34px;
+    padding: 0;
+  }
+  .optTrack {
+    top: 50%;
+    height: 3px;
+    margin-top: -1.5px;
+  }
+  .optOn .optTrack {
+    background: color-mix(in srgb, var(--line-strong) 60%, var(--brand-teal-bright));
+  }
+  .optNum {
+    display: none;
+  }
+  .optName {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .count {
+    display: block;
+    flex: none;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .count span {
+    color: var(--faint);
+  }
+  .panels {
+    grid-column: 1;
+    grid-row: 3;
+    align-content: start;
+    padding: clamp(10px, 2svh, 22px) 14px 0 var(--gutter);
+  }
+  /* the rail stands beside the copy, on its right */
+  .rail {
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
+    grid-column: 2;
+    grid-row: 3;
+    align-self: center;
+    --track: clamp(56px, 9svh, 96px);
+    gap: 10px;
+    margin-right: var(--gutter);
+  }
+  .railCount {
+    display: none;
+  }
+  .meta {
+    font-size: 15px;
+  }
+  .meta span {
+    flex-basis: 100%;
+  }
+  .meta b,
+  .analyser {
+    font-size: 17px;
+  }
+  .title {
+    margin-top: 8px;
+    font-size: calc(clamp(1.6rem, 1.15rem + 2.4vw, 2.5rem) * var(--fit));
+    line-height: 1.07;
+  }
+  .body {
+    margin-top: calc(10px * var(--fit));
+    font-size: calc(clamp(1rem, 0.94rem + 0.3vw, 1.125rem) * var(--fit));
+    line-height: 1.55;
+  }
+  .summary {
+    font-size: calc(14px * var(--fit));
+  }
+  .cta {
+    margin-top: calc(14px * var(--fit));
+    font-size: 16px;
+  }
+  .introPanel :global(.section-head) {
+    gap: 10px;
+  }
+  .introPanel :global(.section-head > h2) {
+    font-size: calc(clamp(1.75rem, 1.2rem + 2.6vw, 2.6rem) * var(--fit));
+  }
+  .introPanel :global(.lede) {
+    font-size: calc(clamp(1rem, 0.95rem + 0.3vw, 1.125rem) * var(--fit));
+  }
+}
+
+/* ── Phones held sideways (short landscape screens): the copy down the left at the screen's full height, the scene
+   on the right with the index under it, so everything fits the one screen as it does upright ── */
+@media (max-width: 1023.98px) and (max-height: 540px) and (orientation: landscape) {
+  .pin {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    column-gap: 14px;
+    padding-bottom: 8px;
+  }
+  /* the copy starts at the top of its space, so a long capability never reaches up under the header */
+  .panels {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    align-content: start;
+    padding: 4px 0 0 var(--gutter);
+  }
+  .stage {
+    grid-column: 2;
+    grid-row: 1;
+    height: auto;
+    min-height: 0;
+  }
+  .index {
+    grid-column: 2;
+    grid-row: 2;
+    gap: 10px;
+    padding: 4px var(--gutter) 0 0;
+  }
+  .orb {
+    width: 38px;
+    height: 38px;
+  }
+  /* the line under each capability's name runs on beside it rather than taking a line of its own */
+  .meta span {
+    flex-basis: auto;
+  }
+  .cue {
+    --track: 32px;
+    margin-top: 10px;
+  }
+  .rail {
+    display: none;
+  }
+}
+
+/* The smallest phones held sideways: the Impact Analyser's summary line gives way (the scene shows the same result) */
+@media (max-width: 1023.98px) and (max-height: 340px) and (orientation: landscape) {
+  .summary {
+    display: none;
+  }
+}
+
+/* Before the script runs (or without it), the story is plain text in flow */
+.story:not([data-live]) {
+  height: auto;
+}
+
+.story:not([data-live]) .pin {
+  position: relative;
+  display: block;
+  height: auto;
+}
+
+.story:not([data-live]) .panels {
+  display: grid;
+  gap: 48px;
+}
+
+.story:not([data-live]) .panel {
+  grid-area: auto;
+  opacity: 1;
+  visibility: visible;
+}
+
+.story:not([data-live]) .stage,
+.story:not([data-live]) .index {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .panel.on {
+    transition: none;
+  }
+  .panel.on > * {
+    animation: none;
+  }
+}

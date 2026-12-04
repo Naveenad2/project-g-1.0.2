@@ -1,0 +1,7 @@
+.heroTiles {
+  gap: 12px;
+}
+
+.heroTiles article {
+  box-shadow: var(--shadow-sm);
+}

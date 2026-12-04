@@ -1,0 +1,147 @@
+/* Legal pages: Privacy, Terms and the DPA. */
+
+.legal {
+  display: grid;
+  gap: 40px;
+}
+
+@media (min-width: 1024px) {
+  .legal {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 72px;
+    align-items: start;
+  }
+}
+
+.toc {
+  display: grid;
+  gap: 1px;
+  padding-top: 14px;
+  border-top: 2px solid var(--ink);
+  font-size: 14px;
+}
+
+@media (min-width: 1024px) {
+  .toc {
+    position: sticky;
+    top: calc(var(--header-space) + 16px);
+  }
+}
+
+.toc b {
+  margin-bottom: 10px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.toc a {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+}
+
+.toc a:hover {
+  color: var(--primary-text);
+}
+
+.article {
+  max-width: 760px;
+  color: var(--text);
+  font-size: 16.5px;
+  line-height: 1.75;
+}
+
+.article h2 {
+  margin: 44px 0 12px;
+  font-size: 1.6rem;
+  letter-spacing: -0.024em;
+}
+
+.article h2:first-of-type {
+  margin-top: 8px;
+}
+
+.article p + p {
+  margin-top: 14px;
+}
+
+.article ul {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
+  padding-left: 22px;
+  list-style: disc;
+}
+
+.article li::marker {
+  color: var(--primary);
+}
+
+.article strong {
+  color: var(--ink);
+}
+
+.notice {
+  margin-bottom: 8px;
+  padding: 14px 16px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+/* The sub-processor table on the DPA page */
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.table {
+  min-width: 720px;
+  font-size: 14.5px;
+}
+
+.table th,
+.table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  padding-block: 18px;
+  background:
+    radial-gradient(120% 200% at 0% 0%, color-mix(in srgb, var(--brand-teal-bright) 10%, transparent), transparent 60%), var(--surface-2);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.table tbody th {
+  width: 36%;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table tbody tr:hover {
+  background: var(--surface-2);
+}
+
+.table td {
+  color: var(--text);
+}

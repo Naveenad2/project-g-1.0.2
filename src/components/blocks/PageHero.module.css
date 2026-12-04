@@ -1,0 +1,103 @@
+.hero {
+  position: relative;
+}
+
+/* Full-bleed light gradient hero with rounded lower corners; the floating header sits inside it. */
+.panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: calc(var(--header-space) + clamp(40px, 5.5vw, 88px)) 0 clamp(80px, 9vw, 140px);
+  border-radius: 0 0 var(--hero-radius) var(--hero-radius);
+  color: var(--text);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--brand-teal-bright) 14%, transparent);
+}
+
+.compact {
+  padding-bottom: clamp(72px, 8vw, 112px);
+}
+
+.grid,
+.after {
+  position: relative;
+  z-index: 1;
+}
+
+.grid {
+  display: grid;
+  gap: clamp(40px, 5vw, 64px);
+  align-items: center;
+}
+
+.after {
+  margin-top: clamp(32px, 4vw, 48px);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.copy h1 {
+  margin-top: 18px;
+  font-size: clamp(2.5rem, 1.3rem + 3.5vw, 4.6rem);
+  font-weight: 600;
+  letter-spacing: -0.044em;
+  line-height: 1.01;
+}
+
+.title_narrow {
+  max-width: 16ch;
+}
+
+.title_medium {
+  max-width: 20ch;
+}
+
+.title_wide {
+  max-width: 24ch;
+}
+
+.split .copy h1 {
+  max-width: 19ch;
+  font-size: clamp(2.25rem, 1.3rem + 2.5vw, 3.6rem);
+}
+
+.lede {
+  margin-top: 24px;
+  max-width: 60ch;
+  color: var(--text);
+}
+
+.extra {
+  margin-top: 26px;
+  width: 100%;
+}
+
+.actions {
+  margin-top: 36px;
+}
+
+.visual {
+  margin: 0;
+  min-width: 0;
+}
+
+.visual :global(.caption) {
+  margin-top: 20px;
+}
+
+@media (min-width: 1024px) {
+  .split .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: 64px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .split .grid {
+    gap: 80px;
+  }
+}

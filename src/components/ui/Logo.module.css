@@ -1,0 +1,26 @@
+.logo {
+  display: inline-block;
+  flex: none;
+  line-height: 0;
+}
+
+.logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* white letters wherever the background is dark: the dark theme and dark panels such as the footer */
+.onDark {
+  display: none !important;
+}
+
+:global(:root[data-theme='dark']) .onLight,
+:global(.is-dark) .onLight {
+  display: none !important;
+}
+
+:global(:root[data-theme='dark']) .onDark,
+:global(.is-dark) .onDark {
+  display: block !important;
+}
