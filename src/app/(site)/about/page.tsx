@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import { CtaBand } from '@/components/blocks/CtaBand';
 import { PageHero } from '@/components/blocks/PageHero';
 import { Tiles } from '@/components/blocks/Tiles';
@@ -7,7 +6,7 @@ import { Standards } from '@/components/home/Standards';
 import { TrustedBrands } from '@/components/home/TrustedBrands';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Icon } from '@/components/ui/Icon';
-import { Section, SectionHeader } from '@/components/ui/Section';
+import { Section } from '@/components/ui/Section';
 import { routes } from '@/lib/routes';
 import styles from '@/styles/page.module.css';
 import a from './about.module.css';
@@ -17,17 +16,7 @@ export const metadata: Metadata = {
   description: 'We build the systems regulated organisations run their governance on.',
 };
 
-/** The team and offices as gieom.com lists them. Photos live in /public/team. */
-const team: { name: string; roles: string[]; photo: string }[] = [
-  { name: 'John Santhosh', roles: ['Founder', 'Chief Executive Officer'], photo: 'john-santhosh' },
-  { name: 'Bhavana Mallesh', roles: ['Co-Founder', 'Chief Technology Officer'], photo: 'bhavana-mallesh' },
-  { name: 'Vinod Menon', roles: ['Chief Product Officer', 'Mumbai, India'], photo: 'vinod-menon' },
-  { name: 'Mohammed Shakir', roles: ['Chief Business Officer', 'Dubai, UAE'], photo: 'mohammed-shakir' },
-  { name: 'Ajhas Ashok', roles: ['R&D Head, Labs'], photo: 'ajhas-ashok' },
-  { name: 'Himanshu Srivastava', roles: ['Product Head, Risk Central'], photo: 'himanshu-srivastava' },
-  { name: 'Karthik Radhakrishna', roles: ['Product Head, Digital Validator'], photo: 'karthik-radhakrishna' },
-];
-
+/** The offices as gieom.com lists them. */
 const offices = [
   {
     place: 'Bengaluru, India',
@@ -119,20 +108,17 @@ export default function AboutPage() {
         />
       </Section>
 
-      {/* The team, as on gieom.com */}
+      {/* On to the company site */}
       <Section tone="subtle" bordered>
-        <SectionHeader title="Meet the team." />
-        <ul className={a.people}>
-          {team.map((p) => (
-            <li key={p.name} className={`${a.person} reveal`}>
-              <Image className={a.photo} src={`/team/${p.photo}.webp`} alt={p.name} width={360} height={360} />
-              <b>{p.name}</b>
-              {p.roles.map((r) => (
-                <span key={r}>{r}</span>
-              ))}
-            </li>
-          ))}
-        </ul>
+        <div className={`${a.visit} reveal`}>
+          <div className={a.visitText}>
+            <h2>Meet the company behind Gieom.cloud.</h2>
+            <p>Our team, our products and our story are on the GIEOM website.</p>
+          </div>
+          <ButtonLink href="https://www.gieom.com" className={a.visitBtn}>
+            Visit gieom.com
+          </ButtonLink>
+        </div>
       </Section>
 
       <Section tight>
